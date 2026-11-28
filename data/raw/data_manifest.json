@@ -1,0 +1,70 @@
+{
+  "seed": 33,
+  "scenario": "Ravi Traders \u2014 fictional retail shop, Lahore (SAMPLE)",
+  "story": {
+    "strong_start": "January\u2013May climb steadily; May is the first strong month",
+    "dip": "August (monsoon floods + courier disruption) and September (flood-delayed stock)",
+    "recovery_driver": "Online channel + Lahore region, from October",
+    "counter_intuitive": "Lahore is the biggest revenue region but the lowest-margin one"
+  },
+  "plan": {
+    "2026-01": {
+      "planned_revenue_pkr": 520000,
+      "demand_multiplier": 0.98
+    },
+    "2026-02": {
+      "planned_revenue_pkr": 540000,
+      "demand_multiplier": 0.98
+    },
+    "2026-03": {
+      "planned_revenue_pkr": 640000,
+      "demand_multiplier": 1.03
+    },
+    "2026-04": {
+      "planned_revenue_pkr": 690000,
+      "demand_multiplier": 1.03
+    },
+    "2026-05": {
+      "planned_revenue_pkr": 720000,
+      "demand_multiplier": 1.02
+    },
+    "2026-06": {
+      "planned_revenue_pkr": 700000,
+      "demand_multiplier": 1.01
+    },
+    "2026-07": {
+      "planned_revenue_pkr": 710000,
+      "demand_multiplier": 1.0
+    },
+    "2026-08": {
+      "planned_revenue_pkr": 690000,
+      "demand_multiplier": 0.62
+    },
+    "2026-09": {
+      "planned_revenue_pkr": 720000,
+      "demand_multiplier": 0.95
+    },
+    "2026-10": {
+      "planned_revenue_pkr": 780000,
+      "demand_multiplier": 1.03
+    },
+    "2026-11": {
+      "planned_revenue_pkr": 860000,
+      "demand_multiplier": 1.03
+    },
+    "2026-12": {
+      "planned_revenue_pkr": 940000,
+      "demand_multiplier": 1.02
+    }
+  },
+  "target_stretch": 1.03,
+  "totals": {
+    "sale_lines": 681,
+    "orders": 399,
+    "customers_seen": 110,
+    "gross_sales_pkr": 8803864,
+    "returns_pkr": 204189,
+    "net_revenue_pkr": 8599675,
+    "returned_lines": 23
+  }
+}

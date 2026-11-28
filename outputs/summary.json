@@ -1,0 +1,1707 @@
+{
+  "project": "P33 \u2014 Tableau Sales Dashboard Pack",
+  "client_sample": "Ravi Traders \u2014 fictional retail shop, Lahore (SAMPLE data)",
+  "period": "January\u2013December 2026",
+  "generated_from": "data/processed/ravi.db (seed 33, deterministic)",
+  "annual": {
+    "net_revenue_pkr": 8599675.0,
+    "gross_sales_pkr": 8803864.0,
+    "returns_pkr": 204189.0,
+    "returns_rate_pct": 2.32,
+    "gross_profit_pkr": 1915358.69,
+    "gross_margin_pct": 22.27,
+    "orders": 399,
+    "avg_order_value_pkr": 21553.07,
+    "new_customers": 110,
+    "sale_lines": 681,
+    "returned_lines": 23
+  },
+  "best_month": {
+    "month": "2026-12",
+    "name": "December 2026",
+    "net_revenue_pkr": 960199.0,
+    "gross_margin_pct": 20.55,
+    "orders": 32
+  },
+  "worst_month": {
+    "month": "2026-08",
+    "name": "August 2026",
+    "net_revenue_pkr": 440896.0,
+    "gross_margin_pct": 23.96,
+    "orders": 23
+  },
+  "worst_margin_month": {
+    "month": "2026-12",
+    "name": "December 2026",
+    "gross_margin_pct": 20.55
+  },
+  "dip": {
+    "month": "2026-08",
+    "name": "August 2026",
+    "revenue_mom_pct": -39.07,
+    "net_revenue_pkr": 440896.0,
+    "prev_month_revenue_pkr": 723577.0,
+    "online_sessions": 125,
+    "online_conversion_pct": 1.6,
+    "online_orders": 2,
+    "online_conversion_jul_pct": 4.19,
+    "online_orders_jul": 13
+  },
+  "september": {
+    "month": "2026-09",
+    "net_revenue_pkr": 689714.0,
+    "revenue_variance_pct": -7.0
+  },
+  "recovery_driver": {
+    "channel": "Online",
+    "h1_revenue_pkr": 960056.0,
+    "h2_revenue_pkr": 1511171.0,
+    "growth_pkr": 551115.0,
+    "growth_pct": 57.4,
+    "h1_share_pct": 23.69,
+    "h2_share_pct": 33.24,
+    "region": "Rawalpindi",
+    "region_growth_pkr": 491047.0,
+    "region_growth_pct": 101.9,
+    "category": "Electronics",
+    "category_growth_pkr": 722060.0
+  },
+  "halves": {
+    "H1": {
+      "revenue_pkr": 4053196.0,
+      "orders": 210,
+      "channels": [
+        {
+          "channel": "Store",
+          "orders": 133,
+          "net_revenue_pkr": 2460985.0,
+          "share_pct": 60.72,
+          "sessions": 316,
+          "conversion_pct": 42.09
+        },
+        {
+          "channel": "Online",
+          "orders": 51,
+          "net_revenue_pkr": 960056.0,
+          "share_pct": 23.69,
+          "sessions": 1280,
+          "conversion_pct": 3.98
+        },
+        {
+          "channel": "WhatsApp",
+          "orders": 26,
+          "net_revenue_pkr": 632155.0,
+          "share_pct": 15.6,
+          "sessions": 143,
+          "conversion_pct": 18.18
+        }
+      ],
+      "categories": [
+        {
+          "category": "Electronics",
+          "net_revenue_pkr": 2504966.0,
+          "gross_profit_pkr": 447366.41
+        },
+        {
+          "category": "Home & Kitchen",
+          "net_revenue_pkr": 866419.0,
+          "gross_profit_pkr": 260845.39
+        },
+        {
+          "category": "Clothing",
+          "net_revenue_pkr": 343396.0,
+          "gross_profit_pkr": 130364.96
+        },
+        {
+          "category": "Groceries",
+          "net_revenue_pkr": 196133.0,
+          "gross_profit_pkr": 43125.36
+        },
+        {
+          "category": "Beauty & Care",
+          "net_revenue_pkr": 142282.0,
+          "gross_profit_pkr": 45661.83
+        }
+      ],
+      "regions": [
+        {
+          "region": "Lahore",
+          "net_revenue_pkr": 1943406.0,
+          "gross_profit_pkr": 431387.81,
+          "margin_pct": 22.2
+        },
+        {
+          "region": "Multan",
+          "net_revenue_pkr": 679870.0,
+          "gross_profit_pkr": 148164.65,
+          "margin_pct": 21.79
+        },
+        {
+          "region": "Faisalabad",
+          "net_revenue_pkr": 560449.0,
+          "gross_profit_pkr": 140378.25,
+          "margin_pct": 25.05
+        },
+        {
+          "region": "Rawalpindi",
+          "net_revenue_pkr": 481839.0,
+          "gross_profit_pkr": 113224.34,
+          "margin_pct": 23.5
+        },
+        {
+          "region": "Islamabad",
+          "net_revenue_pkr": 387632.0,
+          "gross_profit_pkr": 94208.9,
+          "margin_pct": 24.3
+        }
+      ]
+    },
+    "H2": {
+      "revenue_pkr": 4546479.0,
+      "orders": 189,
+      "channels": [
+        {
+          "channel": "Store",
+          "orders": 91,
+          "net_revenue_pkr": 2187564.0,
+          "share_pct": 48.12,
+          "sessions": 217,
+          "conversion_pct": 41.94
+        },
+        {
+          "channel": "Online",
+          "orders": 67,
+          "net_revenue_pkr": 1511171.0,
+          "share_pct": 33.24,
+          "sessions": 1582,
+          "conversion_pct": 4.24
+        },
+        {
+          "channel": "WhatsApp",
+          "orders": 31,
+          "net_revenue_pkr": 847744.0,
+          "share_pct": 18.65,
+          "sessions": 171,
+          "conversion_pct": 18.13
+        }
+      ],
+      "categories": [
+        {
+          "category": "Electronics",
+          "net_revenue_pkr": 3227026.0,
+          "gross_profit_pkr": 581963.16
+        },
+        {
+          "category": "Home & Kitchen",
+          "net_revenue_pkr": 696687.0,
+          "gross_profit_pkr": 209944.81
+        },
+        {
+          "category": "Clothing",
+          "net_revenue_pkr": 267775.0,
+          "gross_profit_pkr": 101499.02
+        },
+        {
+          "category": "Groceries",
+          "net_revenue_pkr": 193416.0,
+          "gross_profit_pkr": 42996.22
+        },
+        {
+          "category": "Beauty & Care",
+          "net_revenue_pkr": 161575.0,
+          "gross_profit_pkr": 51591.53
+        }
+      ],
+      "regions": [
+        {
+          "region": "Lahore",
+          "net_revenue_pkr": 2188387.0,
+          "gross_profit_pkr": 459873.7,
+          "margin_pct": 21.01
+        },
+        {
+          "region": "Rawalpindi",
+          "net_revenue_pkr": 972886.0,
+          "gross_profit_pkr": 205454.11,
+          "margin_pct": 21.12
+        },
+        {
+          "region": "Islamabad",
+          "net_revenue_pkr": 556242.0,
+          "gross_profit_pkr": 139857.74,
+          "margin_pct": 25.14
+        },
+        {
+          "region": "Faisalabad",
+          "net_revenue_pkr": 535414.0,
+          "gross_profit_pkr": 114513.17,
+          "margin_pct": 21.39
+        },
+        {
+          "region": "Multan",
+          "net_revenue_pkr": 293550.0,
+          "gross_profit_pkr": 68296.02,
+          "margin_pct": 23.27
+        }
+      ]
+    }
+  },
+  "counter_intuitive": {
+    "top_revenue_region": "Lahore",
+    "top_revenue_region_share_pct": 48.05,
+    "top_revenue_region_margin_pct": 21.57,
+    "top_revenue_region_pkr": 4131793.0,
+    "top_margin_region": "Islamabad",
+    "top_margin_region_margin_pct": 24.8,
+    "top_margin_region_share_pct": 10.98,
+    "top_margin_region_pkr": 943874.0,
+    "top_revenue_category": "Electronics",
+    "top_revenue_share_pct": 66.65,
+    "top_revenue_margin_pct": 17.96,
+    "top_revenue_pkr": 5731992.0,
+    "top_margin_category": "Clothing",
+    "top_margin_margin_pct": 37.94,
+    "top_margin_share_pct": 7.11,
+    "top_margin_pkr": 611171.0
+  },
+  "category_mix_annual": [
+    {
+      "category": "Electronics",
+      "sale_lines": 134,
+      "net_revenue_pkr": 5731992.0,
+      "share_pct": 66.65,
+      "gross_profit_pkr": 1029329.57,
+      "margin_pct": 17.96
+    },
+    {
+      "category": "Home & Kitchen",
+      "sale_lines": 130,
+      "net_revenue_pkr": 1563106.0,
+      "share_pct": 18.18,
+      "gross_profit_pkr": 470790.2,
+      "margin_pct": 30.12
+    },
+    {
+      "category": "Clothing",
+      "sale_lines": 127,
+      "net_revenue_pkr": 611171.0,
+      "share_pct": 7.11,
+      "gross_profit_pkr": 231863.98,
+      "margin_pct": 37.94
+    },
+    {
+      "category": "Groceries",
+      "sale_lines": 197,
+      "net_revenue_pkr": 389549.0,
+      "share_pct": 4.53,
+      "gross_profit_pkr": 86121.58,
+      "margin_pct": 22.11
+    },
+    {
+      "category": "Beauty & Care",
+      "sale_lines": 93,
+      "net_revenue_pkr": 303857.0,
+      "share_pct": 3.53,
+      "gross_profit_pkr": 97253.36,
+      "margin_pct": 32.01
+    }
+  ],
+  "region_mix_annual": [
+    {
+      "region": "Lahore",
+      "sale_lines": 290,
+      "net_revenue_pkr": 4131793.0,
+      "share_pct": 48.05,
+      "gross_profit_pkr": 891261.51,
+      "margin_pct": 21.57
+    },
+    {
+      "region": "Rawalpindi",
+      "sale_lines": 97,
+      "net_revenue_pkr": 1454725.0,
+      "share_pct": 16.92,
+      "gross_profit_pkr": 318678.45,
+      "margin_pct": 21.91
+    },
+    {
+      "region": "Faisalabad",
+      "sale_lines": 93,
+      "net_revenue_pkr": 1095863.0,
+      "share_pct": 12.74,
+      "gross_profit_pkr": 254891.42,
+      "margin_pct": 23.26
+    },
+    {
+      "region": "Multan",
+      "sale_lines": 92,
+      "net_revenue_pkr": 973420.0,
+      "share_pct": 11.32,
+      "gross_profit_pkr": 216460.67,
+      "margin_pct": 22.24
+    },
+    {
+      "region": "Islamabad",
+      "sale_lines": 109,
+      "net_revenue_pkr": 943874.0,
+      "share_pct": 10.98,
+      "gross_profit_pkr": 234066.64,
+      "margin_pct": 24.8
+    }
+  ],
+  "top5_products": {
+    "H1": [
+      {
+        "product_name": "Refrigerator",
+        "category": "Electronics",
+        "net_revenue_pkr": 800493.0,
+        "sale_lines": 10
+      },
+      {
+        "product_name": "Smartphone 5G",
+        "category": "Electronics",
+        "net_revenue_pkr": 467971.0,
+        "sale_lines": 10
+      },
+      {
+        "product_name": "LED TV 43in",
+        "category": "Electronics",
+        "net_revenue_pkr": 456041.0,
+        "sale_lines": 10
+      },
+      {
+        "product_name": "Washing Machine",
+        "category": "Electronics",
+        "net_revenue_pkr": 439121.0,
+        "sale_lines": 9
+      },
+      {
+        "product_name": "Dinner Set 32pc",
+        "category": "Home & Kitchen",
+        "net_revenue_pkr": 337155.0,
+        "sale_lines": 16
+      }
+    ],
+    "H2": [
+      {
+        "product_name": "Washing Machine",
+        "category": "Electronics",
+        "net_revenue_pkr": 908573.0,
+        "sale_lines": 19
+      },
+      {
+        "product_name": "Refrigerator",
+        "category": "Electronics",
+        "net_revenue_pkr": 793620.0,
+        "sale_lines": 10
+      },
+      {
+        "product_name": "LED TV 43in",
+        "category": "Electronics",
+        "net_revenue_pkr": 696788.0,
+        "sale_lines": 16
+      },
+      {
+        "product_name": "Air Cooler",
+        "category": "Electronics",
+        "net_revenue_pkr": 343108.0,
+        "sale_lines": 12
+      },
+      {
+        "product_name": "Smartphone 5G",
+        "category": "Electronics",
+        "net_revenue_pkr": 310962.0,
+        "sale_lines": 6
+      }
+    ]
+  },
+  "monthly": [
+    {
+      "month": "2026-01",
+      "orders": 25,
+      "net_revenue_pkr": 547001.0,
+      "gross_sales_pkr": 567475.0,
+      "returns_pkr": 20474.0,
+      "gross_profit_pkr": 119645.42,
+      "gross_margin_pct": 21.87,
+      "returns_rate_pct": 3.61,
+      "avg_order_value_pkr": 21880.04,
+      "new_customers": 10,
+      "repeat_customers": 0,
+      "repeat_rate_pct": 0.0,
+      "revenue_target_pkr": 535600.0,
+      "revenue_variance_pct": 2.13,
+      "revenue_rag": "GREEN",
+      "revenue_mom_pct": null,
+      "revenue_yoy_pct": 16.12
+    },
+    {
+      "month": "2026-02",
+      "orders": 24,
+      "net_revenue_pkr": 571101.0,
+      "gross_sales_pkr": 580292.0,
+      "returns_pkr": 9191.0,
+      "gross_profit_pkr": 128227.14,
+      "gross_margin_pct": 22.45,
+      "returns_rate_pct": 1.58,
+      "avg_order_value_pkr": 23795.88,
+      "new_customers": 8,
+      "repeat_customers": 5,
+      "repeat_rate_pct": 38.46,
+      "revenue_target_pkr": 556200.0,
+      "revenue_variance_pct": 2.68,
+      "revenue_rag": "GREEN",
+      "revenue_mom_pct": 4.41,
+      "revenue_yoy_pct": 19.41
+    },
+    {
+      "month": "2026-03",
+      "orders": 42,
+      "net_revenue_pkr": 672743.0,
+      "gross_sales_pkr": 674707.0,
+      "returns_pkr": 1964.0,
+      "gross_profit_pkr": 162294.75,
+      "gross_margin_pct": 24.12,
+      "returns_rate_pct": 0.29,
+      "avg_order_value_pkr": 16017.69,
+      "new_customers": 8,
+      "repeat_customers": 15,
+      "repeat_rate_pct": 65.22,
+      "revenue_target_pkr": 659200.0,
+      "revenue_variance_pct": 2.05,
+      "revenue_rag": "GREEN",
+      "revenue_mom_pct": 17.8,
+      "revenue_yoy_pct": 22.84
+    },
+    {
+      "month": "2026-04",
+      "orders": 35,
+      "net_revenue_pkr": 748085.0,
+      "gross_sales_pkr": 748085.0,
+      "returns_pkr": 0.0,
+      "gross_profit_pkr": 167269.1,
+      "gross_margin_pct": 22.36,
+      "returns_rate_pct": 0.0,
+      "avg_order_value_pkr": 21373.86,
+      "new_customers": 12,
+      "repeat_customers": 9,
+      "repeat_rate_pct": 42.86,
+      "revenue_target_pkr": 710700.0,
+      "revenue_variance_pct": 5.26,
+      "revenue_rag": "GREEN",
+      "revenue_mom_pct": 11.2,
+      "revenue_yoy_pct": 23.65
+    },
+    {
+      "month": "2026-05",
+      "orders": 37,
+      "net_revenue_pkr": 778820.0,
+      "gross_sales_pkr": 854790.0,
+      "returns_pkr": 75970.0,
+      "gross_profit_pkr": 180107.03,
+      "gross_margin_pct": 23.13,
+      "returns_rate_pct": 8.89,
+      "avg_order_value_pkr": 21049.19,
+      "new_customers": 12,
+      "repeat_customers": 16,
+      "repeat_rate_pct": 57.14,
+      "revenue_target_pkr": 741600.0,
+      "revenue_variance_pct": 5.02,
+      "revenue_rag": "GREEN",
+      "revenue_mom_pct": 4.11,
+      "revenue_yoy_pct": 29.73
+    },
+    {
+      "month": "2026-06",
+      "orders": 47,
+      "net_revenue_pkr": 735446.0,
+      "gross_sales_pkr": 762135.0,
+      "returns_pkr": 26689.0,
+      "gross_profit_pkr": 169820.51,
+      "gross_margin_pct": 23.09,
+      "returns_rate_pct": 3.5,
+      "avg_order_value_pkr": 15647.79,
+      "new_customers": 12,
+      "repeat_customers": 25,
+      "repeat_rate_pct": 67.57,
+      "revenue_target_pkr": 721000.0,
+      "revenue_variance_pct": 2.0,
+      "revenue_rag": "GREEN",
+      "revenue_mom_pct": -5.57,
+      "revenue_yoy_pct": 25.06
+    },
+    {
+      "month": "2026-07",
+      "orders": 32,
+      "net_revenue_pkr": 723577.0,
+      "gross_sales_pkr": 723577.0,
+      "returns_pkr": 0.0,
+      "gross_profit_pkr": 164805.02,
+      "gross_margin_pct": 22.78,
+      "returns_rate_pct": 0.0,
+      "avg_order_value_pkr": 22611.78,
+      "new_customers": 8,
+      "repeat_customers": 21,
+      "repeat_rate_pct": 72.41,
+      "revenue_target_pkr": 731300.0,
+      "revenue_variance_pct": -1.06,
+      "revenue_rag": "AMBER",
+      "revenue_mom_pct": -1.61,
+      "revenue_yoy_pct": 17.69
+    },
+    {
+      "month": "2026-08",
+      "orders": 23,
+      "net_revenue_pkr": 440896.0,
+      "gross_sales_pkr": 443372.0,
+      "returns_pkr": 2476.0,
+      "gross_profit_pkr": 105631.5,
+      "gross_margin_pct": 23.96,
+      "returns_rate_pct": 0.56,
+      "avg_order_value_pkr": 19169.39,
+      "new_customers": 5,
+      "repeat_customers": 15,
+      "repeat_rate_pct": 75.0,
+      "revenue_target_pkr": 710700.0,
+      "revenue_variance_pct": -37.96,
+      "revenue_rag": "RED",
+      "revenue_mom_pct": -39.07,
+      "revenue_yoy_pct": -29.16
+    },
+    {
+      "month": "2026-09",
+      "orders": 26,
+      "net_revenue_pkr": 689714.0,
+      "gross_sales_pkr": 703273.0,
+      "returns_pkr": 13559.0,
+      "gross_profit_pkr": 145316.56,
+      "gross_margin_pct": 21.07,
+      "returns_rate_pct": 1.93,
+      "avg_order_value_pkr": 26527.46,
+      "new_customers": 2,
+      "repeat_customers": 19,
+      "repeat_rate_pct": 90.48,
+      "revenue_target_pkr": 741600.0,
+      "revenue_variance_pct": -7.0,
+      "revenue_rag": "RED",
+      "revenue_mom_pct": 56.43,
+      "revenue_yoy_pct": 11.85
+    },
+    {
+      "month": "2026-10",
+      "orders": 38,
+      "net_revenue_pkr": 835511.0,
+      "gross_sales_pkr": 835511.0,
+      "returns_pkr": 0.0,
+      "gross_profit_pkr": 177385.35,
+      "gross_margin_pct": 21.23,
+      "returns_rate_pct": 0.0,
+      "avg_order_value_pkr": 21987.13,
+      "new_customers": 12,
+      "repeat_customers": 20,
+      "repeat_rate_pct": 62.5,
+      "revenue_target_pkr": 803400.0,
+      "revenue_variance_pct": 4.0,
+      "revenue_rag": "GREEN",
+      "revenue_mom_pct": 21.14,
+      "revenue_yoy_pct": 21.21
+    },
+    {
+      "month": "2026-11",
+      "orders": 38,
+      "net_revenue_pkr": 896582.0,
+      "gross_sales_pkr": 950448.0,
+      "returns_pkr": 53866.0,
+      "gross_profit_pkr": 197549.76,
+      "gross_margin_pct": 22.03,
+      "returns_rate_pct": 5.67,
+      "avg_order_value_pkr": 23594.26,
+      "new_customers": 11,
+      "repeat_customers": 21,
+      "repeat_rate_pct": 65.63,
+      "revenue_target_pkr": 885800.0,
+      "revenue_variance_pct": 1.22,
+      "revenue_rag": "GREEN",
+      "revenue_mom_pct": 7.31,
+      "revenue_yoy_pct": 27.16
+    },
+    {
+      "month": "2026-12",
+      "orders": 32,
+      "net_revenue_pkr": 960199.0,
+      "gross_sales_pkr": 960199.0,
+      "returns_pkr": 0.0,
+      "gross_profit_pkr": 197306.55,
+      "gross_margin_pct": 20.55,
+      "returns_rate_pct": 0.0,
+      "avg_order_value_pkr": 30006.22,
+      "new_customers": 10,
+      "repeat_customers": 19,
+      "repeat_rate_pct": 65.52,
+      "revenue_target_pkr": 968200.0,
+      "revenue_variance_pct": -0.83,
+      "revenue_rag": "AMBER",
+      "revenue_mom_pct": 7.1,
+      "revenue_yoy_pct": 21.57
+    }
+  ],
+  "channels_monthly": [
+    {
+      "month": "2026-01",
+      "channel": "Store",
+      "orders": 15,
+      "sale_lines": 24,
+      "net_revenue_pkr": 288321.0,
+      "share_pct": 52.71,
+      "sessions": 36,
+      "conversion_pct": 41.67
+    },
+    {
+      "month": "2026-01",
+      "channel": "Online",
+      "orders": 6,
+      "sale_lines": 10,
+      "net_revenue_pkr": 151560.0,
+      "share_pct": 27.71,
+      "sessions": 158,
+      "conversion_pct": 3.8
+    },
+    {
+      "month": "2026-01",
+      "channel": "WhatsApp",
+      "orders": 4,
+      "sale_lines": 7,
+      "net_revenue_pkr": 107120.0,
+      "share_pct": 19.58,
+      "sessions": 22,
+      "conversion_pct": 18.18
+    },
+    {
+      "month": "2026-02",
+      "channel": "Store",
+      "orders": 17,
+      "sale_lines": 25,
+      "net_revenue_pkr": 470100.0,
+      "share_pct": 82.31,
+      "sessions": 40,
+      "conversion_pct": 42.5
+    },
+    {
+      "month": "2026-02",
+      "channel": "Online",
+      "orders": 5,
+      "sale_lines": 11,
+      "net_revenue_pkr": 91521.0,
+      "share_pct": 16.03,
+      "sessions": 132,
+      "conversion_pct": 3.79
+    },
+    {
+      "month": "2026-02",
+      "channel": "WhatsApp",
+      "orders": 2,
+      "sale_lines": 3,
+      "net_revenue_pkr": 9480.0,
+      "share_pct": 1.66,
+      "sessions": 11,
+      "conversion_pct": 18.18
+    },
+    {
+      "month": "2026-03",
+      "channel": "Store",
+      "orders": 21,
+      "sale_lines": 36,
+      "net_revenue_pkr": 341664.0,
+      "share_pct": 50.79,
+      "sessions": 50,
+      "conversion_pct": 42.0
+    },
+    {
+      "month": "2026-03",
+      "channel": "Online",
+      "orders": 15,
+      "sale_lines": 22,
+      "net_revenue_pkr": 186222.0,
+      "share_pct": 27.68,
+      "sessions": 375,
+      "conversion_pct": 4.0
+    },
+    {
+      "month": "2026-03",
+      "channel": "WhatsApp",
+      "orders": 6,
+      "sale_lines": 8,
+      "net_revenue_pkr": 144857.0,
+      "share_pct": 21.53,
+      "sessions": 33,
+      "conversion_pct": 18.18
+    },
+    {
+      "month": "2026-04",
+      "channel": "Store",
+      "orders": 23,
+      "sale_lines": 38,
+      "net_revenue_pkr": 455141.0,
+      "share_pct": 60.84,
+      "sessions": 55,
+      "conversion_pct": 41.82
+    },
+    {
+      "month": "2026-04",
+      "channel": "Online",
+      "orders": 8,
+      "sale_lines": 10,
+      "net_revenue_pkr": 149141.0,
+      "share_pct": 19.94,
+      "sessions": 200,
+      "conversion_pct": 4.0
+    },
+    {
+      "month": "2026-04",
+      "channel": "WhatsApp",
+      "orders": 4,
+      "sale_lines": 8,
+      "net_revenue_pkr": 143803.0,
+      "share_pct": 19.22,
+      "sessions": 22,
+      "conversion_pct": 18.18
+    },
+    {
+      "month": "2026-05",
+      "channel": "Store",
+      "orders": 19,
+      "sale_lines": 38,
+      "net_revenue_pkr": 323650.0,
+      "share_pct": 41.56,
+      "sessions": 45,
+      "conversion_pct": 42.22
+    },
+    {
+      "month": "2026-05",
+      "channel": "Online",
+      "orders": 12,
+      "sale_lines": 20,
+      "net_revenue_pkr": 287631.0,
+      "share_pct": 36.93,
+      "sessions": 293,
+      "conversion_pct": 4.1
+    },
+    {
+      "month": "2026-05",
+      "channel": "WhatsApp",
+      "orders": 6,
+      "sale_lines": 11,
+      "net_revenue_pkr": 167539.0,
+      "share_pct": 21.51,
+      "sessions": 33,
+      "conversion_pct": 18.18
+    },
+    {
+      "month": "2026-06",
+      "channel": "Store",
+      "orders": 38,
+      "sale_lines": 65,
+      "net_revenue_pkr": 582109.0,
+      "share_pct": 79.15,
+      "sessions": 90,
+      "conversion_pct": 42.22
+    },
+    {
+      "month": "2026-06",
+      "channel": "Online",
+      "orders": 5,
+      "sale_lines": 7,
+      "net_revenue_pkr": 93981.0,
+      "share_pct": 12.78,
+      "sessions": 122,
+      "conversion_pct": 4.1
+    },
+    {
+      "month": "2026-06",
+      "channel": "WhatsApp",
+      "orders": 4,
+      "sale_lines": 5,
+      "net_revenue_pkr": 59356.0,
+      "share_pct": 8.07,
+      "sessions": 22,
+      "conversion_pct": 18.18
+    },
+    {
+      "month": "2026-07",
+      "channel": "WhatsApp",
+      "orders": 6,
+      "sale_lines": 9,
+      "net_revenue_pkr": 297546.0,
+      "share_pct": 41.12,
+      "sessions": 33,
+      "conversion_pct": 18.18
+    },
+    {
+      "month": "2026-07",
+      "channel": "Store",
+      "orders": 13,
+      "sale_lines": 24,
+      "net_revenue_pkr": 218311.0,
+      "share_pct": 30.17,
+      "sessions": 31,
+      "conversion_pct": 41.94
+    },
+    {
+      "month": "2026-07",
+      "channel": "Online",
+      "orders": 13,
+      "sale_lines": 23,
+      "net_revenue_pkr": 207720.0,
+      "share_pct": 28.71,
+      "sessions": 310,
+      "conversion_pct": 4.19
+    },
+    {
+      "month": "2026-08",
+      "channel": "Store",
+      "orders": 15,
+      "sale_lines": 25,
+      "net_revenue_pkr": 242863.0,
+      "share_pct": 55.08,
+      "sessions": 36,
+      "conversion_pct": 41.67
+    },
+    {
+      "month": "2026-08",
+      "channel": "WhatsApp",
+      "orders": 6,
+      "sale_lines": 10,
+      "net_revenue_pkr": 143217.0,
+      "share_pct": 32.48,
+      "sessions": 33,
+      "conversion_pct": 18.18
+    },
+    {
+      "month": "2026-08",
+      "channel": "Online",
+      "orders": 2,
+      "sale_lines": 4,
+      "net_revenue_pkr": 54816.0,
+      "share_pct": 12.43,
+      "sessions": 125,
+      "conversion_pct": 1.6
+    },
+    {
+      "month": "2026-09",
+      "channel": "Store",
+      "orders": 16,
+      "sale_lines": 33,
+      "net_revenue_pkr": 419327.0,
+      "share_pct": 60.8,
+      "sessions": 38,
+      "conversion_pct": 42.11
+    },
+    {
+      "month": "2026-09",
+      "channel": "Online",
+      "orders": 7,
+      "sale_lines": 15,
+      "net_revenue_pkr": 246267.0,
+      "share_pct": 35.71,
+      "sessions": 250,
+      "conversion_pct": 2.8
+    },
+    {
+      "month": "2026-09",
+      "channel": "WhatsApp",
+      "orders": 3,
+      "sale_lines": 5,
+      "net_revenue_pkr": 24120.0,
+      "share_pct": 3.5,
+      "sessions": 17,
+      "conversion_pct": 17.65
+    },
+    {
+      "month": "2026-10",
+      "channel": "Store",
+      "orders": 19,
+      "sale_lines": 34,
+      "net_revenue_pkr": 505937.0,
+      "share_pct": 60.55,
+      "sessions": 45,
+      "conversion_pct": 42.22
+    },
+    {
+      "month": "2026-10",
+      "channel": "Online",
+      "orders": 13,
+      "sale_lines": 23,
+      "net_revenue_pkr": 174475.0,
+      "share_pct": 20.88,
+      "sessions": 271,
+      "conversion_pct": 4.8
+    },
+    {
+      "month": "2026-10",
+      "channel": "WhatsApp",
+      "orders": 6,
+      "sale_lines": 9,
+      "net_revenue_pkr": 155099.0,
+      "share_pct": 18.56,
+      "sessions": 33,
+      "conversion_pct": 18.18
+    },
+    {
+      "month": "2026-11",
+      "channel": "Online",
+      "orders": 18,
+      "sale_lines": 34,
+      "net_revenue_pkr": 473378.0,
+      "share_pct": 52.8,
+      "sessions": 346,
+      "conversion_pct": 5.2
+    },
+    {
+      "month": "2026-11",
+      "channel": "Store",
+      "orders": 16,
+      "sale_lines": 27,
+      "net_revenue_pkr": 378991.0,
+      "share_pct": 42.27,
+      "sessions": 38,
+      "conversion_pct": 42.11
+    },
+    {
+      "month": "2026-11",
+      "channel": "WhatsApp",
+      "orders": 4,
+      "sale_lines": 7,
+      "net_revenue_pkr": 44213.0,
+      "share_pct": 4.93,
+      "sessions": 22,
+      "conversion_pct": 18.18
+    },
+    {
+      "month": "2026-12",
+      "channel": "Store",
+      "orders": 12,
+      "sale_lines": 20,
+      "net_revenue_pkr": 422135.0,
+      "share_pct": 43.96,
+      "sessions": 29,
+      "conversion_pct": 41.38
+    },
+    {
+      "month": "2026-12",
+      "channel": "Online",
+      "orders": 14,
+      "sale_lines": 20,
+      "net_revenue_pkr": 354515.0,
+      "share_pct": 36.92,
+      "sessions": 280,
+      "conversion_pct": 5.0
+    },
+    {
+      "month": "2026-12",
+      "channel": "WhatsApp",
+      "orders": 6,
+      "sale_lines": 11,
+      "net_revenue_pkr": 183549.0,
+      "share_pct": 19.12,
+      "sessions": 33,
+      "conversion_pct": 18.18
+    }
+  ],
+  "regions_monthly": [
+    {
+      "month": "2026-01",
+      "region": "Lahore",
+      "orders": 13,
+      "sale_lines": 23,
+      "net_revenue_pkr": 424015.0,
+      "share_pct": 77.52,
+      "gross_profit_pkr": 87520.74,
+      "margin_pct": 20.64,
+      "avg_order_value_pkr": 32616.54
+    },
+    {
+      "month": "2026-01",
+      "region": "Faisalabad",
+      "orders": 3,
+      "sale_lines": 5,
+      "net_revenue_pkr": 65445.0,
+      "share_pct": 11.96,
+      "gross_profit_pkr": 14837.08,
+      "margin_pct": 22.67,
+      "avg_order_value_pkr": 21815.0
+    },
+    {
+      "month": "2026-01",
+      "region": "Islamabad",
+      "orders": 4,
+      "sale_lines": 5,
+      "net_revenue_pkr": 34404.0,
+      "share_pct": 6.29,
+      "gross_profit_pkr": 10411.06,
+      "margin_pct": 30.26,
+      "avg_order_value_pkr": 8601.0
+    },
+    {
+      "month": "2026-01",
+      "region": "Rawalpindi",
+      "orders": 3,
+      "sale_lines": 5,
+      "net_revenue_pkr": 13911.0,
+      "share_pct": 2.54,
+      "gross_profit_pkr": 3813.12,
+      "margin_pct": 27.41,
+      "avg_order_value_pkr": 4637.0
+    },
+    {
+      "month": "2026-01",
+      "region": "Multan",
+      "orders": 2,
+      "sale_lines": 3,
+      "net_revenue_pkr": 9226.0,
+      "share_pct": 1.69,
+      "gross_profit_pkr": 3063.42,
+      "margin_pct": 33.2,
+      "avg_order_value_pkr": 4613.0
+    },
+    {
+      "month": "2026-02",
+      "region": "Lahore",
+      "orders": 12,
+      "sale_lines": 19,
+      "net_revenue_pkr": 232061.0,
+      "share_pct": 40.63,
+      "gross_profit_pkr": 56720.6,
+      "margin_pct": 24.44,
+      "avg_order_value_pkr": 19338.42
+    },
+    {
+      "month": "2026-02",
+      "region": "Multan",
+      "orders": 2,
+      "sale_lines": 3,
+      "net_revenue_pkr": 149687.0,
+      "share_pct": 26.21,
+      "gross_profit_pkr": 27990.92,
+      "margin_pct": 18.7,
+      "avg_order_value_pkr": 74843.5
+    },
+    {
+      "month": "2026-02",
+      "region": "Islamabad",
+      "orders": 4,
+      "sale_lines": 9,
+      "net_revenue_pkr": 105296.0,
+      "share_pct": 18.44,
+      "gross_profit_pkr": 22551.32,
+      "margin_pct": 21.42,
+      "avg_order_value_pkr": 26324.0
+    },
+    {
+      "month": "2026-02",
+      "region": "Rawalpindi",
+      "orders": 2,
+      "sale_lines": 3,
+      "net_revenue_pkr": 61284.0,
+      "share_pct": 10.73,
+      "gross_profit_pkr": 13424.21,
+      "margin_pct": 21.9,
+      "avg_order_value_pkr": 30642.0
+    },
+    {
+      "month": "2026-02",
+      "region": "Faisalabad",
+      "orders": 4,
+      "sale_lines": 5,
+      "net_revenue_pkr": 22773.0,
+      "share_pct": 3.99,
+      "gross_profit_pkr": 7540.09,
+      "margin_pct": 33.11,
+      "avg_order_value_pkr": 5693.25
+    },
+    {
+      "month": "2026-03",
+      "region": "Multan",
+      "orders": 8,
+      "sale_lines": 17,
+      "net_revenue_pkr": 263844.0,
+      "share_pct": 39.22,
+      "gross_profit_pkr": 53872.75,
+      "margin_pct": 20.42,
+      "avg_order_value_pkr": 32980.5
+    },
+    {
+      "month": "2026-03",
+      "region": "Lahore",
+      "orders": 14,
+      "sale_lines": 23,
+      "net_revenue_pkr": 215466.0,
+      "share_pct": 32.03,
+      "gross_profit_pkr": 50567.65,
+      "margin_pct": 23.47,
+      "avg_order_value_pkr": 15390.43
+    },
+    {
+      "month": "2026-03",
+      "region": "Rawalpindi",
+      "orders": 9,
+      "sale_lines": 14,
+      "net_revenue_pkr": 106435.0,
+      "share_pct": 15.82,
+      "gross_profit_pkr": 32119.89,
+      "margin_pct": 30.18,
+      "avg_order_value_pkr": 11826.11
+    },
+    {
+      "month": "2026-03",
+      "region": "Faisalabad",
+      "orders": 6,
+      "sale_lines": 7,
+      "net_revenue_pkr": 53222.0,
+      "share_pct": 7.91,
+      "gross_profit_pkr": 15121.49,
+      "margin_pct": 28.41,
+      "avg_order_value_pkr": 8870.33
+    },
+    {
+      "month": "2026-03",
+      "region": "Islamabad",
+      "orders": 5,
+      "sale_lines": 5,
+      "net_revenue_pkr": 33776.0,
+      "share_pct": 5.02,
+      "gross_profit_pkr": 10612.97,
+      "margin_pct": 31.42,
+      "avg_order_value_pkr": 6755.2
+    },
+    {
+      "month": "2026-04",
+      "region": "Lahore",
+      "orders": 12,
+      "sale_lines": 21,
+      "net_revenue_pkr": 257149.0,
+      "share_pct": 34.37,
+      "gross_profit_pkr": 56962.41,
+      "margin_pct": 22.15,
+      "avg_order_value_pkr": 21429.08
+    },
+    {
+      "month": "2026-04",
+      "region": "Faisalabad",
+      "orders": 7,
+      "sale_lines": 12,
+      "net_revenue_pkr": 222476.0,
+      "share_pct": 29.74,
+      "gross_profit_pkr": 51658.75,
+      "margin_pct": 23.22,
+      "avg_order_value_pkr": 31782.29
+    },
+    {
+      "month": "2026-04",
+      "region": "Multan",
+      "orders": 4,
+      "sale_lines": 7,
+      "net_revenue_pkr": 104095.0,
+      "share_pct": 13.91,
+      "gross_profit_pkr": 21674.66,
+      "margin_pct": 20.82,
+      "avg_order_value_pkr": 26023.75
+    },
+    {
+      "month": "2026-04",
+      "region": "Islamabad",
+      "orders": 7,
+      "sale_lines": 8,
+      "net_revenue_pkr": 88604.0,
+      "share_pct": 11.84,
+      "gross_profit_pkr": 21038.9,
+      "margin_pct": 23.74,
+      "avg_order_value_pkr": 12657.71
+    },
+    {
+      "month": "2026-04",
+      "region": "Rawalpindi",
+      "orders": 5,
+      "sale_lines": 8,
+      "net_revenue_pkr": 75761.0,
+      "share_pct": 10.13,
+      "gross_profit_pkr": 15934.38,
+      "margin_pct": 21.03,
+      "avg_order_value_pkr": 15152.2
+    },
+    {
+      "month": "2026-05",
+      "region": "Lahore",
+      "orders": 19,
+      "sale_lines": 37,
+      "net_revenue_pkr": 542369.0,
+      "share_pct": 69.64,
+      "gross_profit_pkr": 118774.92,
+      "margin_pct": 21.9,
+      "avg_order_value_pkr": 28545.74
+    },
+    {
+      "month": "2026-05",
+      "region": "Rawalpindi",
+      "orders": 3,
+      "sale_lines": 6,
+      "net_revenue_pkr": 115868.0,
+      "share_pct": 14.88,
+      "gross_profit_pkr": 25825.72,
+      "margin_pct": 22.29,
+      "avg_order_value_pkr": 38622.67
+    },
+    {
+      "month": "2026-05",
+      "region": "Multan",
+      "orders": 6,
+      "sale_lines": 8,
+      "net_revenue_pkr": 50628.0,
+      "share_pct": 6.5,
+      "gross_profit_pkr": 13968.75,
+      "margin_pct": 27.59,
+      "avg_order_value_pkr": 8438.0
+    },
+    {
+      "month": "2026-05",
+      "region": "Faisalabad",
+      "orders": 5,
+      "sale_lines": 8,
+      "net_revenue_pkr": 39729.0,
+      "share_pct": 5.1,
+      "gross_profit_pkr": 13240.42,
+      "margin_pct": 33.33,
+      "avg_order_value_pkr": 7945.8
+    },
+    {
+      "month": "2026-05",
+      "region": "Islamabad",
+      "orders": 4,
+      "sale_lines": 10,
+      "net_revenue_pkr": 30226.0,
+      "share_pct": 3.88,
+      "gross_profit_pkr": 8297.22,
+      "margin_pct": 27.45,
+      "avg_order_value_pkr": 7556.5
+    },
+    {
+      "month": "2026-06",
+      "region": "Lahore",
+      "orders": 20,
+      "sale_lines": 29,
+      "net_revenue_pkr": 272346.0,
+      "share_pct": 37.03,
+      "gross_profit_pkr": 60841.49,
+      "margin_pct": 22.34,
+      "avg_order_value_pkr": 13617.3
+    },
+    {
+      "month": "2026-06",
+      "region": "Faisalabad",
+      "orders": 7,
+      "sale_lines": 11,
+      "net_revenue_pkr": 156804.0,
+      "share_pct": 21.32,
+      "gross_profit_pkr": 37980.42,
+      "margin_pct": 24.22,
+      "avg_order_value_pkr": 22400.57
+    },
+    {
+      "month": "2026-06",
+      "region": "Rawalpindi",
+      "orders": 4,
+      "sale_lines": 9,
+      "net_revenue_pkr": 108580.0,
+      "share_pct": 14.76,
+      "gross_profit_pkr": 22107.02,
+      "margin_pct": 20.36,
+      "avg_order_value_pkr": 27145.0
+    },
+    {
+      "month": "2026-06",
+      "region": "Multan",
+      "orders": 9,
+      "sale_lines": 16,
+      "net_revenue_pkr": 102390.0,
+      "share_pct": 13.92,
+      "gross_profit_pkr": 27594.15,
+      "margin_pct": 26.95,
+      "avg_order_value_pkr": 11376.67
+    },
+    {
+      "month": "2026-06",
+      "region": "Islamabad",
+      "orders": 7,
+      "sale_lines": 12,
+      "net_revenue_pkr": 95326.0,
+      "share_pct": 12.96,
+      "gross_profit_pkr": 21297.43,
+      "margin_pct": 22.34,
+      "avg_order_value_pkr": 13618.0
+    },
+    {
+      "month": "2026-07",
+      "region": "Lahore",
+      "orders": 17,
+      "sale_lines": 29,
+      "net_revenue_pkr": 453844.0,
+      "share_pct": 62.72,
+      "gross_profit_pkr": 97260.36,
+      "margin_pct": 21.43,
+      "avg_order_value_pkr": 26696.71
+    },
+    {
+      "month": "2026-07",
+      "region": "Faisalabad",
+      "orders": 4,
+      "sale_lines": 9,
+      "net_revenue_pkr": 101780.0,
+      "share_pct": 14.07,
+      "gross_profit_pkr": 23200.7,
+      "margin_pct": 22.79,
+      "avg_order_value_pkr": 25445.0
+    },
+    {
+      "month": "2026-07",
+      "region": "Rawalpindi",
+      "orders": 3,
+      "sale_lines": 4,
+      "net_revenue_pkr": 100233.0,
+      "share_pct": 13.85,
+      "gross_profit_pkr": 22595.39,
+      "margin_pct": 22.54,
+      "avg_order_value_pkr": 33411.0
+    },
+    {
+      "month": "2026-07",
+      "region": "Multan",
+      "orders": 4,
+      "sale_lines": 7,
+      "net_revenue_pkr": 44355.0,
+      "share_pct": 6.13,
+      "gross_profit_pkr": 13722.64,
+      "margin_pct": 30.94,
+      "avg_order_value_pkr": 11088.75
+    },
+    {
+      "month": "2026-07",
+      "region": "Islamabad",
+      "orders": 4,
+      "sale_lines": 7,
+      "net_revenue_pkr": 23365.0,
+      "share_pct": 3.23,
+      "gross_profit_pkr": 8025.93,
+      "margin_pct": 34.35,
+      "avg_order_value_pkr": 5841.25
+    },
+    {
+      "month": "2026-08",
+      "region": "Lahore",
+      "orders": 11,
+      "sale_lines": 17,
+      "net_revenue_pkr": 245852.0,
+      "share_pct": 55.76,
+      "gross_profit_pkr": 52039.35,
+      "margin_pct": 21.17,
+      "avg_order_value_pkr": 22350.18
+    },
+    {
+      "month": "2026-08",
+      "region": "Rawalpindi",
+      "orders": 4,
+      "sale_lines": 8,
+      "net_revenue_pkr": 96676.0,
+      "share_pct": 21.93,
+      "gross_profit_pkr": 23361.19,
+      "margin_pct": 24.16,
+      "avg_order_value_pkr": 24169.0
+    },
+    {
+      "month": "2026-08",
+      "region": "Islamabad",
+      "orders": 4,
+      "sale_lines": 6,
+      "net_revenue_pkr": 58302.0,
+      "share_pct": 13.22,
+      "gross_profit_pkr": 18399.65,
+      "margin_pct": 31.56,
+      "avg_order_value_pkr": 14575.5
+    },
+    {
+      "month": "2026-08",
+      "region": "Faisalabad",
+      "orders": 4,
+      "sale_lines": 8,
+      "net_revenue_pkr": 40066.0,
+      "share_pct": 9.09,
+      "gross_profit_pkr": 11831.31,
+      "margin_pct": 29.53,
+      "avg_order_value_pkr": 10016.5
+    },
+    {
+      "month": "2026-09",
+      "region": "Lahore",
+      "orders": 8,
+      "sale_lines": 14,
+      "net_revenue_pkr": 185878.0,
+      "share_pct": 26.95,
+      "gross_profit_pkr": 37742.61,
+      "margin_pct": 20.31,
+      "avg_order_value_pkr": 23234.75
+    },
+    {
+      "month": "2026-09",
+      "region": "Rawalpindi",
+      "orders": 5,
+      "sale_lines": 9,
+      "net_revenue_pkr": 182096.0,
+      "share_pct": 26.4,
+      "gross_profit_pkr": 37505.19,
+      "margin_pct": 20.6,
+      "avg_order_value_pkr": 36419.2
+    },
+    {
+      "month": "2026-09",
+      "region": "Multan",
+      "orders": 4,
+      "sale_lines": 9,
+      "net_revenue_pkr": 133317.0,
+      "share_pct": 19.33,
+      "gross_profit_pkr": 26144.92,
+      "margin_pct": 19.61,
+      "avg_order_value_pkr": 33329.25
+    },
+    {
+      "month": "2026-09",
+      "region": "Faisalabad",
+      "orders": 4,
+      "sale_lines": 11,
+      "net_revenue_pkr": 103534.0,
+      "share_pct": 15.01,
+      "gross_profit_pkr": 23273.01,
+      "margin_pct": 22.48,
+      "avg_order_value_pkr": 25883.5
+    },
+    {
+      "month": "2026-09",
+      "region": "Islamabad",
+      "orders": 5,
+      "sale_lines": 10,
+      "net_revenue_pkr": 84889.0,
+      "share_pct": 12.31,
+      "gross_profit_pkr": 20650.83,
+      "margin_pct": 24.33,
+      "avg_order_value_pkr": 16977.8
+    },
+    {
+      "month": "2026-10",
+      "region": "Lahore",
+      "orders": 13,
+      "sale_lines": 27,
+      "net_revenue_pkr": 410183.0,
+      "share_pct": 49.09,
+      "gross_profit_pkr": 82922.67,
+      "margin_pct": 20.22,
+      "avg_order_value_pkr": 31552.54
+    },
+    {
+      "month": "2026-10",
+      "region": "Islamabad",
+      "orders": 8,
+      "sale_lines": 14,
+      "net_revenue_pkr": 146752.0,
+      "share_pct": 17.56,
+      "gross_profit_pkr": 33044.4,
+      "margin_pct": 22.52,
+      "avg_order_value_pkr": 18344.0
+    },
+    {
+      "month": "2026-10",
+      "region": "Faisalabad",
+      "orders": 4,
+      "sale_lines": 7,
+      "net_revenue_pkr": 141893.0,
+      "share_pct": 16.98,
+      "gross_profit_pkr": 27094.35,
+      "margin_pct": 19.09,
+      "avg_order_value_pkr": 35473.25
+    },
+    {
+      "month": "2026-10",
+      "region": "Rawalpindi",
+      "orders": 8,
+      "sale_lines": 12,
+      "net_revenue_pkr": 115488.0,
+      "share_pct": 13.82,
+      "gross_profit_pkr": 28798.06,
+      "margin_pct": 24.94,
+      "avg_order_value_pkr": 14436.0
+    },
+    {
+      "month": "2026-10",
+      "region": "Multan",
+      "orders": 5,
+      "sale_lines": 6,
+      "net_revenue_pkr": 21195.0,
+      "share_pct": 2.54,
+      "gross_profit_pkr": 5525.87,
+      "margin_pct": 26.07,
+      "avg_order_value_pkr": 4239.0
+    },
+    {
+      "month": "2026-11",
+      "region": "Lahore",
+      "orders": 12,
+      "sale_lines": 21,
+      "net_revenue_pkr": 279941.0,
+      "share_pct": 31.22,
+      "gross_profit_pkr": 64365.67,
+      "margin_pct": 22.99,
+      "avg_order_value_pkr": 23328.42
+    },
+    {
+      "month": "2026-11",
+      "region": "Rawalpindi",
+      "orders": 7,
+      "sale_lines": 10,
+      "net_revenue_pkr": 251417.0,
+      "share_pct": 28.04,
+      "gross_profit_pkr": 46078.7,
+      "margin_pct": 18.33,
+      "avg_order_value_pkr": 35916.71
+    },
+    {
+      "month": "2026-11",
+      "region": "Islamabad",
+      "orders": 9,
+      "sale_lines": 19,
+      "net_revenue_pkr": 220706.0,
+      "share_pct": 24.62,
+      "gross_profit_pkr": 53513.2,
+      "margin_pct": 24.25,
+      "avg_order_value_pkr": 24522.89
+    },
+    {
+      "month": "2026-11",
+      "region": "Multan",
+      "orders": 6,
+      "sale_lines": 12,
+      "net_revenue_pkr": 88519.0,
+      "share_pct": 9.87,
+      "gross_profit_pkr": 21549.48,
+      "margin_pct": 24.34,
+      "avg_order_value_pkr": 14753.17
+    },
+    {
+      "month": "2026-11",
+      "region": "Faisalabad",
+      "orders": 4,
+      "sale_lines": 6,
+      "net_revenue_pkr": 55999.0,
+      "share_pct": 6.25,
+      "gross_profit_pkr": 12042.71,
+      "margin_pct": 21.51,
+      "avg_order_value_pkr": 13999.75
+    },
+    {
+      "month": "2026-12",
+      "region": "Lahore",
+      "orders": 16,
+      "sale_lines": 30,
+      "net_revenue_pkr": 612689.0,
+      "share_pct": 63.81,
+      "gross_profit_pkr": 125543.04,
+      "margin_pct": 20.49,
+      "avg_order_value_pkr": 38293.06
+    },
+    {
+      "month": "2026-12",
+      "region": "Rawalpindi",
+      "orders": 6,
+      "sale_lines": 9,
+      "net_revenue_pkr": 226976.0,
+      "share_pct": 23.64,
+      "gross_profit_pkr": 47115.58,
+      "margin_pct": 20.76,
+      "avg_order_value_pkr": 37829.33
+    },
+    {
+      "month": "2026-12",
+      "region": "Faisalabad",
+      "orders": 3,
+      "sale_lines": 4,
+      "net_revenue_pkr": 92142.0,
+      "share_pct": 9.6,
+      "gross_profit_pkr": 17071.09,
+      "margin_pct": 18.53,
+      "avg_order_value_pkr": 30714.0
+    },
+    {
+      "month": "2026-12",
+      "region": "Islamabad",
+      "orders": 3,
+      "sale_lines": 4,
+      "net_revenue_pkr": 22228.0,
+      "share_pct": 2.31,
+      "gross_profit_pkr": 6223.73,
+      "margin_pct": 28.0,
+      "avg_order_value_pkr": 7409.33
+    },
+    {
+      "month": "2026-12",
+      "region": "Multan",
+      "orders": 4,
+      "sale_lines": 4,
+      "net_revenue_pkr": 6164.0,
+      "share_pct": 0.64,
+      "gross_profit_pkr": 1353.11,
+      "margin_pct": 21.95,
+      "avg_order_value_pkr": 1541.0
+    }
+  ],
+  "missing_region_months": [
+    {
+      "month": "2026-08",
+      "region": "Multan"
+    }
+  ],
+  "story": {
+    "situation": "Ravi Traders opened 2026 climbing: January took PKR 547,001 \u2014 a slow start \u2014 and by May the shop was doing PKR 778,820 a month, 37 orders, and the first half closed at PKR 4,053,196 across 210 orders. Lahore was already the engine: 48.0% of the year's revenue would come from the home city.",
+    "complication": "Then August fell -39.1% in one month \u2014 PKR 723,577 down to PKR 440,896 \u2014 and September stayed soft at PKR 689,714. The cause shows in the data, not in hindsight: August's Online traffic collapsed with the courier disruption \u2014 only 2 Online orders all month (from 13 in July) at 1.6% conversion on 125 sessions, and Online revenue fell to PKR 54,816 \u2014 12.4% of the month, down from 28.7% in July.",
+    "turning_point": "October is the turn: a second courier started, Online conversion recovered to 4.8%, and revenue jumped +21.1% in a month to PKR 835,511. From October on, Online never gave the lead back \u2014 it ended December at 5.0% conversion and 36.9% of the month's revenue.",
+    "resolution": "The second half closed at PKR 4,546,479 \u2014 PKR 493,283 more than the first half (+12.2%) \u2014 and December was the year's biggest month at PKR 960,199 with 32 orders. The recovery was driven by Online: PKR 960,056 in H1 to PKR 1,511,171 in H2 (+57.4%), its share of revenue rising from 23.7% to 33.2%, with Rawalpindi adding PKR 491,047 on top. The year ends at PKR 8,599,675 across 399 orders at 22.3% gross margin.",
+    "counter_intuitive": "The finding that changes the plan: Lahore is 48.0% of the year's revenue (PKR 4,131,793) but keeps only 21.6% of each rupee \u2014 the lowest margin of any region \u2014 while Islamabad, just 11.0% of revenue, keeps 24.8%. The home city is the volume market, not the profit market: Lahore buys the most Electronics (Electronics is 66.7% of the year's revenue at 18.0% margin, the lowest of any category). And the busiest month is not the most profitable per rupee: December ran at 20.6% margin, below January's 21.9% \u2014 the winter sale filled the shop with the lowest-margin stock."
+  },
+  "decisions": [
+    {
+      "decision": "Put the next rupee of stock and ads behind Online and the Lahore Online push, not the shop floor.",
+      "why": "Online grew +57.4% from H1 to H2 (PKR 960,056 to PKR 1,511,171), and the region that travelled with it grew too \u2014 Rawalpindi added PKR 491,047 (+101.9%); Store's share fell from 60.7% to 48.1% over the same period.",
+      "action": "Keep the second courier, hold Online conversion above 4% (it reached 5.0% in December), and repeat the Lahore Online push every quarter."
+    },
+    {
+      "decision": "Never let one courier be a single point of failure again.",
+      "why": "August cost PKR 282,681 of revenue in a single month (-39.1%) while Online managed only 2 orders, and September stayed soft at PKR 689,714 because the flood-delayed stock had not arrived.",
+      "action": "A backup courier on standby before the monsoon, and a 4-week buffer of the fast-moving lines ordered in July \u2014 the two months together cost roughly PKR 316,544 against a normal July."
+    },
+    {
+      "decision": "Sell more of what keeps the rupee \u2014 grow the high-margin regions and categories, not just Lahore.",
+      "why": "Lahore is 48.0% of revenue at 21.6% margin, while Islamabad keeps 24.8% on PKR 943,874 of revenue; and Electronics is 66.7% of revenue at 18.0% margin, while Clothing keeps 37.9%. Every PKR 100,000 shifted from Electronics to Clothing earns about PKR 19,980 more profit.",
+      "action": "Give Islamabad and Faisalabad the same Online push Lahore got, and give Clothing and Home & Kitchen the front of the shop in the next sale \u2014 and judge the next sale on margin, not just revenue."
+    }
+  ],
+  "attention": [
+    "August 2026: revenue -39.1% MoM \u2014 Online conversion 1.6% on 125 sessions, only 2 Online orders (courier disruption).",
+    "September 2026: still soft at PKR 689,714 (-7.0% vs target) \u2014 flood-delayed stock.",
+    "December: biggest month (PKR 960,199) but margin 20.6%, the year's lowest and below January's 21.9% \u2014 the winter sale was Electronics-heavy.",
+    "December missed its revenue target by PKR 8,001 (PKR 960,199 vs PKR 968,200) \u2014 effectively exactly on plan.",
+    "December returned nothing \u2014 0 lines returned, the cleanest month of the year for returns.",
+    "Lowest-margin month: December 2026 at 20.6% margin.",
+    "Returns ran at 2.3% of gross sales for the year (PKR 204,189 of PKR 8,803,864).",
+    "Repeat rate reached 66% in December, up from 0% in January."
+  ],
+  "narrative": [
+    "Ravi Traders opened 2026 climbing: January took PKR 547,001 \u2014 a slow start \u2014 and by May the shop was doing PKR 778,820 a month, 37 orders, and the first half closed at PKR 4,053,196 across 210 orders. Lahore was already the engine: 48.0% of the year's revenue would come from the home city.",
+    "Then August fell -39.1% in one month \u2014 PKR 723,577 down to PKR 440,896 \u2014 and September stayed soft at PKR 689,714. The cause shows in the data, not in hindsight: August's Online traffic collapsed with the courier disruption \u2014 only 2 Online orders all month (from 13 in July) at 1.6% conversion on 125 sessions, and Online revenue fell to PKR 54,816 \u2014 12.4% of the month, down from 28.7% in July.",
+    "October is the turn: a second courier started, Online conversion recovered to 4.8%, and revenue jumped +21.1% in a month to PKR 835,511. From October on, Online never gave the lead back \u2014 it ended December at 5.0% conversion and 36.9% of the month's revenue.",
+    "The second half closed at PKR 4,546,479 \u2014 PKR 493,283 more than the first half (+12.2%) \u2014 and December was the year's biggest month at PKR 960,199 with 32 orders. The recovery was driven by Online: PKR 960,056 in H1 to PKR 1,511,171 in H2 (+57.4%), its share of revenue rising from 23.7% to 33.2%, with Rawalpindi adding PKR 491,047 on top. The year ends at PKR 8,599,675 across 399 orders at 22.3% gross margin.",
+    "The finding that changes the plan: Lahore is 48.0% of the year's revenue (PKR 4,131,793) but keeps only 21.6% of each rupee \u2014 the lowest margin of any region \u2014 while Islamabad, just 11.0% of revenue, keeps 24.8%. The home city is the volume market, not the profit market: Lahore buys the most Electronics (Electronics is 66.7% of the year's revenue at 18.0% margin, the lowest of any category). And the busiest month is not the most profitable per rupee: December ran at 20.6% margin, below January's 21.9% \u2014 the winter sale filled the shop with the lowest-margin stock."
+  ]
+}

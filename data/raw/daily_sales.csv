@@ -1,0 +1,682 @@
+order_id,sale_date,customer_id,customer_type,channel,region,product,category,qty,unit_price_pkr,unit_cost_pkr,line_amount_pkr,returned
+ORD-20260103-0007,2026-01-03,CUST-172,new,Store,Lahore,Shampoo 1L,Beauty & Care,3,1161,786.25,3483,0
+ORD-20260103-0007,2026-01-03,CUST-172,new,Store,Lahore,Tea 500g,Groceries,1,738,579.9,738,0
+ORD-20260104-0015,2026-01-04,CUST-491,new,Store,Rawalpindi,Winter Shawl,Clothing,1,2686,1685.0,2686,0
+ORD-20260108-0018,2026-01-08,CUST-541,new,WhatsApp,Lahore,Water Dispenser,Home & Kitchen,1,15996,11012.35,15996,0
+ORD-20260108-0018,2026-01-08,CUST-541,new,WhatsApp,Lahore,Cooking Oil 2L,Groceries,1,1335,1052.4,1335,0
+ORD-20260110-0016,2026-01-10,CUST-585,new,Online,Islamabad,Basmati Rice 5kg,Groceries,3,1570,1236.96,4710,0
+ORD-20260110-0016,2026-01-10,CUST-585,new,Online,Islamabad,Body Lotion,Beauty & Care,1,1448,968.9,1448,0
+ORD-20260111-0020,2026-01-11,CUST-516,new,Store,Faisalabad,Hoodie,Clothing,2,4008,2515.74,8016,0
+ORD-20260112-0008,2026-01-12,CUST-239,new,Store,Multan,Flour 5kg,Groceries,3,549,436.49,1647,0
+ORD-20260113-0001,2026-01-13,CUST-585,repeat,Store,Lahore,Washing Machine,Electronics,1,46948,38193.11,46948,0
+ORD-20260113-0001,2026-01-13,CUST-585,repeat,Store,Lahore,LED TV 43in,Electronics,1,48556,40462.84,48556,0
+ORD-20260113-0002,2026-01-13,CUST-585,repeat,Store,Rawalpindi,Ghee 2.5kg,Groceries,2,1818,1432.52,3636,0
+ORD-20260113-0011,2026-01-13,CUST-172,repeat,Store,Lahore,Ghee 2.5kg,Groceries,1,1843,1453.29,1843,0
+ORD-20260113-0011,2026-01-13,CUST-172,repeat,Store,Lahore,Ghee 2.5kg,Groceries,2,1842,1410.51,3684,0
+ORD-20260113-0017,2026-01-13,CUST-546,new,Store,Faisalabad,Men Kurta,Clothing,2,3369,2075.36,6738,0
+ORD-20260115-0005,2026-01-15,CUST-585,repeat,Store,Islamabad,Men Kurta,Clothing,2,3668,2272.29,7336,1
+ORD-20260119-0003,2026-01-19,CUST-585,repeat,WhatsApp,Lahore,Non-stick Cookware Set,Home & Kitchen,2,9173,6451.91,18346,0
+ORD-20260119-0003,2026-01-19,CUST-585,repeat,WhatsApp,Lahore,Winter Shawl,Clothing,1,2708,1710.95,2708,0
+ORD-20260119-0004,2026-01-19,CUST-585,repeat,Store,Lahore,Ceiling Fan,Electronics,1,9715,8099.96,9715,0
+ORD-20260119-0004,2026-01-19,CUST-585,repeat,Store,Lahore,Ghee 2.5kg,Groceries,2,1925,1492.72,3850,0
+ORD-20260120-0009,2026-01-20,CUST-284,new,Store,Lahore,Kids Suit,Clothing,2,2037,1255.11,4074,0
+ORD-20260120-0019,2026-01-20,CUST-191,new,Store,Rawalpindi,Ghee 2.5kg,Groceries,2,1791,1396.65,3582,0
+ORD-20260120-0019,2026-01-20,CUST-191,new,Store,Rawalpindi,Basmati Rice 5kg,Groceries,1,1794,1393.32,1794,0
+ORD-20260120-0019,2026-01-20,CUST-191,new,Store,Rawalpindi,Kids Suit,Clothing,1,2213,1361.22,2213,0
+ORD-20260120-0024,2026-01-20,CUST-172,repeat,Store,Multan,Men Kurta,Clothing,2,3383,2109.95,6766,0
+ORD-20260120-0024,2026-01-20,CUST-172,repeat,Store,Multan,Sugar 2kg,Groceries,3,271,211.07,813,0
+ORD-20260124-0025,2026-01-24,CUST-329,new,Store,Faisalabad,Ghee 2.5kg,Groceries,1,1820,1438.22,1820,0
+ORD-20260124-0025,2026-01-24,CUST-329,new,Store,Faisalabad,Pressure Cooker,Home & Kitchen,2,6569,4511.01,13138,1
+ORD-20260124-0025,2026-01-24,CUST-329,new,Store,Faisalabad,Washing Machine,Electronics,1,48871,39987.5,48871,0
+ORD-20260126-0006,2026-01-26,CUST-585,repeat,Online,Lahore,Pressure Cooker,Home & Kitchen,2,6313,4358.16,12626,0
+ORD-20260126-0006,2026-01-26,CUST-585,repeat,Online,Lahore,Dinner Set 32pc,Home & Kitchen,1,11887,8378.44,11887,0
+ORD-20260126-0006,2026-01-26,CUST-585,repeat,Online,Lahore,Hoodie,Clothing,2,4118,2597.52,8236,0
+ORD-20260127-0021,2026-01-27,CUST-541,repeat,WhatsApp,Lahore,Sugar 2kg,Groceries,2,242,191.6,484,0
+ORD-20260127-0021,2026-01-27,CUST-541,repeat,WhatsApp,Lahore,Washing Machine,Electronics,1,45031,37407.82,45031,0
+ORD-20260128-0010,2026-01-28,CUST-585,repeat,Store,Lahore,Refrigerator,Electronics,1,76848,62033.55,76848,0
+ORD-20260129-0022,2026-01-29,CUST-191,repeat,Online,Lahore,Bed Sheet Set,Home & Kitchen,2,3544,2463.27,7088,0
+ORD-20260130-0013,2026-01-30,CUST-172,repeat,Online,Islamabad,Winter Shawl,Clothing,2,2513,1574.25,5026,0
+ORD-20260130-0014,2026-01-30,CUST-491,repeat,Online,Lahore,Washing Machine,Electronics,1,45730,37910.75,45730,0
+ORD-20260131-0012,2026-01-31,CUST-239,repeat,WhatsApp,Islamabad,Dinner Set 32pc,Home & Kitchen,2,11610,8082.33,23220,0
+ORD-20260131-0023,2026-01-31,CUST-516,repeat,Online,Lahore,Tea 500g,Groceries,3,697,553.44,2091,0
+ORD-20260131-0023,2026-01-31,CUST-516,repeat,Online,Lahore,Smartphone 5G,Electronics,1,52718,43738.23,52718,0
+ORD-20260203-0034,2026-02-03,CUST-585,repeat,Online,Lahore,Basmati Rice 5kg,Groceries,2,1572,1227.04,3144,0
+ORD-20260203-0034,2026-02-03,CUST-585,repeat,Online,Lahore,Basmati Rice 5kg,Groceries,3,1548,1211.24,4644,0
+ORD-20260204-0030,2026-02-04,CUST-493,new,Store,Lahore,Curtain Set,Home & Kitchen,2,5130,3553.2,10260,0
+ORD-20260204-0030,2026-02-04,CUST-493,new,Store,Lahore,Formal Shirt,Clothing,1,2720,1713.15,2720,0
+ORD-20260204-0035,2026-02-04,CUST-284,repeat,Store,Rawalpindi,Non-stick Cookware Set,Home & Kitchen,2,8308,5733.99,16616,0
+ORD-20260205-0041,2026-02-05,CUST-309,new,Store,Faisalabad,Hoodie,Clothing,1,4026,2510.61,4026,0
+ORD-20260205-0045,2026-02-05,CUST-073,new,Online,Lahore,Non-stick Cookware Set,Home & Kitchen,1,8273,5813.21,8273,1
+ORD-20260205-0045,2026-02-05,CUST-073,new,Online,Lahore,Shampoo 1L,Beauty & Care,3,1214,830.97,3642,0
+ORD-20260205-0045,2026-02-05,CUST-073,new,Online,Lahore,Men Kurta,Clothing,2,3735,2321.82,7470,0
+ORD-20260208-0038,2026-02-08,CUST-284,repeat,Store,Lahore,Body Lotion,Beauty & Care,1,1478,1013.26,1478,0
+ORD-20260208-0048,2026-02-08,CUST-191,repeat,Store,Multan,Washing Machine,Electronics,1,50112,40875.2,50112,0
+ORD-20260208-0048,2026-02-08,CUST-191,repeat,Store,Multan,LED TV 43in,Electronics,1,47507,38429.77,47507,0
+ORD-20260211-0027,2026-02-11,CUST-594,new,Store,Lahore,Pressure Cooker,Home & Kitchen,1,6476,4556.52,6476,0
+ORD-20260211-0032,2026-02-11,CUST-516,repeat,Store,Lahore,Water Dispenser,Home & Kitchen,1,14530,10370.8,14530,0
+ORD-20260212-0028,2026-02-12,CUST-594,repeat,WhatsApp,Islamabad,Winter Shawl,Clothing,1,2485,1544.8,2485,0
+ORD-20260212-0028,2026-02-12,CUST-594,repeat,WhatsApp,Islamabad,Lawn 3pc Suit,Clothing,1,5230,3259.54,5230,0
+ORD-20260215-0040,2026-02-15,CUST-073,repeat,Store,Multan,Smartphone 5G,Electronics,1,52068,42391.11,52068,0
+ORD-20260217-0033,2026-02-17,CUST-594,repeat,WhatsApp,Faisalabad,Ghee 2.5kg,Groceries,1,1765,1398.76,1765,0
+ORD-20260217-0037,2026-02-17,CUST-491,repeat,Store,Islamabad,Hair Oil,Beauty & Care,1,918,630.61,918,1
+ORD-20260217-0037,2026-02-17,CUST-491,repeat,Store,Islamabad,Men Kurta,Clothing,1,3561,2216.36,3561,0
+ORD-20260219-0029,2026-02-19,CUST-516,repeat,Store,Lahore,Dinner Set 32pc,Home & Kitchen,2,13677,9757.39,27354,0
+ORD-20260219-0046,2026-02-19,CUST-289,new,Store,Lahore,Sugar 2kg,Groceries,4,269,208.41,1076,0
+ORD-20260219-0046,2026-02-19,CUST-289,new,Store,Lahore,Hoodie,Clothing,1,3589,2217.44,3589,0
+ORD-20260219-0046,2026-02-19,CUST-289,new,Store,Lahore,Tea 500g,Groceries,2,783,616.69,1566,0
+ORD-20260221-0026,2026-02-21,CUST-284,repeat,Online,Faisalabad,Hoodie,Clothing,2,3678,2313.69,7356,0
+ORD-20260221-0026,2026-02-21,CUST-284,repeat,Online,Faisalabad,Flour 5kg,Groceries,2,573,455.27,1146,0
+ORD-20260221-0036,2026-02-21,CUST-191,repeat,Store,Lahore,Ghee 2.5kg,Groceries,1,1907,1480.01,1907,0
+ORD-20260222-0031,2026-02-22,CUST-456,new,Store,Islamabad,Smartphone 5G,Electronics,1,49894,40926.14,49894,0
+ORD-20260222-0031,2026-02-22,CUST-456,new,Store,Islamabad,Shampoo 1L,Beauty & Care,3,1103,741.78,3309,0
+ORD-20260223-0039,2026-02-23,CUST-289,repeat,Online,Islamabad,Air Cooler,Electronics,1,26850,22132.62,26850,0
+ORD-20260223-0039,2026-02-23,CUST-289,repeat,Online,Islamabad,Winter Shawl,Clothing,2,2613,1598.11,5226,0
+ORD-20260223-0039,2026-02-23,CUST-289,repeat,Online,Islamabad,Ceiling Fan,Electronics,1,8741,7243.66,8741,0
+ORD-20260223-0047,2026-02-23,CUST-309,repeat,Store,Lahore,Air Cooler,Electronics,1,27963,22985.54,27963,0
+ORD-20260224-0044,2026-02-24,CUST-317,new,Store,Faisalabad,Perfume 100ml,Beauty & Care,2,4240,2892.81,8480,0
+ORD-20260224-0049,2026-02-24,CUST-309,repeat,Store,Rawalpindi,Cooking Oil 2L,Groceries,1,1181,903.42,1181,0
+ORD-20260224-0049,2026-02-24,CUST-309,repeat,Store,Rawalpindi,LED TV 43in,Electronics,1,43487,35488.39,43487,0
+ORD-20260226-0042,2026-02-26,CUST-191,repeat,Online,Lahore,Dinner Set 32pc,Home & Kitchen,2,11651,8061.37,23302,0
+ORD-20260226-0043,2026-02-26,CUST-424,new,Store,Lahore,Winter Shawl,Clothing,2,2764,1699.36,5528,0
+ORD-20260226-0043,2026-02-26,CUST-424,new,Store,Lahore,Refrigerator,Electronics,1,85412,69569.67,85412,0
+ORD-20260301-0065,2026-03-01,CUST-424,repeat,Online,Multan,Ceiling Fan,Electronics,1,9970,8069.75,9970,0
+ORD-20260302-0050,2026-03-02,CUST-546,repeat,Store,Faisalabad,Flour 5kg,Groceries,1,585,461.62,585,0
+ORD-20260303-0060,2026-03-03,CUST-191,repeat,Store,Faisalabad,Lawn 3pc Suit,Clothing,1,5257,3268.95,5257,0
+ORD-20260303-0077,2026-03-03,CUST-288,new,Store,Multan,Sugar 2kg,Groceries,4,268,204.95,1072,0
+ORD-20260303-0077,2026-03-03,CUST-288,new,Store,Multan,LED TV 43in,Electronics,1,49778,40422.83,49778,0
+ORD-20260303-0083,2026-03-03,CUST-516,repeat,Online,Islamabad,Formal Shirt,Clothing,2,2907,1787.63,5814,0
+ORD-20260303-0087,2026-03-03,CUST-594,repeat,Store,Islamabad,Basmati Rice 5kg,Groceries,1,1670,1320.88,1670,0
+ORD-20260304-0068,2026-03-04,CUST-491,repeat,Online,Lahore,Basmati Rice 5kg,Groceries,2,1654,1297.78,3308,0
+ORD-20260304-0078,2026-03-04,CUST-054,new,Store,Lahore,Pressure Cooker,Home & Kitchen,1,7212,5115.69,7212,0
+ORD-20260306-0072,2026-03-06,CUST-073,repeat,WhatsApp,Lahore,Air Cooler,Electronics,1,29259,24356.67,29259,0
+ORD-20260307-0074,2026-03-07,CUST-437,new,Online,Rawalpindi,Tea 500g,Groceries,1,680,538.32,680,0
+ORD-20260307-0074,2026-03-07,CUST-437,new,Online,Rawalpindi,Perfume 100ml,Beauty & Care,2,3986,2760.98,7972,0
+ORD-20260307-0084,2026-03-07,CUST-493,repeat,Store,Lahore,Tea 500g,Groceries,1,664,521.1,664,0
+ORD-20260308-0054,2026-03-08,CUST-585,repeat,Store,Rawalpindi,Dinner Set 32pc,Home & Kitchen,2,12925,9007.33,25850,0
+ORD-20260308-0054,2026-03-08,CUST-585,repeat,Store,Rawalpindi,Dinner Set 32pc,Home & Kitchen,1,13534,9493.94,13534,0
+ORD-20260308-0054,2026-03-08,CUST-585,repeat,Store,Rawalpindi,Tea 500g,Groceries,3,743,577.3,2229,0
+ORD-20260308-0076,2026-03-08,CUST-585,repeat,WhatsApp,Rawalpindi,Flour 5kg,Groceries,3,563,434.14,1689,0
+ORD-20260309-0061,2026-03-09,CUST-239,repeat,Store,Lahore,Kids Suit,Clothing,1,2068,1302.17,2068,0
+ORD-20260309-0061,2026-03-09,CUST-239,repeat,Store,Lahore,Perfume 100ml,Beauty & Care,2,4449,3052.99,8898,0
+ORD-20260309-0061,2026-03-09,CUST-239,repeat,Store,Lahore,Flour 5kg,Groceries,3,601,467.93,1803,0
+ORD-20260309-0075,2026-03-09,CUST-054,repeat,Online,Rawalpindi,Cooking Oil 2L,Groceries,2,1270,994.96,2540,0
+ORD-20260309-0075,2026-03-09,CUST-054,repeat,Online,Rawalpindi,Ghee 2.5kg,Groceries,1,1921,1496.42,1921,0
+ORD-20260310-0086,2026-03-10,CUST-328,new,WhatsApp,Lahore,Air Cooler,Electronics,1,30170,24815.09,30170,0
+ORD-20260310-0086,2026-03-10,CUST-328,new,WhatsApp,Lahore,Washing Machine,Electronics,1,51387,42705.03,51387,0
+ORD-20260312-0073,2026-03-12,CUST-493,repeat,Store,Islamabad,Men Kurta,Clothing,2,3299,2037.79,6598,0
+ORD-20260312-0091,2026-03-12,CUST-288,repeat,Store,Faisalabad,Flour 5kg,Groceries,3,517,408.12,1551,0
+ORD-20260312-0091,2026-03-12,CUST-288,repeat,Store,Faisalabad,Pressure Cooker,Home & Kitchen,2,6278,4424.84,12556,0
+ORD-20260313-0056,2026-03-13,CUST-516,repeat,WhatsApp,Lahore,Tea 500g,Groceries,3,745,575.93,2235,0
+ORD-20260314-0081,2026-03-14,CUST-172,repeat,Online,Lahore,Formal Shirt,Clothing,2,2879,1761.74,5758,0
+ORD-20260315-0057,2026-03-15,CUST-317,repeat,Store,Multan,Smartphone 5G,Electronics,1,55585,45835.97,55585,0
+ORD-20260315-0057,2026-03-15,CUST-317,repeat,Store,Multan,Water Dispenser,Home & Kitchen,1,14218,10119.19,14218,0
+ORD-20260315-0057,2026-03-15,CUST-317,repeat,Store,Multan,Basmati Rice 5kg,Groceries,3,1723,1330.0,5169,0
+ORD-20260315-0059,2026-03-15,CUST-509,new,Store,Rawalpindi,Dinner Set 32pc,Home & Kitchen,2,12677,8719.13,25354,0
+ORD-20260316-0051,2026-03-16,CUST-541,repeat,Store,Islamabad,Water Dispenser,Home & Kitchen,1,14840,10388.0,14840,0
+ORD-20260317-0088,2026-03-17,CUST-569,new,Online,Lahore,Men Kurta,Clothing,1,3664,2273.19,3664,0
+ORD-20260317-0088,2026-03-17,CUST-569,new,Online,Lahore,Face Cream,Beauty & Care,1,1815,1217.21,1815,0
+ORD-20260318-0071,2026-03-18,CUST-541,repeat,Online,Lahore,Winter Shawl,Clothing,1,2820,1767.93,2820,0
+ORD-20260318-0071,2026-03-18,CUST-541,repeat,Online,Lahore,Curtain Set,Home & Kitchen,2,4881,3386.45,9762,0
+ORD-20260322-0062,2026-03-22,CUST-424,repeat,Store,Multan,Face Cream,Beauty & Care,1,1938,1301.87,1938,0
+ORD-20260322-0062,2026-03-22,CUST-424,repeat,Store,Multan,Basmati Rice 5kg,Groceries,3,1777,1379.63,5331,0
+ORD-20260322-0062,2026-03-22,CUST-424,repeat,Store,Multan,Dinner Set 32pc,Home & Kitchen,1,11681,8131.08,11681,0
+ORD-20260322-0070,2026-03-22,CUST-239,repeat,Store,Lahore,Shampoo 1L,Beauty & Care,1,1110,745.73,1110,0
+ORD-20260322-0070,2026-03-22,CUST-239,repeat,Store,Lahore,Ceiling Fan,Electronics,1,9069,7455.4,9069,0
+ORD-20260322-0085,2026-03-22,CUST-329,repeat,Store,Lahore,Flour 5kg,Groceries,2,586,452.14,1172,0
+ORD-20260322-0085,2026-03-22,CUST-329,repeat,Store,Lahore,Dinner Set 32pc,Home & Kitchen,2,13403,9319.87,26806,0
+ORD-20260323-0058,2026-03-23,CUST-239,repeat,WhatsApp,Faisalabad,Dinner Set 32pc,Home & Kitchen,2,11746,8084.1,23492,0
+ORD-20260325-0064,2026-03-25,CUST-491,repeat,Online,Faisalabad,Ceiling Fan,Electronics,1,9188,7656.02,9188,0
+ORD-20260325-0069,2026-03-25,CUST-531,new,Store,Faisalabad,Flour 5kg,Groceries,1,593,471.68,593,0
+ORD-20260326-0063,2026-03-26,CUST-054,repeat,Online,Multan,Water Dispenser,Home & Kitchen,1,14107,9684.69,14107,0
+ORD-20260326-0063,2026-03-26,CUST-054,repeat,Online,Multan,Refrigerator,Electronics,1,77480,64244.86,77480,0
+ORD-20260326-0067,2026-03-26,CUST-493,repeat,Store,Lahore,Men Kurta,Clothing,2,3211,2003.03,6422,0
+ORD-20260326-0067,2026-03-26,CUST-493,repeat,Store,Lahore,Perfume 100ml,Beauty & Care,2,4348,2934.94,8696,0
+ORD-20260326-0090,2026-03-26,CUST-252,new,Store,Multan,Sugar 2kg,Groceries,3,273,216.41,819,0
+ORD-20260326-0090,2026-03-26,CUST-252,new,Store,Multan,Shampoo 1L,Beauty & Care,1,1236,855.24,1236,0
+ORD-20260327-0052,2026-03-27,CUST-456,repeat,WhatsApp,Multan,Basmati Rice 5kg,Groceries,3,1584,1226.62,4752,0
+ORD-20260327-0052,2026-03-27,CUST-456,repeat,WhatsApp,Multan,Ghee 2.5kg,Groceries,1,1873,1482.75,1873,0
+ORD-20260327-0055,2026-03-27,CUST-585,repeat,Online,Rawalpindi,Dinner Set 32pc,Home & Kitchen,1,13268,9219.83,13268,0
+ORD-20260327-0079,2026-03-27,CUST-424,repeat,Store,Rawalpindi,Shampoo 1L,Beauty & Care,3,1244,844.26,3732,0
+ORD-20260327-0080,2026-03-27,CUST-546,repeat,Online,Multan,Curtain Set,Home & Kitchen,1,5199,3670.36,5199,0
+ORD-20260327-0080,2026-03-27,CUST-546,repeat,Online,Multan,Ghee 2.5kg,Groceries,2,1818,1437.44,3636,0
+ORD-20260327-0082,2026-03-27,CUST-424,repeat,Online,Islamabad,Basmati Rice 5kg,Groceries,3,1618,1267.77,4854,0
+ORD-20260327-0089,2026-03-27,CUST-328,repeat,Online,Lahore,Kids Suit,Clothing,1,1964,1225.16,1964,1
+ORD-20260327-0089,2026-03-27,CUST-328,repeat,Online,Lahore,Cooking Oil 2L,Groceries,1,1368,1073.68,1368,0
+ORD-20260328-0053,2026-03-28,CUST-531,repeat,Store,Rawalpindi,Men Kurta,Clothing,1,3676,2243.35,3676,0
+ORD-20260328-0053,2026-03-28,CUST-531,repeat,Store,Rawalpindi,Hair Oil,Beauty & Care,3,964,647.79,2892,0
+ORD-20260330-0066,2026-03-30,CUST-491,repeat,Online,Rawalpindi,Flour 5kg,Groceries,2,549,423.99,1098,0
+ORD-20260401-0093,2026-04-01,CUST-121,new,Store,Faisalabad,Hoodie,Clothing,2,3723,2284.32,7446,0
+ORD-20260401-0093,2026-04-01,CUST-121,new,Store,Faisalabad,Men Kurta,Clothing,2,3399,2130.61,6798,0
+ORD-20260401-0093,2026-04-01,CUST-121,new,Store,Faisalabad,Ceiling Fan,Electronics,2,9913,8246.75,19826,0
+ORD-20260401-0116,2026-04-01,CUST-328,repeat,Online,Rawalpindi,Winter Shawl,Clothing,1,2522,1592.02,2522,0
+ORD-20260403-0112,2026-04-03,CUST-127,new,WhatsApp,Lahore,Ghee 2.5kg,Groceries,2,1820,1436.72,3640,0
+ORD-20260403-0112,2026-04-03,CUST-127,new,WhatsApp,Lahore,Winter Shawl,Clothing,2,2824,1733.84,5648,0
+ORD-20260403-0112,2026-04-03,CUST-127,new,WhatsApp,Lahore,Tea 500g,Groceries,3,744,574.14,2232,0
+ORD-20260403-0117,2026-04-03,CUST-249,new,Online,Lahore,Smartphone 5G,Electronics,1,49737,40947.23,49737,0
+ORD-20260403-0117,2026-04-03,CUST-249,new,Online,Lahore,Bed Sheet Set,Home & Kitchen,2,3284,2333.68,6568,0
+ORD-20260403-0126,2026-04-03,CUST-280,new,Store,Multan,Cooking Oil 2L,Groceries,1,1352,1060.19,1352,0
+ORD-20260403-0126,2026-04-03,CUST-280,new,Store,Multan,Sugar 2kg,Groceries,1,262,204.95,262,0
+ORD-20260403-0126,2026-04-03,CUST-280,new,Store,Multan,Refrigerator,Electronics,1,84852,69225.03,84852,0
+ORD-20260405-0124,2026-04-05,CUST-249,repeat,Store,Lahore,Face Cream,Beauty & Care,3,1782,1217.31,5346,0
+ORD-20260405-0124,2026-04-05,CUST-249,repeat,Store,Lahore,Formal Shirt,Clothing,1,2622,1646.76,2622,0
+ORD-20260406-0109,2026-04-06,CUST-375,new,Store,Islamabad,Formal Shirt,Clothing,1,3059,1919.08,3059,0
+ORD-20260406-0109,2026-04-06,CUST-375,new,Store,Islamabad,Men Kurta,Clothing,2,3355,2081.7,6710,0
+ORD-20260408-0097,2026-04-08,CUST-121,repeat,Store,Lahore,Hoodie,Clothing,2,4081,2494.22,8162,0
+ORD-20260408-0097,2026-04-08,CUST-121,repeat,Store,Lahore,Sugar 2kg,Groceries,2,248,193.9,496,0
+ORD-20260409-0099,2026-04-09,CUST-292,new,WhatsApp,Lahore,Bed Sheet Set,Home & Kitchen,2,3178,2214.69,6356,0
+ORD-20260409-0103,2026-04-09,CUST-292,repeat,Online,Faisalabad,Pressure Cooker,Home & Kitchen,2,6555,4526.44,13110,0
+ORD-20260409-0106,2026-04-09,CUST-068,new,WhatsApp,Multan,Perfume 100ml,Beauty & Care,1,4094,2786.18,4094,0
+ORD-20260410-0098,2026-04-10,CUST-327,new,Store,Lahore,Basmati Rice 5kg,Groceries,2,1647,1279.72,3294,0
+ORD-20260411-0104,2026-04-11,CUST-073,repeat,Store,Lahore,Formal Shirt,Clothing,2,2787,1715.92,5574,0
+ORD-20260411-0104,2026-04-11,CUST-073,repeat,Store,Lahore,Flour 5kg,Groceries,2,555,430.74,1110,0
+ORD-20260411-0104,2026-04-11,CUST-073,repeat,Store,Lahore,Basmati Rice 5kg,Groceries,2,1749,1361.95,3498,0
+ORD-20260411-0123,2026-04-11,CUST-509,repeat,Store,Islamabad,Winter Shawl,Clothing,2,2488,1528.75,4976,0
+ORD-20260411-0125,2026-04-11,CUST-526,new,Store,Faisalabad,Flour 5kg,Groceries,1,547,428.2,547,0
+ORD-20260412-0095,2026-04-12,CUST-058,new,Store,Faisalabad,Dinner Set 32pc,Home & Kitchen,2,13042,9191.23,26084,0
+ORD-20260413-0094,2026-04-13,CUST-073,repeat,Store,Lahore,Shampoo 1L,Beauty & Care,2,1109,755.15,2218,0
+ORD-20260413-0094,2026-04-13,CUST-073,repeat,Store,Lahore,Refrigerator,Electronics,1,83299,67573.86,83299,0
+ORD-20260419-0122,2026-04-19,CUST-491,repeat,Online,Islamabad,Winter Shawl,Clothing,2,2575,1571.28,5150,0
+ORD-20260421-0105,2026-04-21,CUST-219,new,Store,Lahore,LED TV 43in,Electronics,1,45225,37200.03,45225,0
+ORD-20260422-0101,2026-04-22,CUST-073,repeat,Online,Multan,Winter Shawl,Clothing,1,2605,1612.88,2605,0
+ORD-20260422-0113,2026-04-22,CUST-330,new,Store,Rawalpindi,Sugar 2kg,Groceries,3,281,218.81,843,0
+ORD-20260422-0113,2026-04-22,CUST-330,new,Store,Rawalpindi,Formal Shirt,Clothing,1,2871,1784.14,2871,0
+ORD-20260422-0119,2026-04-22,CUST-292,repeat,Store,Lahore,Face Wash,Beauty & Care,3,873,592.73,2619,0
+ORD-20260423-0115,2026-04-23,CUST-239,repeat,Store,Faisalabad,Dinner Set 32pc,Home & Kitchen,2,12562,8795.57,25124,0
+ORD-20260424-0110,2026-04-24,CUST-058,repeat,Store,Multan,Face Wash,Beauty & Care,1,890,616.17,890,0
+ORD-20260424-0110,2026-04-24,CUST-058,repeat,Store,Multan,Curtain Set,Home & Kitchen,2,5020,3457.47,10040,0
+ORD-20260425-0092,2026-04-25,CUST-073,repeat,Store,Rawalpindi,Tea 500g,Groceries,3,671,530.14,2013,0
+ORD-20260425-0096,2026-04-25,CUST-327,repeat,Online,Islamabad,Cooking Oil 2L,Groceries,2,1341,1048.8,2682,0
+ORD-20260426-0100,2026-04-26,CUST-329,repeat,Store,Islamabad,Curtain Set,Home & Kitchen,2,5211,3635.08,10422,0
+ORD-20260426-0108,2026-04-26,CUST-309,repeat,Store,Lahore,Curtain Set,Home & Kitchen,1,5580,3846.98,5580,0
+ORD-20260427-0102,2026-04-27,CUST-252,repeat,WhatsApp,Faisalabad,Refrigerator,Electronics,1,82894,69027.0,82894,0
+ORD-20260427-0102,2026-04-27,CUST-252,repeat,WhatsApp,Faisalabad,Air Cooler,Electronics,1,28961,23615.43,28961,0
+ORD-20260427-0102,2026-04-27,CUST-252,repeat,WhatsApp,Faisalabad,Lawn 3pc Suit,Clothing,2,4989,3096.36,9978,0
+ORD-20260427-0107,2026-04-27,CUST-491,repeat,Online,Lahore,Cooking Oil 2L,Groceries,1,1260,964.6,1260,0
+ORD-20260427-0107,2026-04-27,CUST-491,repeat,Online,Lahore,Dinner Set 32pc,Home & Kitchen,1,12665,8953.53,12665,0
+ORD-20260427-0118,2026-04-27,CUST-121,repeat,Online,Islamabad,Smartphone 5G,Electronics,1,52842,44021.26,52842,0
+ORD-20260428-0114,2026-04-28,CUST-219,repeat,Store,Islamabad,Hair Oil,Beauty & Care,3,921,631.18,2763,0
+ORD-20260428-0120,2026-04-28,CUST-546,repeat,Store,Rawalpindi,Bed Sheet Set,Home & Kitchen,2,3203,2230.33,6406,0
+ORD-20260428-0120,2026-04-28,CUST-546,repeat,Store,Rawalpindi,Washing Machine,Electronics,1,52522,43685.46,52522,0
+ORD-20260428-0120,2026-04-28,CUST-546,repeat,Store,Rawalpindi,Ghee 2.5kg,Groceries,1,1736,1332.71,1736,0
+ORD-20260428-0121,2026-04-28,CUST-309,repeat,Store,Faisalabad,Shampoo 1L,Beauty & Care,1,1136,758.72,1136,0
+ORD-20260428-0121,2026-04-28,CUST-309,repeat,Store,Faisalabad,Sugar 2kg,Groceries,2,286,222.67,572,0
+ORD-20260429-0111,2026-04-29,CUST-121,repeat,Store,Rawalpindi,Bed Sheet Set,Home & Kitchen,2,3424,2362.39,6848,0
+ORD-20260501-0134,2026-05-01,CUST-068,repeat,Store,Lahore,Non-stick Cookware Set,Home & Kitchen,2,9587,6626.04,19174,0
+ORD-20260501-0161,2026-05-01,CUST-437,repeat,Online,Rawalpindi,Cooking Oil 2L,Groceries,2,1210,934.69,2420,0
+ORD-20260501-0161,2026-05-01,CUST-437,repeat,Online,Rawalpindi,Refrigerator,Electronics,1,85052,68531.73,85052,0
+ORD-20260501-0161,2026-05-01,CUST-437,repeat,Online,Rawalpindi,Non-stick Cookware Set,Home & Kitchen,1,9318,6540.24,9318,0
+ORD-20260502-0140,2026-05-02,CUST-404,new,Store,Lahore,Smartphone 5G,Electronics,1,50539,41190.37,50539,1
+ORD-20260502-0140,2026-05-02,CUST-404,new,Store,Lahore,Formal Shirt,Clothing,1,2769,1714.98,2769,0
+ORD-20260502-0140,2026-05-02,CUST-404,new,Store,Lahore,Basmati Rice 5kg,Groceries,3,1654,1269.28,4962,0
+ORD-20260502-0148,2026-05-02,CUST-190,new,Store,Lahore,LED TV 43in,Electronics,1,46120,38432.26,46120,0
+ORD-20260502-0148,2026-05-02,CUST-190,new,Store,Lahore,Formal Shirt,Clothing,1,2829,1774.33,2829,0
+ORD-20260502-0148,2026-05-02,CUST-190,new,Store,Lahore,Bed Sheet Set,Home & Kitchen,2,3454,2452.51,6908,0
+ORD-20260502-0157,2026-05-02,CUST-585,repeat,Store,Lahore,Formal Shirt,Clothing,1,2644,1619.32,2644,0
+ORD-20260506-0156,2026-05-06,CUST-034,new,WhatsApp,Lahore,Pressure Cooker,Home & Kitchen,2,7129,4929.89,14258,0
+ORD-20260506-0156,2026-05-06,CUST-034,new,WhatsApp,Lahore,Bed Sheet Set,Home & Kitchen,1,3373,2378.81,3373,1
+ORD-20260507-0138,2026-05-07,CUST-493,repeat,WhatsApp,Islamabad,Bed Sheet Set,Home & Kitchen,1,3538,2508.73,3538,0
+ORD-20260507-0138,2026-05-07,CUST-493,repeat,WhatsApp,Islamabad,Sugar 2kg,Groceries,3,269,213.43,807,0
+ORD-20260508-0145,2026-05-08,CUST-288,repeat,WhatsApp,Multan,Lawn 3pc Suit,Clothing,1,5401,3303.47,5401,0
+ORD-20260508-0162,2026-05-08,CUST-374,new,Store,Islamabad,Sugar 2kg,Groceries,4,249,195.65,996,0
+ORD-20260508-0162,2026-05-08,CUST-374,new,Store,Islamabad,Pressure Cooker,Home & Kitchen,1,7141,4993.91,7141,0
+ORD-20260509-0160,2026-05-09,CUST-327,repeat,Store,Lahore,Shampoo 1L,Beauty & Care,2,1209,818.22,2418,0
+ORD-20260509-0160,2026-05-09,CUST-327,repeat,Store,Lahore,Smartphone 5G,Electronics,1,51541,42033.81,51541,0
+ORD-20260509-0160,2026-05-09,CUST-327,repeat,Store,Lahore,Ceiling Fan,Electronics,2,8657,7226.09,17314,0
+ORD-20260510-0130,2026-05-10,CUST-007,new,Store,Multan,Curtain Set,Home & Kitchen,1,5190,3646.91,5190,0
+ORD-20260510-0130,2026-05-10,CUST-007,new,Store,Multan,Water Dispenser,Home & Kitchen,1,15425,10600.61,15425,1
+ORD-20260511-0146,2026-05-11,CUST-577,new,Online,Islamabad,Ghee 2.5kg,Groceries,2,1685,1292.3,3370,0
+ORD-20260511-0146,2026-05-11,CUST-577,new,Online,Islamabad,Bed Sheet Set,Home & Kitchen,1,3324,2301.46,3324,0
+ORD-20260511-0146,2026-05-11,CUST-577,new,Online,Islamabad,Cooking Oil 2L,Groceries,2,1156,900.25,2312,0
+ORD-20260511-0149,2026-05-11,CUST-068,repeat,Online,Lahore,Sugar 2kg,Groceries,1,271,212.4,271,1
+ORD-20260512-0127,2026-05-12,CUST-577,repeat,Store,Lahore,Lawn 3pc Suit,Clothing,1,5451,3431.38,5451,0
+ORD-20260512-0127,2026-05-12,CUST-577,repeat,Store,Lahore,Face Cream,Beauty & Care,3,1761,1193.73,5283,0
+ORD-20260512-0137,2026-05-12,CUST-292,repeat,WhatsApp,Lahore,Shampoo 1L,Beauty & Care,1,1076,728.88,1076,0
+ORD-20260512-0137,2026-05-12,CUST-292,repeat,WhatsApp,Lahore,Refrigerator,Electronics,1,73302,60066.11,73302,0
+ORD-20260513-0128,2026-05-13,CUST-493,repeat,WhatsApp,Lahore,Pressure Cooker,Home & Kitchen,2,7336,5206.56,14672,0
+ORD-20260513-0128,2026-05-13,CUST-493,repeat,WhatsApp,Lahore,Hair Oil,Beauty & Care,3,1033,707.53,3099,0
+ORD-20260513-0129,2026-05-13,CUST-491,repeat,Online,Lahore,Men Kurta,Clothing,2,3181,1964.78,6362,1
+ORD-20260513-0133,2026-05-13,CUST-363,new,Online,Faisalabad,Perfume 100ml,Beauty & Care,1,4095,2778.85,4095,0
+ORD-20260513-0139,2026-05-13,CUST-280,repeat,Online,Rawalpindi,Water Dispenser,Home & Kitchen,1,15889,11010.28,15889,0
+ORD-20260513-0155,2026-05-13,CUST-327,repeat,Online,Multan,Body Lotion,Beauty & Care,2,1391,937.38,2782,0
+ORD-20260513-0163,2026-05-13,CUST-567,new,Online,Lahore,Men Kurta,Clothing,2,3612,2271.73,7224,0
+ORD-20260513-0163,2026-05-13,CUST-567,new,Online,Lahore,Refrigerator,Electronics,1,72133,58628.31,72133,0
+ORD-20260514-0131,2026-05-14,CUST-249,repeat,Store,Lahore,Hoodie,Clothing,1,4028,2530.63,4028,0
+ORD-20260514-0131,2026-05-14,CUST-249,repeat,Store,Lahore,Cooking Oil 2L,Groceries,1,1229,959.41,1229,0
+ORD-20260515-0142,2026-05-15,CUST-424,repeat,Store,Faisalabad,Lawn 3pc Suit,Clothing,1,5302,3349.24,5302,0
+ORD-20260515-0142,2026-05-15,CUST-424,repeat,Store,Faisalabad,Curtain Set,Home & Kitchen,1,5026,3569.06,5026,0
+ORD-20260515-0152,2026-05-15,CUST-437,repeat,Store,Islamabad,Basmati Rice 5kg,Groceries,3,1763,1366.59,5289,0
+ORD-20260515-0152,2026-05-15,CUST-437,repeat,Store,Islamabad,Body Lotion,Beauty & Care,1,1333,920.31,1333,0
+ORD-20260515-0152,2026-05-15,CUST-437,repeat,Store,Islamabad,Kids Suit,Clothing,1,2116,1296.61,2116,0
+ORD-20260516-0151,2026-05-16,CUST-113,new,Online,Lahore,Air Cooler,Electronics,1,27345,22743.05,27345,0
+ORD-20260516-0151,2026-05-16,CUST-113,new,Online,Lahore,Tea 500g,Groceries,3,777,594.67,2331,0
+ORD-20260516-0151,2026-05-16,CUST-113,new,Online,Lahore,Water Dispenser,Home & Kitchen,1,15160,10699.37,15160,0
+ORD-20260517-0132,2026-05-17,CUST-456,repeat,Online,Multan,Hoodie,Clothing,2,3673,2297.51,7346,0
+ORD-20260517-0135,2026-05-17,CUST-538,new,Store,Rawalpindi,Sugar 2kg,Groceries,2,278,217.78,556,0
+ORD-20260517-0135,2026-05-17,CUST-538,new,Store,Rawalpindi,Winter Shawl,Clothing,1,2633,1655.09,2633,0
+ORD-20260517-0158,2026-05-17,CUST-309,repeat,Store,Lahore,LED TV 43in,Electronics,1,42714,35688.88,42714,0
+ORD-20260517-0158,2026-05-17,CUST-309,repeat,Store,Lahore,Lawn 3pc Suit,Clothing,2,5581,3421.3,11162,0
+ORD-20260517-0158,2026-05-17,CUST-309,repeat,Store,Lahore,Non-stick Cookware Set,Home & Kitchen,2,8531,6087.64,17062,0
+ORD-20260520-0136,2026-05-20,CUST-312,new,Online,Multan,Ceiling Fan,Electronics,2,9958,8118.08,19916,0
+ORD-20260520-0147,2026-05-20,CUST-399,new,Store,Lahore,Winter Shawl,Clothing,2,2680,1634.06,5360,0
+ORD-20260520-0150,2026-05-20,CUST-317,repeat,Store,Lahore,Formal Shirt,Clothing,2,2834,1744.22,5668,0
+ORD-20260520-0150,2026-05-20,CUST-317,repeat,Store,Lahore,Formal Shirt,Clothing,1,2738,1678.64,2738,0
+ORD-20260521-0141,2026-05-21,CUST-288,repeat,Store,Multan,Sugar 2kg,Groceries,2,249,191.18,498,0
+ORD-20260521-0141,2026-05-21,CUST-288,repeat,Store,Multan,Non-stick Cookware Set,Home & Kitchen,1,9495,6620.57,9495,0
+ORD-20260522-0154,2026-05-22,CUST-289,repeat,Store,Lahore,Hair Oil,Beauty & Care,3,1003,670.19,3009,0
+ORD-20260526-0153,2026-05-26,CUST-317,repeat,Store,Faisalabad,Hair Oil,Beauty & Care,3,1036,710.49,3108,0
+ORD-20260526-0153,2026-05-26,CUST-317,repeat,Store,Faisalabad,Non-stick Cookware Set,Home & Kitchen,1,9152,6456.88,9152,0
+ORD-20260527-0159,2026-05-27,CUST-007,repeat,Store,Faisalabad,Winter Shawl,Clothing,2,2716,1659.67,5432,0
+ORD-20260528-0144,2026-05-28,CUST-068,repeat,Online,Faisalabad,Men Kurta,Clothing,2,3270,2031.11,6540,0
+ORD-20260528-0144,2026-05-28,CUST-068,repeat,Online,Faisalabad,Flour 5kg,Groceries,2,537,410.76,1074,0
+ORD-20260529-0143,2026-05-29,CUST-569,repeat,WhatsApp,Lahore,Smartphone 5G,Electronics,1,50862,42316.2,50862,0
+ORD-20260529-0143,2026-05-29,CUST-569,repeat,WhatsApp,Lahore,Sugar 2kg,Groceries,2,262,202.9,524,0
+ORD-20260602-0169,2026-06-02,CUST-541,repeat,Store,Islamabad,Water Dispenser,Home & Kitchen,1,15374,10744.61,15374,0
+ORD-20260602-0192,2026-06-02,CUST-567,repeat,Online,Multan,Sugar 2kg,Groceries,2,244,189.63,488,0
+ORD-20260602-0192,2026-06-02,CUST-567,repeat,Online,Multan,Air Cooler,Electronics,1,30619,24809.96,30619,0
+ORD-20260602-0194,2026-06-02,CUST-121,repeat,Store,Lahore,Ghee 2.5kg,Groceries,1,1795,1403.82,1795,0
+ORD-20260602-0208,2026-06-02,CUST-198,new,Store,Lahore,Curtain Set,Home & Kitchen,1,5363,3757.24,5363,0
+ORD-20260603-0170,2026-06-03,CUST-404,repeat,Store,Lahore,Tea 500g,Groceries,3,725,572.89,2175,0
+ORD-20260603-0182,2026-06-03,CUST-577,repeat,Store,Rawalpindi,Pressure Cooker,Home & Kitchen,1,6440,4563.22,6440,0
+ORD-20260604-0188,2026-06-04,CUST-420,new,Store,Islamabad,Bed Sheet Set,Home & Kitchen,1,3153,2244.21,3153,0
+ORD-20260604-0188,2026-06-04,CUST-420,new,Store,Islamabad,Basmati Rice 5kg,Groceries,1,1649,1266.11,1649,0
+ORD-20260605-0172,2026-06-05,CUST-096,new,Store,Multan,Face Cream,Beauty & Care,2,1718,1155.67,3436,0
+ORD-20260605-0172,2026-06-05,CUST-096,new,Store,Multan,Kids Suit,Clothing,2,2229,1373.46,4458,0
+ORD-20260605-0187,2026-06-05,CUST-509,repeat,Store,Lahore,Bed Sheet Set,Home & Kitchen,2,3414,2414.28,6828,0
+ORD-20260605-0187,2026-06-05,CUST-509,repeat,Store,Lahore,Cooking Oil 2L,Groceries,1,1179,907.04,1179,0
+ORD-20260605-0207,2026-06-05,CUST-288,repeat,Store,Faisalabad,LED TV 43in,Electronics,1,46699,38256.56,46699,0
+ORD-20260605-0207,2026-06-05,CUST-288,repeat,Store,Faisalabad,Kids Suit,Clothing,1,2230,1381.75,2230,0
+ORD-20260605-0209,2026-06-05,CUST-437,repeat,Store,Lahore,Tea 500g,Groceries,2,736,582.33,1472,0
+ORD-20260605-0209,2026-06-05,CUST-437,repeat,Store,Lahore,Tea 500g,Groceries,1,725,572.06,725,0
+ORD-20260606-0165,2026-06-06,CUST-065,new,Store,Lahore,Ghee 2.5kg,Groceries,1,1860,1478.47,1860,0
+ORD-20260606-0196,2026-06-06,CUST-312,repeat,Store,Lahore,Flour 5kg,Groceries,1,551,438.05,551,0
+ORD-20260607-0199,2026-06-07,CUST-058,repeat,Store,Islamabad,LED TV 43in,Electronics,1,43255,35734.8,43255,0
+ORD-20260609-0189,2026-06-09,CUST-283,new,Online,Islamabad,Kids Suit,Clothing,1,2152,1351.65,2152,0
+ORD-20260609-0189,2026-06-09,CUST-283,new,Online,Islamabad,Winter Shawl,Clothing,2,2626,1602.61,5252,0
+ORD-20260609-0202,2026-06-09,CUST-219,repeat,Store,Lahore,Flour 5kg,Groceries,3,570,439.02,1710,0
+ORD-20260610-0205,2026-06-10,CUST-493,repeat,Store,Multan,Hair Oil,Beauty & Care,3,960,642.6,2880,0
+ORD-20260610-0205,2026-06-10,CUST-493,repeat,Store,Multan,Shampoo 1L,Beauty & Care,3,1112,749.98,3336,0
+ORD-20260610-0205,2026-06-10,CUST-493,repeat,Store,Multan,Water Dispenser,Home & Kitchen,1,15106,10651.75,15106,0
+ORD-20260611-0210,2026-06-11,CUST-491,repeat,Store,Faisalabad,Cooking Oil 2L,Groceries,2,1370,1081.45,2740,0
+ORD-20260611-0210,2026-06-11,CUST-491,repeat,Store,Faisalabad,Dinner Set 32pc,Home & Kitchen,2,11516,7911.05,23032,0
+ORD-20260611-0210,2026-06-11,CUST-491,repeat,Store,Faisalabad,Pressure Cooker,Home & Kitchen,2,6347,4448.34,12694,0
+ORD-20260612-0186,2026-06-12,CUST-329,repeat,Store,Faisalabad,Cooking Oil 2L,Groceries,1,1345,1045.71,1345,0
+ORD-20260612-0197,2026-06-12,CUST-509,repeat,WhatsApp,Lahore,Washing Machine,Electronics,1,47808,39286.04,47808,0
+ORD-20260612-0197,2026-06-12,CUST-509,repeat,WhatsApp,Lahore,Sugar 2kg,Groceries,4,252,196.63,1008,0
+ORD-20260613-0183,2026-06-13,CUST-541,repeat,Store,Multan,Perfume 100ml,Beauty & Care,1,4475,3091.3,4475,0
+ORD-20260613-0183,2026-06-13,CUST-541,repeat,Store,Multan,Face Cream,Beauty & Care,2,1917,1285.5,3834,0
+ORD-20260614-0179,2026-06-14,CUST-327,repeat,Store,Lahore,Ceiling Fan,Electronics,1,8744,7197.84,8744,1
+ORD-20260614-0190,2026-06-14,CUST-541,repeat,Store,Lahore,Perfume 100ml,Beauty & Care,2,4346,2908.61,8692,0
+ORD-20260614-0190,2026-06-14,CUST-541,repeat,Store,Lahore,Basmati Rice 5kg,Groceries,1,1757,1378.03,1757,0
+ORD-20260614-0191,2026-06-14,CUST-328,repeat,Store,Lahore,Washing Machine,Electronics,1,50712,40755.12,50712,0
+ORD-20260614-0191,2026-06-14,CUST-328,repeat,Store,Lahore,Smartphone 5G,Electronics,1,52724,44016.29,52724,0
+ORD-20260614-0200,2026-06-14,CUST-034,repeat,Store,Multan,Cooking Oil 2L,Groceries,2,1177,909.13,2354,0
+ORD-20260614-0200,2026-06-14,CUST-034,repeat,Store,Multan,Shampoo 1L,Beauty & Care,1,1068,729.59,1068,0
+ORD-20260614-0200,2026-06-14,CUST-034,repeat,Store,Multan,Non-stick Cookware Set,Home & Kitchen,2,8739,6050.97,17478,0
+ORD-20260616-0171,2026-06-16,CUST-546,repeat,Store,Faisalabad,Cooking Oil 2L,Groceries,2,1228,938.86,2456,0
+ORD-20260616-0171,2026-06-16,CUST-546,repeat,Store,Faisalabad,Hoodie,Clothing,1,3561,2250.03,3561,0
+ORD-20260617-0206,2026-06-17,CUST-034,repeat,Store,Rawalpindi,Bed Sheet Set,Home & Kitchen,2,3424,2417.83,6848,0
+ORD-20260617-0206,2026-06-17,CUST-034,repeat,Store,Rawalpindi,Refrigerator,Electronics,1,79221,65938.05,79221,0
+ORD-20260617-0206,2026-06-17,CUST-034,repeat,Store,Rawalpindi,Hair Oil,Beauty & Care,2,914,615.99,1828,0
+ORD-20260618-0167,2026-06-18,CUST-007,repeat,WhatsApp,Multan,Non-stick Cookware Set,Home & Kitchen,1,8362,5886.0,8362,0
+ORD-20260619-0177,2026-06-19,CUST-219,repeat,Store,Islamabad,Flour 5kg,Groceries,3,595,470.37,1785,0
+ORD-20260619-0195,2026-06-19,CUST-357,new,Store,Lahore,Ceiling Fan,Electronics,2,8529,7055.96,17058,0
+ORD-20260619-0195,2026-06-19,CUST-357,new,Store,Lahore,Water Dispenser,Home & Kitchen,1,15553,10900.36,15553,1
+ORD-20260619-0204,2026-06-19,CUST-208,new,Online,Multan,Tea 500g,Groceries,3,684,539.95,2052,0
+ORD-20260620-0168,2026-06-20,CUST-121,repeat,Online,Faisalabad,LED TV 43in,Electronics,1,42700,34407.36,42700,0
+ORD-20260620-0178,2026-06-20,CUST-004,new,Store,Rawalpindi,Pressure Cooker,Home & Kitchen,1,6590,4622.67,6590,0
+ORD-20260620-0178,2026-06-20,CUST-004,new,Store,Rawalpindi,Sugar 2kg,Groceries,4,262,201.59,1048,0
+ORD-20260620-0203,2026-06-20,CUST-153,new,Store,Lahore,Dinner Set 32pc,Home & Kitchen,2,12251,8631.13,24502,0
+ORD-20260621-0173,2026-06-21,CUST-123,new,WhatsApp,Lahore,Flour 5kg,Groceries,2,541,421.76,1082,0
+ORD-20260622-0174,2026-06-22,CUST-239,repeat,Store,Multan,Tea 500g,Groceries,2,674,519.48,1348,0
+ORD-20260622-0201,2026-06-22,CUST-113,repeat,Store,Lahore,Men Kurta,Clothing,2,3209,2015.14,6418,0
+ORD-20260625-0166,2026-06-25,CUST-153,repeat,Store,Islamabad,Flour 5kg,Groceries,2,583,456.17,1166,1
+ORD-20260625-0166,2026-06-25,CUST-153,repeat,Store,Islamabad,Shampoo 1L,Beauty & Care,1,1219,839.67,1219,0
+ORD-20260625-0166,2026-06-25,CUST-153,repeat,Store,Islamabad,Cooking Oil 2L,Groceries,1,1226,968.57,1226,1
+ORD-20260625-0176,2026-06-25,CUST-054,repeat,Store,Lahore,Face Cream,Beauty & Care,2,1878,1274.95,3756,0
+ORD-20260625-0176,2026-06-25,CUST-054,repeat,Store,Lahore,Basmati Rice 5kg,Groceries,3,1518,1204.72,4554,0
+ORD-20260626-0184,2026-06-26,CUST-516,repeat,Store,Lahore,Cooking Oil 2L,Groceries,1,1356,1044.44,1356,0
+ORD-20260626-0184,2026-06-26,CUST-516,repeat,Store,Lahore,Hoodie,Clothing,2,3708,2341.57,7416,0
+ORD-20260627-0175,2026-06-27,CUST-325,new,WhatsApp,Multan,Flour 5kg,Groceries,2,548,430.99,1096,0
+ORD-20260627-0181,2026-06-27,CUST-059,new,Store,Faisalabad,Non-stick Cookware Set,Home & Kitchen,1,8629,6140.53,8629,0
+ORD-20260627-0198,2026-06-27,CUST-007,repeat,Store,Rawalpindi,Shampoo 1L,Beauty & Care,2,1180,790.77,2360,0
+ORD-20260627-0198,2026-06-27,CUST-007,repeat,Store,Rawalpindi,Winter Shawl,Clothing,1,2523,1552.23,2523,0
+ORD-20260627-0198,2026-06-27,CUST-007,repeat,Store,Rawalpindi,Flour 5kg,Groceries,3,574,447.09,1722,0
+ORD-20260628-0164,2026-06-28,CUST-127,repeat,Store,Lahore,Water Dispenser,Home & Kitchen,1,15930,11021.65,15930,0
+ORD-20260628-0185,2026-06-28,CUST-374,repeat,Online,Faisalabad,Lawn 3pc Suit,Clothing,2,5359,3291.12,10718,0
+ORD-20260630-0180,2026-06-30,CUST-121,repeat,Store,Islamabad,Ceiling Fan,Electronics,2,9688,7964.26,19376,0
+ORD-20260630-0180,2026-06-30,CUST-121,repeat,Store,Islamabad,Kids Suit,Clothing,1,2111,1302.67,2111,0
+ORD-20260630-0193,2026-06-30,CUST-004,repeat,Store,Lahore,Ghee 2.5kg,Groceries,1,1853,1452.11,1853,0
+ORD-20260630-0193,2026-06-30,CUST-004,repeat,Store,Lahore,Kids Suit,Clothing,1,2062,1266.28,2062,0
+ORD-20260702-0226,2026-07-02,CUST-073,repeat,Store,Lahore,Water Dispenser,Home & Kitchen,1,15472,10637.0,15472,0
+ORD-20260702-0226,2026-07-02,CUST-073,repeat,Store,Lahore,Cooking Oil 2L,Groceries,2,1222,952.45,2444,0
+ORD-20260702-0239,2026-07-02,CUST-498,new,Online,Lahore,Hoodie,Clothing,1,3711,2337.58,3711,0
+ORD-20260702-0239,2026-07-02,CUST-498,new,Online,Lahore,Washing Machine,Electronics,1,49545,41081.04,49545,0
+ORD-20260702-0239,2026-07-02,CUST-498,new,Online,Lahore,Cooking Oil 2L,Groceries,2,1267,999.99,2534,0
+ORD-20260705-0228,2026-07-05,CUST-004,repeat,Store,Faisalabad,Washing Machine,Electronics,1,47220,38691.65,47220,0
+ORD-20260705-0228,2026-07-05,CUST-004,repeat,Store,Faisalabad,Basmati Rice 5kg,Groceries,3,1674,1296.24,5022,0
+ORD-20260706-0238,2026-07-06,CUST-466,new,WhatsApp,Rawalpindi,Water Dispenser,Home & Kitchen,1,13958,9715.74,13958,0
+ORD-20260707-0213,2026-07-07,CUST-007,repeat,Store,Islamabad,Formal Shirt,Clothing,1,2632,1636.38,2632,0
+ORD-20260707-0223,2026-07-07,CUST-509,repeat,Online,Islamabad,Ghee 2.5kg,Groceries,2,1913,1516.7,3826,0
+ORD-20260707-0223,2026-07-07,CUST-509,repeat,Online,Islamabad,Hoodie,Clothing,1,3718,2331.1,3718,0
+ORD-20260707-0234,2026-07-07,CUST-466,repeat,Store,Faisalabad,Tea 500g,Groceries,3,729,557.64,2187,0
+ORD-20260707-0234,2026-07-07,CUST-466,repeat,Store,Faisalabad,Curtain Set,Home & Kitchen,1,5453,3789.53,5453,0
+ORD-20260708-0215,2026-07-08,CUST-252,repeat,Store,Islamabad,Sugar 2kg,Groceries,1,253,198.87,253,0
+ORD-20260708-0215,2026-07-08,CUST-252,repeat,Store,Islamabad,Face Cream,Beauty & Care,1,1732,1185.64,1732,0
+ORD-20260710-0212,2026-07-10,CUST-398,new,Online,Lahore,Tea 500g,Groceries,2,774,593.24,1548,0
+ORD-20260710-0212,2026-07-10,CUST-398,new,Online,Lahore,Hoodie,Clothing,2,3786,2371.27,7572,0
+ORD-20260710-0212,2026-07-10,CUST-398,new,Online,Lahore,Lawn 3pc Suit,Clothing,2,4839,3038.38,9678,0
+ORD-20260711-0235,2026-07-11,CUST-374,repeat,Store,Lahore,Ghee 2.5kg,Groceries,1,1659,1295.2,1659,0
+ORD-20260711-0235,2026-07-11,CUST-374,repeat,Store,Lahore,Basmati Rice 5kg,Groceries,2,1719,1333.35,3438,0
+ORD-20260711-0242,2026-07-11,CUST-096,repeat,WhatsApp,Lahore,Air Cooler,Electronics,1,26480,21878.44,26480,0
+ORD-20260712-0216,2026-07-12,CUST-424,repeat,WhatsApp,Rawalpindi,Hoodie,Clothing,1,3599,2264.59,3599,0
+ORD-20260712-0216,2026-07-12,CUST-424,repeat,WhatsApp,Rawalpindi,Refrigerator,Electronics,1,72336,58299.38,72336,0
+ORD-20260713-0221,2026-07-13,CUST-059,repeat,Online,Lahore,Ceiling Fan,Electronics,2,9648,7869.14,19296,0
+ORD-20260713-0227,2026-07-13,CUST-420,repeat,Online,Multan,Shampoo 1L,Beauty & Care,3,1226,818.95,3678,0
+ORD-20260713-0227,2026-07-13,CUST-420,repeat,Online,Multan,Basmati Rice 5kg,Groceries,2,1748,1343.09,3496,0
+ORD-20260718-0220,2026-07-18,CUST-485,new,WhatsApp,Lahore,Smartphone 5G,Electronics,1,51905,42198.36,51905,0
+ORD-20260718-0224,2026-07-18,CUST-153,repeat,Online,Multan,Face Cream,Beauty & Care,2,1737,1191.03,3474,0
+ORD-20260718-0232,2026-07-18,CUST-437,repeat,Online,Lahore,Cooking Oil 2L,Groceries,1,1172,906.46,1172,0
+ORD-20260721-0217,2026-07-21,CUST-437,repeat,Store,Rawalpindi,Curtain Set,Home & Kitchen,2,5170,3678.95,10340,0
+ORD-20260721-0225,2026-07-21,CUST-491,repeat,Store,Faisalabad,Flour 5kg,Groceries,2,564,437.46,1128,0
+ORD-20260721-0225,2026-07-21,CUST-491,repeat,Store,Faisalabad,Ceiling Fan,Electronics,1,9137,7449.47,9137,0
+ORD-20260721-0233,2026-07-21,CUST-569,repeat,Store,Multan,Hoodie,Clothing,1,4092,2525.62,4092,0
+ORD-20260721-0233,2026-07-21,CUST-569,repeat,Store,Multan,Formal Shirt,Clothing,1,2943,1797.11,2943,0
+ORD-20260721-0233,2026-07-21,CUST-569,repeat,Store,Multan,Dinner Set 32pc,Home & Kitchen,2,12001,8364.35,24002,0
+ORD-20260723-0214,2026-07-23,CUST-172,repeat,Store,Lahore,Ghee 2.5kg,Groceries,2,1810,1392.07,3620,0
+ORD-20260723-0214,2026-07-23,CUST-172,repeat,Store,Lahore,Washing Machine,Electronics,1,45093,37334.39,45093,0
+ORD-20260723-0229,2026-07-23,CUST-357,repeat,Store,Islamabad,Winter Shawl,Clothing,2,2787,1701.59,5574,0
+ORD-20260723-0229,2026-07-23,CUST-357,repeat,Store,Islamabad,Winter Shawl,Clothing,2,2815,1775.25,5630,0
+ORD-20260725-0218,2026-07-25,CUST-585,repeat,Online,Lahore,Perfume 100ml,Beauty & Care,1,4460,3062.92,4460,0
+ORD-20260726-0222,2026-07-26,CUST-190,repeat,Online,Lahore,LED TV 43in,Electronics,1,47933,39338.27,47933,0
+ORD-20260726-0231,2026-07-26,CUST-516,repeat,Online,Lahore,Body Lotion,Beauty & Care,1,1366,923.13,1366,0
+ORD-20260726-0231,2026-07-26,CUST-516,repeat,Online,Lahore,Flour 5kg,Groceries,3,591,466.58,1773,0
+ORD-20260726-0240,2026-07-26,CUST-004,repeat,Online,Lahore,Cooking Oil 2L,Groceries,2,1179,929.84,2358,0
+ORD-20260727-0237,2026-07-27,CUST-316,new,Online,Lahore,Face Cream,Beauty & Care,2,1876,1282.51,3752,0
+ORD-20260727-0237,2026-07-27,CUST-316,new,Online,Lahore,Cooking Oil 2L,Groceries,1,1197,920.44,1197,0
+ORD-20260728-0211,2026-07-28,CUST-058,repeat,WhatsApp,Lahore,Dinner Set 32pc,Home & Kitchen,2,12919,9208.6,25838,0
+ORD-20260728-0211,2026-07-28,CUST-058,repeat,WhatsApp,Lahore,LED TV 43in,Electronics,1,42996,34810.64,42996,0
+ORD-20260729-0230,2026-07-29,CUST-367,new,Online,Faisalabad,Curtain Set,Home & Kitchen,1,5112,3630.96,5112,0
+ORD-20260729-0230,2026-07-29,CUST-367,new,Online,Faisalabad,Face Cream,Beauty & Care,1,1825,1239.61,1825,0
+ORD-20260729-0230,2026-07-29,CUST-367,new,Online,Faisalabad,Dinner Set 32pc,Home & Kitchen,2,12348,8670.76,24696,0
+ORD-20260729-0236,2026-07-29,CUST-068,repeat,WhatsApp,Lahore,Water Dispenser,Home & Kitchen,1,14680,10211.4,14680,0
+ORD-20260729-0236,2026-07-29,CUST-068,repeat,WhatsApp,Lahore,LED TV 43in,Electronics,1,45754,36878.55,45754,0
+ORD-20260730-0219,2026-07-30,CUST-469,new,Store,Multan,Cooking Oil 2L,Groceries,2,1335,1027.92,2670,0
+ORD-20260731-0241,2026-07-31,CUST-072,new,Store,Lahore,Face Wash,Beauty & Care,3,921,629.51,2763,0
+ORD-20260731-0241,2026-07-31,CUST-072,new,Store,Lahore,Water Dispenser,Home & Kitchen,1,13807,9539.87,13807,0
+ORD-20260802-0261,2026-08-02,CUST-198,repeat,WhatsApp,Faisalabad,Lawn 3pc Suit,Clothing,2,5159,3199.29,10318,0
+ORD-20260802-0261,2026-08-02,CUST-198,repeat,WhatsApp,Faisalabad,Ceiling Fan,Electronics,1,9193,7569.31,9193,0
+ORD-20260803-0254,2026-08-03,CUST-284,repeat,WhatsApp,Lahore,Men Kurta,Clothing,2,3168,1934.58,6336,0
+ORD-20260804-0252,2026-08-04,CUST-541,repeat,Store,Islamabad,Tea 500g,Groceries,1,698,541.95,698,0
+ORD-20260805-0257,2026-08-05,CUST-528,new,Store,Islamabad,Dinner Set 32pc,Home & Kitchen,2,13513,9442.82,27026,0
+ORD-20260807-0260,2026-08-07,CUST-371,new,Store,Lahore,Pressure Cooker,Home & Kitchen,1,7122,4979.08,7122,0
+ORD-20260809-0244,2026-08-09,CUST-509,repeat,Store,Lahore,Hair Oil,Beauty & Care,3,911,611.82,2733,0
+ORD-20260811-0251,2026-08-11,CUST-399,repeat,WhatsApp,Faisalabad,Flour 5kg,Groceries,2,600,459.44,1200,0
+ORD-20260811-0251,2026-08-11,CUST-399,repeat,WhatsApp,Faisalabad,Winter Shawl,Clothing,1,2486,1567.92,2486,0
+ORD-20260811-0265,2026-08-11,CUST-208,repeat,WhatsApp,Rawalpindi,Non-stick Cookware Set,Home & Kitchen,2,8949,6203.15,17898,0
+ORD-20260814-0243,2026-08-14,CUST-594,repeat,Store,Faisalabad,Body Lotion,Beauty & Care,1,1413,962.93,1413,0
+ORD-20260814-0243,2026-08-14,CUST-594,repeat,Store,Faisalabad,Dinner Set 32pc,Home & Kitchen,1,12977,9059.32,12977,0
+ORD-20260814-0259,2026-08-14,CUST-325,repeat,Online,Lahore,Flour 5kg,Groceries,1,515,401.77,515,0
+ORD-20260814-0259,2026-08-14,CUST-325,repeat,Online,Lahore,LED TV 43in,Electronics,1,47319,38037.22,47319,0
+ORD-20260814-0263,2026-08-14,CUST-541,repeat,Store,Lahore,Face Cream,Beauty & Care,2,1728,1198.5,3456,0
+ORD-20260815-0258,2026-08-15,CUST-172,repeat,Store,Rawalpindi,Perfume 100ml,Beauty & Care,1,4567,3122.24,4567,0
+ORD-20260815-0258,2026-08-15,CUST-172,repeat,Store,Rawalpindi,Ceiling Fan,Electronics,1,9055,7492.18,9055,0
+ORD-20260816-0245,2026-08-16,CUST-420,repeat,Store,Islamabad,Non-stick Cookware Set,Home & Kitchen,2,9171,6351.21,18342,0
+ORD-20260816-0245,2026-08-16,CUST-420,repeat,Store,Islamabad,Hair Oil,Beauty & Care,3,961,663.78,2883,0
+ORD-20260816-0247,2026-08-16,CUST-330,repeat,Store,Rawalpindi,Air Cooler,Electronics,1,31316,25250.16,31316,0
+ORD-20260816-0247,2026-08-16,CUST-330,repeat,Store,Rawalpindi,Ceiling Fan,Electronics,1,9794,8029.41,9794,0
+ORD-20260819-0250,2026-08-19,CUST-569,repeat,Store,Islamabad,Formal Shirt,Clothing,2,2883,1763.5,5766,0
+ORD-20260819-0250,2026-08-19,CUST-569,repeat,Store,Islamabad,Hoodie,Clothing,1,3587,2254.0,3587,0
+ORD-20260822-0256,2026-08-22,CUST-389,new,Store,Lahore,Men Kurta,Clothing,1,3518,2185.99,3518,0
+ORD-20260826-0246,2026-08-26,CUST-541,repeat,WhatsApp,Lahore,Refrigerator,Electronics,1,83736,69740.05,83736,0
+ORD-20260826-0246,2026-08-26,CUST-541,repeat,WhatsApp,Lahore,Ceiling Fan,Electronics,1,9571,7950.2,9571,0
+ORD-20260827-0255,2026-08-27,CUST-007,repeat,WhatsApp,Faisalabad,Face Cream,Beauty & Care,1,1930,1327.23,1930,0
+ORD-20260827-0255,2026-08-27,CUST-007,repeat,WhatsApp,Faisalabad,Flour 5kg,Groceries,1,549,430.52,549,0
+ORD-20260827-0264,2026-08-27,CUST-398,repeat,Store,Lahore,Washing Machine,Electronics,1,47355,38816.55,47355,0
+ORD-20260827-0264,2026-08-27,CUST-398,repeat,Store,Lahore,Non-stick Cookware Set,Home & Kitchen,1,8812,6165.64,8812,0
+ORD-20260828-0249,2026-08-28,CUST-594,repeat,Online,Lahore,Body Lotion,Beauty & Care,1,1288,876.46,1288,0
+ORD-20260828-0249,2026-08-28,CUST-594,repeat,Online,Lahore,Lawn 3pc Suit,Clothing,1,5694,3577.26,5694,0
+ORD-20260829-0253,2026-08-29,CUST-589,new,Store,Lahore,Cooking Oil 2L,Groceries,2,1238,966.23,2476,1
+ORD-20260829-0253,2026-08-29,CUST-589,new,Store,Lahore,Bed Sheet Set,Home & Kitchen,1,3409,2353.06,3409,0
+ORD-20260830-0262,2026-08-30,CUST-316,repeat,Store,Lahore,Cooking Oil 2L,Groceries,1,1190,910.31,1190,0
+ORD-20260830-0262,2026-08-30,CUST-316,repeat,Store,Lahore,Pressure Cooker,Home & Kitchen,2,6899,4858.72,13798,0
+ORD-20260831-0248,2026-08-31,CUST-010,new,Store,Rawalpindi,Tea 500g,Groceries,1,757,590.33,757,0
+ORD-20260831-0248,2026-08-31,CUST-010,new,Store,Rawalpindi,Non-stick Cookware Set,Home & Kitchen,1,8425,5872.47,8425,0
+ORD-20260831-0248,2026-08-31,CUST-010,new,Store,Rawalpindi,Pressure Cooker,Home & Kitchen,2,7432,5275.86,14864,0
+ORD-20260904-0272,2026-09-04,CUST-456,repeat,Store,Islamabad,Flour 5kg,Groceries,2,547,419.47,1094,1
+ORD-20260904-0272,2026-09-04,CUST-456,repeat,Store,Islamabad,Water Dispenser,Home & Kitchen,1,15272,10595.62,15272,0
+ORD-20260904-0272,2026-09-04,CUST-456,repeat,Store,Islamabad,Ghee 2.5kg,Groceries,2,1717,1365.86,3434,1
+ORD-20260904-0280,2026-09-04,CUST-007,repeat,WhatsApp,Multan,Shampoo 1L,Beauty & Care,2,1190,817.84,2380,0
+ORD-20260904-0280,2026-09-04,CUST-007,repeat,WhatsApp,Multan,Dinner Set 32pc,Home & Kitchen,1,12492,8791.24,12492,0
+ORD-20260905-0268,2026-09-05,CUST-288,repeat,Store,Lahore,Sugar 2kg,Groceries,1,246,189.05,246,0
+ORD-20260905-0268,2026-09-05,CUST-288,repeat,Store,Lahore,Sugar 2kg,Groceries,4,264,206.63,1056,0
+ORD-20260906-0290,2026-09-06,CUST-329,repeat,Online,Lahore,Air Cooler,Electronics,1,26254,21311.83,26254,0
+ORD-20260907-0274,2026-09-07,CUST-485,repeat,Online,Lahore,Ghee 2.5kg,Groceries,1,1649,1295.39,1649,0
+ORD-20260907-0274,2026-09-07,CUST-485,repeat,Online,Lahore,Pressure Cooker,Home & Kitchen,1,6490,4478.21,6490,0
+ORD-20260907-0283,2026-09-07,CUST-127,repeat,WhatsApp,Islamabad,Perfume 100ml,Beauty & Care,1,4123,2783.84,4123,1
+ORD-20260909-0269,2026-09-09,CUST-114,new,Store,Rawalpindi,Sugar 2kg,Groceries,2,276,214.89,552,0
+ORD-20260909-0278,2026-09-09,CUST-004,repeat,Online,Multan,Washing Machine,Electronics,1,47443,39652.2,47443,0
+ORD-20260909-0278,2026-09-09,CUST-004,repeat,Online,Multan,Cooking Oil 2L,Groceries,2,1333,1035.09,2666,0
+ORD-20260909-0278,2026-09-09,CUST-004,repeat,Online,Multan,Sugar 2kg,Groceries,4,285,219.93,1140,0
+ORD-20260909-0286,2026-09-09,CUST-456,repeat,Store,Faisalabad,Hair Oil,Beauty & Care,1,955,642.64,955,0
+ORD-20260909-0286,2026-09-09,CUST-456,repeat,Store,Faisalabad,Face Cream,Beauty & Care,1,1718,1179.18,1718,1
+ORD-20260909-0286,2026-09-09,CUST-456,repeat,Store,Faisalabad,Refrigerator,Electronics,1,75847,61081.34,75847,0
+ORD-20260911-0279,2026-09-11,CUST-073,repeat,Store,Lahore,Body Lotion,Beauty & Care,2,1283,878.45,2566,0
+ORD-20260911-0279,2026-09-11,CUST-073,repeat,Store,Lahore,Shampoo 1L,Beauty & Care,2,1238,845.73,2476,0
+ORD-20260913-0285,2026-09-13,CUST-329,repeat,WhatsApp,Faisalabad,Curtain Set,Home & Kitchen,1,5647,4028.73,5647,0
+ORD-20260913-0285,2026-09-13,CUST-329,repeat,WhatsApp,Faisalabad,Men Kurta,Clothing,1,3601,2199.77,3601,0
+ORD-20260915-0266,2026-09-15,CUST-072,repeat,Store,Islamabad,Formal Shirt,Clothing,1,2971,1866.43,2971,0
+ORD-20260916-0281,2026-09-16,CUST-289,repeat,Store,Lahore,Perfume 100ml,Beauty & Care,2,4286,2948.87,8572,0
+ORD-20260916-0289,2026-09-16,CUST-252,repeat,Online,Lahore,Curtain Set,Home & Kitchen,1,5675,3905.41,5675,0
+ORD-20260916-0289,2026-09-16,CUST-252,repeat,Online,Lahore,Air Cooler,Electronics,1,27018,21900.82,27018,0
+ORD-20260917-0267,2026-09-17,CUST-567,repeat,Store,Islamabad,Basmati Rice 5kg,Groceries,2,1663,1286.92,3326,0
+ORD-20260917-0267,2026-09-17,CUST-567,repeat,Store,Islamabad,Cooking Oil 2L,Groceries,1,1253,987.61,1253,0
+ORD-20260918-0270,2026-09-18,CUST-585,repeat,Store,Multan,Hair Oil,Beauty & Care,3,1028,703.15,3084,0
+ORD-20260919-0287,2026-09-19,CUST-280,repeat,Online,Islamabad,Pressure Cooker,Home & Kitchen,2,7407,5118.25,14814,0
+ORD-20260919-0287,2026-09-19,CUST-280,repeat,Online,Islamabad,LED TV 43in,Electronics,1,44430,36196.67,44430,0
+ORD-20260919-0287,2026-09-19,CUST-280,repeat,Online,Islamabad,Winter Shawl,Clothing,1,2823,1781.5,2823,0
+ORD-20260919-0291,2026-09-19,CUST-569,repeat,Store,Faisalabad,Body Lotion,Beauty & Care,2,1433,958.91,2866,0
+ORD-20260919-0291,2026-09-19,CUST-569,repeat,Store,Faisalabad,Flour 5kg,Groceries,2,594,459.91,1188,0
+ORD-20260919-0291,2026-09-19,CUST-569,repeat,Store,Faisalabad,Ghee 2.5kg,Groceries,1,1785,1381.01,1785,0
+ORD-20260920-0277,2026-09-20,CUST-010,repeat,Store,Faisalabad,Sugar 2kg,Groceries,4,244,190.94,976,0
+ORD-20260920-0277,2026-09-20,CUST-010,repeat,Store,Faisalabad,Lawn 3pc Suit,Clothing,1,5515,3380.44,5515,0
+ORD-20260920-0277,2026-09-20,CUST-010,repeat,Store,Faisalabad,Basmati Rice 5kg,Groceries,3,1718,1315.22,5154,0
+ORD-20260920-0284,2026-09-20,CUST-371,repeat,Store,Rawalpindi,Lawn 3pc Suit,Clothing,2,5094,3111.02,10188,0
+ORD-20260920-0284,2026-09-20,CUST-371,repeat,Store,Rawalpindi,Face Cream,Beauty & Care,2,1896,1273.75,3792,0
+ORD-20260920-0284,2026-09-20,CUST-371,repeat,Store,Rawalpindi,Refrigerator,Electronics,1,83431,69129.46,83431,0
+ORD-20260923-0282,2026-09-23,CUST-250,new,Store,Rawalpindi,Ceiling Fan,Electronics,2,9134,7450.8,18268,0
+ORD-20260923-0288,2026-09-23,CUST-399,repeat,Store,Multan,Bed Sheet Set,Home & Kitchen,2,3682,2555.66,7364,0
+ORD-20260923-0288,2026-09-23,CUST-399,repeat,Store,Multan,Flour 5kg,Groceries,2,574,443.63,1148,0
+ORD-20260923-0288,2026-09-23,CUST-399,repeat,Store,Multan,Smartphone 5G,Electronics,1,55600,46035.03,55600,0
+ORD-20260925-0275,2026-09-25,CUST-114,repeat,Online,Rawalpindi,Washing Machine,Electronics,1,47060,38892.78,47060,0
+ORD-20260925-0275,2026-09-25,CUST-114,repeat,Online,Rawalpindi,Men Kurta,Clothing,2,3393,2085.55,6786,0
+ORD-20260927-0276,2026-09-27,CUST-010,repeat,Store,Lahore,Washing Machine,Electronics,1,44385,36760.45,44385,0
+ORD-20260927-0276,2026-09-27,CUST-010,repeat,Store,Lahore,Ghee 2.5kg,Groceries,2,1777,1380.32,3554,0
+ORD-20260928-0271,2026-09-28,CUST-491,repeat,Online,Rawalpindi,Men Kurta,Clothing,1,3190,1976.65,3190,1
+ORD-20260928-0271,2026-09-28,CUST-491,repeat,Online,Rawalpindi,Dinner Set 32pc,Home & Kitchen,1,12019,8296.55,12019,0
+ORD-20260929-0273,2026-09-29,CUST-289,repeat,Store,Lahore,Washing Machine,Electronics,1,52497,42628.79,52497,0
+ORD-20260929-0273,2026-09-29,CUST-289,repeat,Store,Lahore,Basmati Rice 5kg,Groceries,2,1720,1366.09,3440,0
+ORD-20261001-0302,2026-10-01,CUST-323,new,Store,Rawalpindi,Hoodie,Clothing,2,3823,2397.93,7646,0
+ORD-20261001-0319,2026-10-01,CUST-309,repeat,Online,Islamabad,Shampoo 1L,Beauty & Care,3,1171,805.26,3513,0
+ORD-20261002-0323,2026-10-02,CUST-357,repeat,Store,Lahore,Bed Sheet Set,Home & Kitchen,1,3617,2492.82,3617,0
+ORD-20261002-0323,2026-10-02,CUST-357,repeat,Store,Lahore,Flour 5kg,Groceries,3,553,428.51,1659,0
+ORD-20261003-0325,2026-10-03,CUST-398,repeat,Store,Faisalabad,Tea 500g,Groceries,3,755,578.99,2265,0
+ORD-20261003-0325,2026-10-03,CUST-398,repeat,Store,Faisalabad,Refrigerator,Electronics,1,85649,70351.19,85649,0
+ORD-20261004-0293,2026-10-04,CUST-016,new,Store,Lahore,Curtain Set,Home & Kitchen,2,4955,3480.71,9910,0
+ORD-20261004-0293,2026-10-04,CUST-016,new,Store,Lahore,Basmati Rice 5kg,Groceries,2,1687,1326.64,3374,0
+ORD-20261004-0293,2026-10-04,CUST-016,new,Store,Lahore,Refrigerator,Electronics,1,75428,61749.45,75428,0
+ORD-20261004-0320,2026-10-04,CUST-330,repeat,Store,Rawalpindi,Flour 5kg,Groceries,3,525,416.62,1575,0
+ORD-20261004-0320,2026-10-04,CUST-330,repeat,Store,Rawalpindi,Body Lotion,Beauty & Care,2,1267,849.6,2534,0
+ORD-20261004-0322,2026-10-04,CUST-073,repeat,Online,Multan,Bed Sheet Set,Home & Kitchen,1,3369,2311.2,3369,0
+ORD-20261004-0329,2026-10-04,CUST-433,new,WhatsApp,Lahore,Pressure Cooker,Home & Kitchen,1,7437,5307.77,7437,0
+ORD-20261004-0329,2026-10-04,CUST-433,new,WhatsApp,Lahore,Smartphone 5G,Electronics,1,47868,39506.19,47868,0
+ORD-20261004-0329,2026-10-04,CUST-433,new,WhatsApp,Lahore,Ghee 2.5kg,Groceries,2,1770,1369.67,3540,0
+ORD-20261005-0312,2026-10-05,CUST-526,repeat,Store,Multan,Ghee 2.5kg,Groceries,2,1857,1438.64,3714,0
+ORD-20261006-0313,2026-10-06,CUST-495,new,WhatsApp,Multan,Basmati Rice 5kg,Groceries,3,1693,1307.47,5079,0
+ORD-20261007-0300,2026-10-07,CUST-034,repeat,Store,Lahore,Washing Machine,Electronics,1,47401,38727.34,47401,0
+ORD-20261007-0300,2026-10-07,CUST-034,repeat,Store,Lahore,Perfume 100ml,Beauty & Care,2,4044,2730.95,8088,0
+ORD-20261007-0300,2026-10-07,CUST-034,repeat,Store,Lahore,Cooking Oil 2L,Groceries,2,1269,978.07,2538,0
+ORD-20261008-0292,2026-10-08,CUST-330,repeat,Store,Lahore,Tea 500g,Groceries,3,742,582.18,2226,0
+ORD-20261008-0292,2026-10-08,CUST-330,repeat,Store,Lahore,LED TV 43in,Electronics,1,42544,35251.14,42544,0
+ORD-20261008-0292,2026-10-08,CUST-330,repeat,Store,Lahore,Hair Oil,Beauty & Care,2,1035,714.95,2070,0
+ORD-20261010-0295,2026-10-10,CUST-455,new,Online,Islamabad,Flour 5kg,Groceries,2,551,437.67,1102,0
+ORD-20261010-0295,2026-10-10,CUST-455,new,Online,Islamabad,Bed Sheet Set,Home & Kitchen,1,3692,2610.37,3692,0
+ORD-20261012-0296,2026-10-12,CUST-068,repeat,Store,Multan,Tea 500g,Groceries,3,680,530.08,2040,0
+ORD-20261012-0296,2026-10-12,CUST-068,repeat,Store,Multan,Flour 5kg,Groceries,3,559,436.51,1677,0
+ORD-20261012-0308,2026-10-12,CUST-538,repeat,Store,Islamabad,Face Wash,Beauty & Care,3,799,538.86,2397,0
+ORD-20261012-0308,2026-10-12,CUST-538,repeat,Store,Islamabad,Lawn 3pc Suit,Clothing,2,5348,3311.6,10696,0
+ORD-20261015-0307,2026-10-15,CUST-389,repeat,WhatsApp,Lahore,Air Cooler,Electronics,1,29156,24020.06,29156,0
+ORD-20261016-0310,2026-10-16,CUST-507,new,Online,Lahore,Kids Suit,Clothing,1,1957,1210.79,1957,0
+ORD-20261016-0310,2026-10-16,CUST-507,new,Online,Lahore,Ghee 2.5kg,Groceries,1,1908,1460.16,1908,0
+ORD-20261016-0311,2026-10-16,CUST-114,repeat,Store,Lahore,Air Cooler,Electronics,1,29871,24562.13,29871,0
+ORD-20261016-0311,2026-10-16,CUST-114,repeat,Store,Lahore,Face Cream,Beauty & Care,3,1814,1243.33,5442,0
+ORD-20261016-0316,2026-10-16,CUST-239,repeat,Store,Lahore,Hair Oil,Beauty & Care,3,1011,682.31,3033,0
+ORD-20261017-0298,2026-10-17,CUST-404,repeat,Store,Islamabad,Flour 5kg,Groceries,1,539,413.0,539,0
+ORD-20261017-0301,2026-10-17,CUST-065,repeat,WhatsApp,Islamabad,Washing Machine,Electronics,1,45407,37129.82,45407,0
+ORD-20261018-0299,2026-10-18,CUST-309,repeat,Store,Lahore,Shampoo 1L,Beauty & Care,3,1260,840.44,3780,0
+ORD-20261018-0299,2026-10-18,CUST-309,repeat,Store,Lahore,Kids Suit,Clothing,2,2146,1336.65,4292,0
+ORD-20261018-0299,2026-10-18,CUST-309,repeat,Store,Lahore,Bed Sheet Set,Home & Kitchen,2,3311,2342.86,6622,0
+ORD-20261018-0324,2026-10-18,CUST-587,new,WhatsApp,Lahore,Ceiling Fan,Electronics,1,9172,7419.08,9172,0
+ORD-20261018-0324,2026-10-18,CUST-587,new,WhatsApp,Lahore,Tea 500g,Groceries,3,708,545.36,2124,0
+ORD-20261019-0303,2026-10-19,CUST-367,repeat,Online,Rawalpindi,Curtain Set,Home & Kitchen,2,4935,3483.71,9870,0
+ORD-20261019-0303,2026-10-19,CUST-367,repeat,Online,Rawalpindi,Face Cream,Beauty & Care,3,1905,1284.85,5715,0
+ORD-20261019-0318,2026-10-19,CUST-208,repeat,WhatsApp,Multan,Curtain Set,Home & Kitchen,1,5316,3658.47,5316,0
+ORD-20261020-0317,2026-10-20,CUST-010,repeat,Store,Rawalpindi,Washing Machine,Electronics,1,51138,41805.15,51138,0
+ORD-20261021-0309,2026-10-21,CUST-065,repeat,Store,Rawalpindi,Face Cream,Beauty & Care,3,1960,1346.71,5880,0
+ORD-20261022-0314,2026-10-22,CUST-035,new,Online,Islamabad,Basmati Rice 5kg,Groceries,1,1705,1327.2,1705,0
+ORD-20261022-0314,2026-10-22,CUST-035,new,Online,Islamabad,Water Dispenser,Home & Kitchen,1,16211,11371.35,16211,0
+ORD-20261022-0314,2026-10-22,CUST-035,new,Online,Islamabad,Men Kurta,Clothing,1,3689,2258.51,3689,0
+ORD-20261023-0294,2026-10-23,CUST-363,repeat,Online,Lahore,Face Cream,Beauty & Care,3,1665,1145.91,4995,0
+ORD-20261023-0306,2026-10-23,CUST-389,repeat,Online,Rawalpindi,Men Kurta,Clothing,1,3522,2220.72,3522,0
+ORD-20261025-0327,2026-10-25,CUST-287,new,Store,Rawalpindi,Ghee 2.5kg,Groceries,2,1658,1293.9,3316,0
+ORD-20261025-0327,2026-10-25,CUST-287,new,Store,Rawalpindi,Non-stick Cookware Set,Home & Kitchen,2,9758,6868.72,19516,0
+ORD-20261026-0305,2026-10-26,CUST-054,repeat,Store,Lahore,Smartphone 5G,Electronics,1,50131,40588.28,50131,0
+ORD-20261026-0328,2026-10-26,CUST-398,repeat,Online,Rawalpindi,Flour 5kg,Groceries,3,538,413.65,1614,0
+ORD-20261026-0328,2026-10-26,CUST-398,repeat,Online,Rawalpindi,Basmati Rice 5kg,Groceries,2,1581,1245.43,3162,0
+ORD-20261027-0297,2026-10-27,CUST-363,repeat,Online,Islamabad,Basmati Rice 5kg,Groceries,3,1802,1389.99,5406,0
+ORD-20261027-0326,2026-10-27,CUST-474,new,Online,Faisalabad,Hoodie,Clothing,1,3689,2298.02,3689,0
+ORD-20261027-0326,2026-10-27,CUST-474,new,Online,Faisalabad,Cooking Oil 2L,Groceries,2,1319,1011.97,2638,0
+ORD-20261028-0304,2026-10-28,CUST-168,new,Online,Islamabad,Bed Sheet Set,Home & Kitchen,1,3187,2265.29,3187,0
+ORD-20261028-0304,2026-10-28,CUST-168,new,Online,Islamabad,Washing Machine,Electronics,1,48160,39828.63,48160,0
+ORD-20261028-0304,2026-10-28,CUST-168,new,Online,Islamabad,Sugar 2kg,Groceries,4,262,200.64,1048,0
+ORD-20261028-0321,2026-10-28,CUST-090,new,Online,Faisalabad,Ghee 2.5kg,Groceries,1,1791,1371.81,1791,0
+ORD-20261028-0321,2026-10-28,CUST-090,new,Online,Faisalabad,LED TV 43in,Electronics,1,42532,34719.79,42532,0
+ORD-20261030-0315,2026-10-30,CUST-420,repeat,Store,Faisalabad,Bed Sheet Set,Home & Kitchen,1,3329,2296.93,3329,0
+ORD-20261101-0347,2026-11-01,CUST-526,repeat,Store,Faisalabad,Water Dispenser,Home & Kitchen,1,14316,9923.6,14316,0
+ORD-20261101-0347,2026-11-01,CUST-526,repeat,Store,Faisalabad,Tea 500g,Groceries,3,743,582.27,2229,0
+ORD-20261101-0347,2026-11-01,CUST-526,repeat,Store,Faisalabad,Hair Oil,Beauty & Care,2,986,674.38,1972,1
+ORD-20261101-0352,2026-11-01,CUST-536,new,Online,Islamabad,Tea 500g,Groceries,2,785,614.5,1570,0
+ORD-20261101-0352,2026-11-01,CUST-536,new,Online,Islamabad,Water Dispenser,Home & Kitchen,1,15394,10707.19,15394,0
+ORD-20261102-0342,2026-11-02,CUST-242,new,Store,Faisalabad,Ceiling Fan,Electronics,1,8502,7034.6,8502,0
+ORD-20261103-0364,2026-11-03,CUST-058,repeat,Store,Lahore,Washing Machine,Electronics,1,49366,39766.5,49366,0
+ORD-20261104-0339,2026-11-04,CUST-209,new,Store,Multan,Formal Shirt,Clothing,2,2662,1678.35,5324,0
+ORD-20261105-0341,2026-11-05,CUST-531,repeat,Store,Multan,Hair Oil,Beauty & Care,3,919,619.95,2757,0
+ORD-20261105-0357,2026-11-05,CUST-491,repeat,Store,Lahore,Men Kurta,Clothing,1,3648,2226.93,3648,0
+ORD-20261106-0353,2026-11-06,CUST-531,repeat,Online,Rawalpindi,Smartphone 5G,Electronics,1,52985,44133.82,52985,0
+ORD-20261107-0337,2026-11-07,CUST-168,repeat,Online,Lahore,Ceiling Fan,Electronics,2,9018,7386.45,18036,0
+ORD-20261107-0366,2026-11-07,CUST-389,repeat,Store,Lahore,Perfume 100ml,Beauty & Care,1,4179,2798.89,4179,0
+ORD-20261107-0366,2026-11-07,CUST-389,repeat,Store,Lahore,Curtain Set,Home & Kitchen,2,5425,3731.54,10850,0
+ORD-20261108-0331,2026-11-08,CUST-536,repeat,Store,Rawalpindi,Refrigerator,Electronics,1,84350,69986.14,84350,0
+ORD-20261108-0348,2026-11-08,CUST-319,new,WhatsApp,Faisalabad,Air Cooler,Electronics,1,29236,23919.31,29236,0
+ORD-20261108-0363,2026-11-08,CUST-507,repeat,Store,Rawalpindi,Kids Suit,Clothing,1,2307,1448.77,2307,0
+ORD-20261108-0363,2026-11-08,CUST-507,repeat,Store,Rawalpindi,Men Kurta,Clothing,1,3707,2259.97,3707,0
+ORD-20261109-0355,2026-11-09,CUST-367,repeat,Store,Multan,Dinner Set 32pc,Home & Kitchen,1,11605,8007.61,11605,0
+ORD-20261109-0355,2026-11-09,CUST-367,repeat,Store,Multan,Hoodie,Clothing,1,4115,2576.26,4115,0
+ORD-20261112-0344,2026-11-12,CUST-449,new,Online,Lahore,Washing Machine,Electronics,1,44183,35711.19,44183,0
+ORD-20261112-0344,2026-11-12,CUST-449,new,Online,Lahore,Sugar 2kg,Groceries,4,242,190.88,968,0
+ORD-20261112-0344,2026-11-12,CUST-449,new,Online,Lahore,LED TV 43in,Electronics,1,50092,40770.41,50092,1
+ORD-20261115-0333,2026-11-15,CUST-404,repeat,Online,Islamabad,Ceiling Fan,Electronics,2,8868,7160.2,17736,0
+ORD-20261115-0333,2026-11-15,CUST-404,repeat,Online,Islamabad,Pressure Cooker,Home & Kitchen,2,6377,4542.58,12754,0
+ORD-20261115-0356,2026-11-15,CUST-250,repeat,Online,Islamabad,LED TV 43in,Electronics,1,47598,39077.91,47598,0
+ORD-20261115-0356,2026-11-15,CUST-250,repeat,Online,Islamabad,Men Kurta,Clothing,2,3628,2227.93,7256,0
+ORD-20261115-0356,2026-11-15,CUST-250,repeat,Online,Islamabad,Tea 500g,Groceries,3,751,583.45,2253,0
+ORD-20261115-0360,2026-11-15,CUST-121,repeat,Online,Lahore,Dinner Set 32pc,Home & Kitchen,2,12373,8727.53,24746,0
+ORD-20261115-0360,2026-11-15,CUST-121,repeat,Online,Lahore,Air Cooler,Electronics,1,26819,21737.68,26819,0
+ORD-20261116-0351,2026-11-16,CUST-121,repeat,Store,Rawalpindi,Basmati Rice 5kg,Groceries,3,1736,1352.18,5208,0
+ORD-20261116-0351,2026-11-16,CUST-121,repeat,Store,Rawalpindi,LED TV 43in,Electronics,1,49370,40382.59,49370,0
+ORD-20261116-0367,2026-11-16,CUST-283,repeat,Online,Rawalpindi,LED TV 43in,Electronics,1,46338,38342.69,46338,0
+ORD-20261117-0332,2026-11-17,CUST-288,repeat,Online,Islamabad,Dinner Set 32pc,Home & Kitchen,2,12059,8324.19,24118,0
+ORD-20261117-0332,2026-11-17,CUST-288,repeat,Online,Islamabad,Ceiling Fan,Electronics,1,9303,7639.29,9303,0
+ORD-20261117-0332,2026-11-17,CUST-288,repeat,Online,Islamabad,Shampoo 1L,Beauty & Care,2,1235,824.8,2470,0
+ORD-20261117-0354,2026-11-17,CUST-284,repeat,Online,Faisalabad,Flour 5kg,Groceries,3,572,443.99,1716,0
+ORD-20261118-0335,2026-11-18,CUST-289,repeat,Online,Islamabad,Men Kurta,Clothing,1,3542,2227.68,3542,0
+ORD-20261122-0340,2026-11-22,CUST-134,new,Store,Islamabad,Cooking Oil 2L,Groceries,1,1222,957.0,1222,0
+ORD-20261122-0340,2026-11-22,CUST-134,new,Store,Islamabad,LED TV 43in,Electronics,1,47200,38538.78,47200,0
+ORD-20261123-0338,2026-11-23,CUST-035,repeat,Online,Islamabad,Lawn 3pc Suit,Clothing,2,4996,3035.75,9992,0
+ORD-20261123-0338,2026-11-23,CUST-035,repeat,Online,Islamabad,Basmati Rice 5kg,Groceries,2,1608,1241.67,3216,0
+ORD-20261123-0358,2026-11-23,CUST-289,repeat,WhatsApp,Multan,Tea 500g,Groceries,3,688,530.97,2064,0
+ORD-20261123-0358,2026-11-23,CUST-289,repeat,WhatsApp,Multan,Flour 5kg,Groceries,2,535,420.43,1070,0
+ORD-20261123-0358,2026-11-23,CUST-289,repeat,WhatsApp,Multan,Basmati Rice 5kg,Groceries,1,1802,1416.68,1802,1
+ORD-20261123-0365,2026-11-23,CUST-528,repeat,Online,Lahore,Body Lotion,Beauty & Care,2,1242,860.75,2484,0
+ORD-20261125-0336,2026-11-25,CUST-587,repeat,Store,Rawalpindi,Hair Oil,Beauty & Care,3,1017,686.01,3051,0
+ORD-20261125-0336,2026-11-25,CUST-587,repeat,Store,Rawalpindi,Tea 500g,Groceries,1,709,557.95,709,0
+ORD-20261125-0345,2026-11-25,CUST-526,repeat,Online,Lahore,Ghee 2.5kg,Groceries,1,1693,1340.17,1693,0
+ORD-20261125-0345,2026-11-25,CUST-526,repeat,Online,Lahore,Curtain Set,Home & Kitchen,2,5406,3772.74,10812,0
+ORD-20261125-0345,2026-11-25,CUST-526,repeat,Online,Lahore,LED TV 43in,Electronics,1,47349,39008.49,47349,0
+ORD-20261126-0330,2026-11-26,CUST-420,repeat,Store,Multan,Washing Machine,Electronics,1,46712,38777.84,46712,0
+ORD-20261126-0330,2026-11-26,CUST-420,repeat,Store,Multan,Men Kurta,Clothing,2,3189,1976.75,6378,0
+ORD-20261126-0330,2026-11-26,CUST-420,repeat,Store,Multan,Face Wash,Beauty & Care,3,854,589.96,2562,0
+ORD-20261126-0343,2026-11-26,CUST-239,repeat,WhatsApp,Lahore,Perfume 100ml,Beauty & Care,2,4145,2834.38,8290,0
+ORD-20261126-0359,2026-11-26,CUST-247,new,Online,Lahore,Formal Shirt,Clothing,1,2934,1817.55,2934,0
+ORD-20261126-0359,2026-11-26,CUST-247,new,Online,Lahore,Lawn 3pc Suit,Clothing,2,5656,3543.86,11312,0
+ORD-20261126-0361,2026-11-26,CUST-004,repeat,WhatsApp,Lahore,Kids Suit,Clothing,1,2270,1434.73,2270,0
+ORD-20261126-0361,2026-11-26,CUST-004,repeat,WhatsApp,Lahore,Cooking Oil 2L,Groceries,1,1283,1008.26,1283,0
+ORD-20261128-0334,2026-11-28,CUST-260,new,Store,Multan,Curtain Set,Home & Kitchen,1,5086,3580.65,5086,0
+ORD-20261128-0334,2026-11-28,CUST-260,new,Store,Multan,Sugar 2kg,Groceries,3,282,217.82,846,0
+ORD-20261129-0346,2026-11-29,CUST-288,repeat,Online,Islamabad,Flour 5kg,Groceries,3,608,471.76,1824,0
+ORD-20261129-0346,2026-11-29,CUST-288,repeat,Online,Islamabad,Bed Sheet Set,Home & Kitchen,2,3558,2482.98,7116,0
+ORD-20261129-0349,2026-11-29,CUST-529,new,Store,Rawalpindi,Men Kurta,Clothing,1,3392,2111.8,3392,0
+ORD-20261129-0350,2026-11-29,CUST-388,new,Online,Lahore,Bed Sheet Set,Home & Kitchen,2,3701,2608.34,7402,0
+ORD-20261129-0350,2026-11-29,CUST-388,new,Online,Lahore,Cooking Oil 2L,Groceries,1,1317,1030.24,1317,0
+ORD-20261130-0362,2026-11-30,CUST-199,new,Online,Islamabad,Hoodie,Clothing,1,3746,2331.9,3746,0
+ORD-20261130-0362,2026-11-30,CUST-199,new,Online,Islamabad,Shampoo 1L,Beauty & Care,2,1198,819.11,2396,0
+ORD-20261201-0378,2026-12-01,CUST-252,repeat,WhatsApp,Islamabad,Non-stick Cookware Set,Home & Kitchen,1,9558,6567.61,9558,0
+ORD-20261201-0381,2026-12-01,CUST-420,repeat,Online,Multan,Tea 500g,Groceries,3,730,572.32,2190,0
+ORD-20261202-0389,2026-12-02,CUST-260,repeat,Store,Rawalpindi,Formal Shirt,Clothing,1,2892,1786.76,2892,0
+ORD-20261202-0389,2026-12-02,CUST-260,repeat,Store,Rawalpindi,LED TV 43in,Electronics,1,49246,41007.27,49246,0
+ORD-20261202-0398,2026-12-02,CUST-596,new,Store,Multan,Cooking Oil 2L,Groceries,1,1186,925.04,1186,0
+ORD-20261203-0372,2026-12-03,CUST-399,repeat,WhatsApp,Lahore,Washing Machine,Electronics,1,49122,40805.77,49122,0
+ORD-20261203-0372,2026-12-03,CUST-399,repeat,WhatsApp,Lahore,Lawn 3pc Suit,Clothing,2,5603,3480.18,11206,0
+ORD-20261203-0372,2026-12-03,CUST-399,repeat,WhatsApp,Lahore,Ghee 2.5kg,Groceries,2,1628,1280.61,3256,0
+ORD-20261203-0374,2026-12-03,CUST-242,repeat,Online,Faisalabad,Shampoo 1L,Beauty & Care,2,1214,832.21,2428,0
+ORD-20261203-0374,2026-12-03,CUST-242,repeat,Online,Faisalabad,Basmati Rice 5kg,Groceries,3,1708,1348.23,5124,0
+ORD-20261203-0377,2026-12-03,CUST-011,new,Store,Multan,Sugar 2kg,Groceries,4,275,215.36,1100,0
+ORD-20261203-0384,2026-12-03,CUST-247,repeat,Online,Lahore,Air Cooler,Electronics,1,29484,23994.28,29484,0
+ORD-20261205-0388,2026-12-05,CUST-096,repeat,Online,Lahore,Hoodie,Clothing,1,3975,2498.78,3975,0
+ORD-20261205-0399,2026-12-05,CUST-208,repeat,Online,Rawalpindi,Formal Shirt,Clothing,2,2837,1794.11,5674,0
+ORD-20261206-0393,2026-12-06,CUST-490,new,WhatsApp,Lahore,Ceiling Fan,Electronics,2,9209,7600.52,18418,0
+ORD-20261206-0393,2026-12-06,CUST-490,new,WhatsApp,Lahore,Winter Shawl,Clothing,1,2407,1491.76,2407,0
+ORD-20261207-0382,2026-12-07,CUST-456,repeat,Online,Lahore,Refrigerator,Electronics,1,80225,65303.51,80225,0
+ORD-20261207-0382,2026-12-07,CUST-456,repeat,Online,Lahore,Smartphone 5G,Electronics,1,52473,42360.83,52473,0
+ORD-20261207-0391,2026-12-07,CUST-163,new,WhatsApp,Multan,Ghee 2.5kg,Groceries,1,1688,1307.45,1688,0
+ORD-20261208-0392,2026-12-08,CUST-412,new,Store,Faisalabad,Refrigerator,Electronics,1,79910,65667.69,79910,0
+ORD-20261209-0370,2026-12-09,CUST-252,repeat,WhatsApp,Rawalpindi,Flour 5kg,Groceries,2,522,402.19,1044,0
+ORD-20261209-0370,2026-12-09,CUST-252,repeat,WhatsApp,Rawalpindi,LED TV 43in,Electronics,1,50211,40911.26,50211,0
+ORD-20261209-0370,2026-12-09,CUST-252,repeat,WhatsApp,Rawalpindi,Dinner Set 32pc,Home & Kitchen,2,12009,8473.87,24018,0
+ORD-20261209-0376,2026-12-09,CUST-577,repeat,Online,Lahore,Kids Suit,Clothing,1,1987,1253.71,1987,0
+ORD-20261209-0395,2026-12-09,CUST-399,repeat,Store,Islamabad,Basmati Rice 5kg,Groceries,2,1814,1407.56,3628,0
+ORD-20261209-0395,2026-12-09,CUST-399,repeat,Store,Islamabad,Basmati Rice 5kg,Groceries,3,1771,1375.7,5313,0
+ORD-20261210-0385,2026-12-10,CUST-323,repeat,Online,Lahore,Ceiling Fan,Electronics,1,8494,6943.51,8494,0
+ORD-20261210-0385,2026-12-10,CUST-323,repeat,Online,Lahore,Hoodie,Clothing,1,4068,2562.79,4068,0
+ORD-20261210-0397,2026-12-10,CUST-055,new,Store,Lahore,Tea 500g,Groceries,3,754,582.11,2262,0
+ORD-20261212-0369,2026-12-12,CUST-280,repeat,Online,Lahore,Air Cooler,Electronics,1,29087,23812.74,29087,0
+ORD-20261212-0369,2026-12-12,CUST-280,repeat,Online,Lahore,Men Kurta,Clothing,2,3617,2239.54,7234,0
+ORD-20261212-0387,2026-12-12,CUST-204,new,WhatsApp,Rawalpindi,Dinner Set 32pc,Home & Kitchen,1,12621,8757.43,12621,0
+ORD-20261215-0386,2026-12-15,CUST-527,new,Online,Lahore,Dinner Set 32pc,Home & Kitchen,2,13743,9483.87,27486,0
+ORD-20261215-0386,2026-12-15,CUST-527,new,Online,Lahore,Flour 5kg,Groceries,1,528,417.08,528,0
+ORD-20261218-0379,2026-12-18,CUST-121,repeat,Store,Lahore,Kids Suit,Clothing,2,2090,1273.35,4180,0
+ORD-20261218-0379,2026-12-18,CUST-121,repeat,Store,Lahore,Air Cooler,Electronics,1,27325,22000.88,27325,0
+ORD-20261218-0379,2026-12-18,CUST-121,repeat,Store,Lahore,LED TV 43in,Electronics,1,45968,37671.25,45968,0
+ORD-20261221-0380,2026-12-21,CUST-585,repeat,Online,Lahore,Face Wash,Beauty & Care,2,883,598.39,1766,0
+ORD-20261221-0380,2026-12-21,CUST-585,repeat,Online,Lahore,Pressure Cooker,Home & Kitchen,1,7293,5199.56,7293,0
+ORD-20261221-0390,2026-12-21,CUST-016,repeat,Online,Rawalpindi,Non-stick Cookware Set,Home & Kitchen,1,8562,5915.2,8562,0
+ORD-20261224-0375,2026-12-24,CUST-455,repeat,Store,Lahore,Air Cooler,Electronics,1,31062,25290.81,31062,0
+ORD-20261224-0375,2026-12-24,CUST-455,repeat,Store,Lahore,Washing Machine,Electronics,1,50311,41495.29,50311,0
+ORD-20261225-0396,2026-12-25,CUST-086,new,Online,Rawalpindi,Refrigerator,Electronics,1,72708,60142.16,72708,0
+ORD-20261227-0371,2026-12-27,CUST-280,repeat,Store,Faisalabad,Basmati Rice 5kg,Groceries,3,1560,1231.37,4680,0
+ORD-20261228-0373,2026-12-28,CUST-199,repeat,Store,Lahore,Body Lotion,Beauty & Care,1,1425,984.22,1425,0
+ORD-20261228-0373,2026-12-28,CUST-199,repeat,Store,Lahore,Ghee 2.5kg,Groceries,1,1822,1403.66,1822,0
+ORD-20261228-0394,2026-12-28,CUST-167,new,Store,Lahore,Washing Machine,Electronics,1,47966,39436.97,47966,0
+ORD-20261228-0394,2026-12-28,CUST-167,new,Store,Lahore,Curtain Set,Home & Kitchen,1,5070,3615.37,5070,0
+ORD-20261229-0368,2026-12-29,CUST-493,repeat,Online,Islamabad,Shampoo 1L,Beauty & Care,3,1243,831.48,3729,0
+ORD-20261231-0383,2026-12-31,CUST-209,repeat,Store,Lahore,Perfume 100ml,Beauty & Care,2,4290,2904.63,8580,0
+ORD-20261231-0383,2026-12-31,CUST-209,repeat,Store,Lahore,Washing Machine,Electronics,1,48209,39134.68,48209,0

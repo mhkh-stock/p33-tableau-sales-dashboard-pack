@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='utf-8'?>
+<workbook source-build="2023.3.0" source-platform="win" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <preferences>
+    <preference name="ui.locale" value="en_GB" />
+  </preferences>
+  <datasources>
+    <datasource caption="daily_sales" inline="true" name="federated.ravi_traders_33" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="daily_sales.csv" name="textscan.ravi_traders_33">
+            <connection class="textscan" dbname="data/raw/daily_sales.csv" />
+          </named-connection>
+        </named-connections>
+      </connection>
+      <column datatype="string" name="[order_id]" role="dimension" type="nominal" />
+      <column datatype="date" name="[sale_date]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[customer_id]" role="dimension" type="nominal" />
+      <column datatype="string" name="[customer_type]" role="dimension" type="nominal" />
+      <column datatype="string" name="[channel]" role="dimension" type="nominal" />
+      <column datatype="string" name="[region]" role="dimension" type="nominal" />
+      <column datatype="string" name="[product]" role="dimension" type="nominal" />
+      <column datatype="string" name="[category]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[qty]" role="measure" type="quantitative" />
+      <column datatype="real" name="[unit_price_pkr]" role="measure" type="quantitative" />
+      <column datatype="real" name="[unit_cost_pkr]" role="measure" type="quantitative" />
+      <column datatype="real" name="[line_amount_pkr]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[returned]" role="dimension" type="ordinal" />
+      <column caption="Net Revenue" datatype="real" name="[Calculation_Net Revenue]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [returned] = 0 THEN [line_amount_pkr] ELSE 0 END" />
+      </column>
+      <column caption="Gross Profit (kept)" datatype="real" name="[Calculation_Gross Profit (kept)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [returned] = 0 THEN ([unit_price_pkr] - [unit_cost_pkr]) * [qty] ELSE 0 END" />
+      </column>
+      <column caption="Returns Amount" datatype="real" name="[Calculation_Returns Amount]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [returned] = 1 THEN [line_amount_pkr] ELSE 0 END" />
+      </column>
+      <column caption="Gross Margin %" datatype="real" name="[Calculation_Gross Margin %]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Gross Profit (kept)]) / SUM([Net Revenue])" />
+      </column>
+      <column caption="Orders" datatype="integer" name="[Calculation_Orders]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="COUNTD([order_id])" />
+      </column>
+      <column caption="Avg Order Value" datatype="real" name="[Calculation_Avg Order Value]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Net Revenue]) / COUNTD([order_id])" />
+      </column>
+      <datasource-dependencies datasource="federated.ravi_traders_33">
+        <column datatype="string" name="[order_id]" role="dimension" type="nominal" />
+        <column datatype="date" name="[sale_date]" role="dimension" type="ordinal" />
+        <column datatype="string" name="[customer_id]" role="dimension" type="nominal" />
+        <column datatype="string" name="[customer_type]" role="dimension" type="nominal" />
+        <column datatype="string" name="[channel]" role="dimension" type="nominal" />
+        <column datatype="string" name="[region]" role="dimension" type="nominal" />
+        <column datatype="string" name="[product]" role="dimension" type="nominal" />
+        <column datatype="string" name="[category]" role="dimension" type="nominal" />
+        <column datatype="integer" name="[qty]" role="measure" type="quantitative" />
+        <column datatype="real" name="[unit_price_pkr]" role="measure" type="quantitative" />
+        <column datatype="real" name="[unit_cost_pkr]" role="measure" type="quantitative" />
+        <column datatype="real" name="[line_amount_pkr]" role="measure" type="quantitative" />
+        <column datatype="integer" name="[returned]" role="dimension" type="ordinal" />
+      </datasource-dependencies>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Monthly Revenue Trend">
+      <table>
+        <view>
+          <datasource-dependencies datasource="federated.ravi_traders_33">
+            <column datatype="date" name="[sale_date]" role="dimension" type="ordinal" />
+            <column datatype="real" name="[Calculation_Net Revenue]" role="measure" type="quantitative" />
+            <column-instance column="[sale_date]" name="[sale_date:qk]" type="quantitative" derivation="Month" />
+            <column-instance column="[Calculation_Net Revenue]" name="[Calculation_Net Revenue:qk]" type="quantitative" />
+          </datasource-dependencies>
+          <datasource name="federated.ravi_traders_33" />
+        </view>
+      </table>
+    </worksheet>
+    <worksheet name="Category Mix">
+      <table>
+        <view>
+          <datasource-dependencies datasource="federated.ravi_traders_33">
+            <column datatype="string" name="[category]" role="dimension" type="nominal" />
+            <column datatype="real" name="[Calculation_Net Revenue]" role="measure" type="quantitative" />
+            <column datatype="real" name="[Calculation_Gross Margin %]" role="measure" type="quantitative" />
+            <column-instance column="[category]" name="[category:qk]" type="quantitative" />
+            <column-instance column="[Calculation_Net Revenue]" name="[Calculation_Net Revenue:qk]" type="quantitative" />
+            <column-instance column="[Calculation_Gross Margin %]" name="[Calculation_Gross Margin %:qk]" type="quantitative" />
+          </datasource-dependencies>
+          <datasource name="federated.ravi_traders_33" />
+        </view>
+      </table>
+    </worksheet>
+    <worksheet name="Channel &amp; Region">
+      <table>
+        <view>
+          <datasource-dependencies datasource="federated.ravi_traders_33">
+            <column datatype="string" name="[channel]" role="dimension" type="nominal" />
+            <column datatype="string" name="[region]" role="dimension" type="nominal" />
+            <column datatype="real" name="[Calculation_Net Revenue]" role="measure" type="quantitative" />
+            <column-instance column="[channel]" name="[channel:qk]" type="quantitative" />
+            <column-instance column="[region]" name="[region:qk]" type="quantitative" />
+            <column-instance column="[Calculation_Net Revenue]" name="[Calculation_Net Revenue:qk]" type="quantitative" />
+          </datasource-dependencies>
+          <datasource name="federated.ravi_traders_33" />
+        </view>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Sales Dashboard">
+      <layout-options />
+      <zones>
+        <zone h="100000" id="1" type="layout-basic" w="100000" x="0" y="0">
+          <zone h="14000" id="2" type="text" w="100000" x="0" y="0">
+            <formatted-text>
+              <run fontcolor="#1F3864" fontname="Tableau" fontsize="14" fontbold="true">Ravi Traders — Sales Dashboard (SAMPLE, Jan–Dec 2026)
+</run>
+              <run fontcolor="#404040" fontname="Tableau" fontsize="11">Annual net revenue PKR 8,599,675 across 399 orders at 22.3% gross margin.
+</run>
+              <run fontcolor="#404040" fontname="Tableau" fontsize="11">Best month: December 2026 PKR 960,199  ·  Weakest: August 2026 PKR 440,896  ·  The dip: August 2026 -39.1% MoM, Online conversion 1.6% with only 2 Online orders.
+</run>
+              <run fontcolor="#404040" fontname="Tableau" fontsize="11">Recovery driver: Online +57.4% H1→H2 (PKR 960,056 → PKR 1,511,171)  ·  Finding: Lahore is 48.0% of revenue at 21.6% margin — the lowest of any region, while Islamabad keeps 24.8%.
+</run>
+              <run fontcolor="#404040" fontname="Tableau" fontsize="11">SAMPLE — Ravi Traders is fictional; every figure above is recomputed from the loaded sale lines. Open the workbook in Tableau Desktop and point the connection at data/raw/daily_sales.csv when asked.
+</run>
+            </formatted-text>
+          </zone>
+          <zone h="86000" id="3" name="Monthly Revenue Trend" type="worksheet" w="33334" x="0" y="14000" />
+          <zone h="86000" id="4" name="Category Mix" type="worksheet" w="33333" x="33334" y="14000" />
+          <zone h="86000" id="5" name="Channel &amp; Region" type="worksheet" w="33333" x="66667" y="14000" />
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class="dashboard" name="Sales Dashboard" />
+    <window class="worksheet" name="Monthly Revenue Trend" />
+    <window class="worksheet" name="Category Mix" />
+    <window class="worksheet" name="Channel &amp; Region" />
+  </windows>
+</workbook>
