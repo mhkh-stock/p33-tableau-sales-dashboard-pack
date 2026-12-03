@@ -90,6 +90,7 @@ def main():
     # ================= 1. Files exist =================
     expected = [
         "README.md", "PACKAGE-NOTE.md", "requirements.txt", ".gitignore",
+        "LICENSE",
         "data/README.md", "data/schema.sql",
         "data/raw/daily_sales.csv", "data/raw/monthly_targets.csv",
         "data/raw/monthly_prior_year.csv", "data/raw/monthly_channels.csv",
@@ -214,6 +215,12 @@ def main():
           int(aug_online["orders"]) == 2
           and int(aug_online["orders"])
           == min(int(r["orders"]) for r in chan_csv))
+    sep_online = next(r for r in chan_csv
+                      if r["month"] == "2026-09" and r["channel"] == "Online")
+    check("monthly_channels: September Online conversion = 2.8%",
+          close(float(sep_online["conversion_rate_pct"]), 2.8))
+    check("monthly_channels: September Online orders = 7",
+          int(sep_online["orders"]) == 7)
 
     gross = sum(float(r["line_amount_pkr"]) for r in sales)
     ret = sum(float(r["line_amount_pkr"]) for r in sales if r["returned"] == "1")
@@ -611,138 +618,213 @@ def main():
           ch["F24"].value == 0, str(ch["F24"].value))
     check("workbook: Region block total G29 is a live total formula",
           isinstance(ch["G29"].value, str) and ch["G29"].value.startswith("="))
+    dd = wb["Data Dictionary"]
+    dip_row = next((r for r in dd.iter_rows(values_only=True)
+                    if r[0] == "Story — dip month"), None)
+    check("workbook: Data Dictionary dip-month row cites src/analyze.py",
+          dip_row is not None and dip_row[1] == "src/analyze.py (growth)",
+          str(dip_row))
 
     # ================= 10. LibreOffice recalc =================
-    recalc_dir = ROOT / "outputs" / ".recalc"
-    if recalc_dir.exists():
+    # If LibreOffice is not installed, the recalc checks fail with a clear
+    # message instead of the suite dying on a missing binary (P24 pattern).
+    _months = [f"2026-{m:02d}" for m in range(1, 13)]
+    recalc_names = ["libreoffice recalc ran"]
+    for _m in _months:
+        recalc_names += [f"recalc: {_m} revenue", f"recalc: {_m} margin %",
+                         f"recalc: {_m} AOV"]
+    recalc_names += [
+        "recalc: annual total revenue",
+        "recalc: Dec AOV",
+        "recalc: Dec margin %",
+        "recalc: Dec returns %",
+        "recalc: Dec repeat %",
+        "recalc: Dec YoY %",
+        "recalc: Dec MoM %",
+        "recalc: Jan MoM is blank (no previous month)",
+        "recalc: August MoM %",
+        "recalc: Dashboard annual revenue",
+        "recalc: Dashboard annual profit",
+        "recalc: Dashboard margin %",
+        "recalc: Dashboard AOV",
+        "recalc: Dashboard best month (MAXIFS) = 960,199",
+        "recalc: Dashboard best month name = Dec 2026",
+        "recalc: Dashboard weakest month (MINIFS) = 440,896",
+        "recalc: Dashboard weakest month name = Aug 2026",
+        "recalc: Dashboard average month (AGGREGATE) = 716,639.58",
+        "recalc: Dashboard August dip = -39.07%",
+    ]
+    for _m in _months:
+        recalc_names.append(f"recalc: Category & Margin {_m} total")
+    recalc_names += [
+        "recalc: Category & Margin annual total",
+        "recalc: Category Electronics annual revenue",
+        "recalc: Category Clothing annual margin 37.94%",
+        "recalc: Category blended margin 22.27%",
+    ]
+    for _m in _months:
+        recalc_names.append(f"recalc: Channels {_m} total")
+    recalc_names += [
+        "recalc: Channels annual total",
+        "recalc: Channels August Online conversion 1.6%",
+        "recalc: Channels December Online conversion 5.0%",
+        "recalc: Channels December Online share 36.92%",
+    ]
+    for _m in _months:
+        recalc_names.append(f"recalc: Region {_m} total")
+    recalc_names += [
+        "recalc: Region annual total",
+        "recalc: Region Lahore annual revenue",
+        "recalc: Region Islamabad annual margin 24.8%",
+        "recalc: Region blended margin 22.27%",
+        "recalc: Region August Multan is 0",
+        "recalc: zero error values in the workbook",
+    ]
+    assert len(recalc_names) == 106, len(recalc_names)
+    if shutil.which("soffice") is None:
+        for _n in recalc_names:
+            check(_n, False,
+                  "LibreOffice (soffice) not installed — install it to run the recalc checks")
+        ms2 = None
+    else:
+        recalc_dir = ROOT / "outputs" / ".recalc"
+        if recalc_dir.exists():
+            shutil.rmtree(recalc_dir)
+        recalc_dir.mkdir()
+        r = subprocess.run(["soffice", "--headless", "--calc", "--convert-to",
+                            "xlsx", "--outdir", str(recalc_dir), str(XLSX)],
+                           capture_output=True, text=True, timeout=180)
+        check("libreoffice recalc ran", r.returncode == 0, r.stderr.strip()[:200])
+        wb2 = load_workbook(recalc_dir / XLSX.name, data_only=True)
+        ms2, cm2, ch2, d2 = (wb2["Monthly Story"], wb2["Category & Margin"],
+                             wb2["Channels & Regions"], wb2["Dashboard"])
+        for i, month in enumerate([f"2026-{m:02d}" for m in range(1, 13)]):
+            row = i + 2
+            check(f"recalc: {month} revenue",
+                  close(ms2.cell(row=row, column=2).value,
+                        db_kpi[month]["net_revenue_pkr"]),
+                  str(ms2.cell(row=row, column=2).value))
+            check(f"recalc: {month} margin %",
+                  close(ms2.cell(row=row, column=6).value,
+                        db_kpi[month]["gross_margin_pct"] / 100, 0.001))
+            check(f"recalc: {month} AOV",
+                  close(ms2.cell(row=row, column=4).value,
+                        db_kpi[month]["avg_order_value_pkr"], 0.05))
+        check("recalc: annual total revenue",
+              close(ms2["B14"].value, annual_net), str(ms2["B14"].value))
+        check("recalc: Dec AOV", close(ms2["D13"].value, 30006.22, 0.05),
+              str(ms2["D13"].value))
+        check("recalc: Dec margin %", close(ms2["F13"].value, 0.2055, 0.001),
+              str(ms2["F13"].value))
+        check("recalc: Dec returns %", close(ms2["I13"].value, 0.0, 0.001),
+              str(ms2["I13"].value))
+        check("recalc: Dec repeat %", close(ms2["L13"].value, 0.6552, 0.001),
+              str(ms2["L13"].value))
+        check("recalc: Dec YoY %", close(ms2["N13"].value, 0.2157, 0.001),
+              str(ms2["N13"].value))
+        check("recalc: Dec MoM %", close(ms2["O13"].value, 0.071, 0.001),
+              str(ms2["O13"].value))
+        check("recalc: Jan MoM is blank (no previous month)",
+              ms2["O2"].value in (None, ""))
+        check("recalc: August MoM %", close(ms2["O9"].value, -0.3907, 0.001),
+              str(ms2["O9"].value))
+        check("recalc: Dashboard annual revenue",
+              close(d2["C6"].value, annual_net), str(d2["C6"].value))
+        check("recalc: Dashboard annual profit",
+              close(d2["C7"].value, annual_profit), str(d2["C7"].value))
+        check("recalc: Dashboard margin %",
+              close(d2["C8"].value, annual_profit / annual_net, 0.001),
+              str(d2["C8"].value))
+        check("recalc: Dashboard AOV",
+              close(d2["C9"].value, round(annual_net / 399, 2), 0.05),
+              str(d2["C9"].value))
+        check("recalc: Dashboard best month (MAXIFS) = 960,199",
+              close(d2["C10"].value, 960_199.0), str(d2["C10"].value))
+        check("recalc: Dashboard best month name = Dec 2026",
+              d2["E10"].value == "Dec 2026", str(d2["E10"].value))
+        check("recalc: Dashboard weakest month (MINIFS) = 440,896",
+              close(d2["C11"].value, 440_896.0), str(d2["C11"].value))
+        check("recalc: Dashboard weakest month name = Aug 2026",
+              d2["E11"].value == "Aug 2026", str(d2["E11"].value))
+        check("recalc: Dashboard average month (AGGREGATE) = 716,639.58",
+              close(d2["C12"].value, 716_639.58, 0.05), str(d2["C12"].value))
+        check("recalc: Dashboard August dip = -39.07%",
+              close(d2["C13"].value, -0.3907, 0.001), str(d2["C13"].value))
+        for i, month in enumerate([f"2026-{m:02d}" for m in range(1, 13)]):
+            row = i + 2
+            check(f"recalc: Category & Margin {month} total",
+                  close(cm2.cell(row=row, column=7).value,
+                        db_kpi[month]["net_revenue_pkr"]),
+                  str(cm2.cell(row=row, column=7).value))
+        check("recalc: Category & Margin annual total",
+              close(cm2["G14"].value, annual_net), str(cm2["G14"].value))
+        check("recalc: Category Electronics annual revenue",
+              close(cm2["B14"].value, 5_731_992.0), str(cm2["B14"].value))
+        check("recalc: Category Clothing annual margin 37.94%",
+              close(cm2["Q14"].value, 0.3794, 0.001), str(cm2["Q14"].value))
+        check("recalc: Category blended margin 22.27%",
+              close(cm2["S14"].value, 0.2227, 0.001), str(cm2["S14"].value))
+        for i, month in enumerate([f"2026-{m:02d}" for m in range(1, 13)]):
+            row = i + 2
+            check(f"recalc: Channels {month} total",
+                  close(ch2.cell(row=row, column=5).value,
+                        db_kpi[month]["net_revenue_pkr"]),
+                  str(ch2.cell(row=row, column=5).value))
+        check("recalc: Channels annual total",
+              close(ch2["E14"].value, annual_net), str(ch2["E14"].value))
+        check("recalc: Channels August Online conversion 1.6%",
+              close(ch2.cell(row=9, column=16).value, 0.016, 0.001),
+              str(ch2.cell(row=9, column=16).value))
+        check("recalc: Channels December Online conversion 5.0%",
+              close(ch2.cell(row=13, column=16).value, 0.05, 0.001),
+              str(ch2.cell(row=13, column=16).value))
+        check("recalc: Channels December Online share 36.92%",
+              close(ch2.cell(row=13, column=7).value, 0.3692, 0.001),
+              str(ch2.cell(row=13, column=7).value))
+        for i, month in enumerate([f"2026-{m:02d}" for m in range(1, 13)]):
+            row = i + 17
+            check(f"recalc: Region {month} total",
+                  close(ch2.cell(row=row, column=7).value,
+                        db_kpi[month]["net_revenue_pkr"]),
+                  str(ch2.cell(row=row, column=7).value))
+        check("recalc: Region annual total",
+              close(ch2["G29"].value, annual_net), str(ch2["G29"].value))
+        check("recalc: Region Lahore annual revenue",
+              close(ch2["B29"].value, 4_131_793.0), str(ch2["B29"].value))
+        check("recalc: Region Islamabad annual margin 24.8%",
+              close(ch2["O29"].value, 0.248, 0.001), str(ch2["O29"].value))
+        check("recalc: Region blended margin 22.27%",
+              close(ch2["S29"].value, 0.2227, 0.001), str(ch2["S29"].value))
+        check("recalc: Region August Multan is 0",
+              ch2["F24"].value == 0, str(ch2["F24"].value))
+        errors = []
+        for ws in wb2.worksheets:
+            for row in ws.iter_rows():
+                for c in row:
+                    if isinstance(c.value, str) and c.value.startswith("#"):
+                        errors.append(f"{ws.title}!{c.coordinate}={c.value}")
+        check("recalc: zero error values in the workbook", not errors,
+              "; ".join(errors[:5]))
         shutil.rmtree(recalc_dir)
-    recalc_dir.mkdir()
-    r = subprocess.run(["soffice", "--headless", "--calc", "--convert-to",
-                        "xlsx", "--outdir", str(recalc_dir), str(XLSX)],
-                       capture_output=True, text=True, timeout=180)
-    check("libreoffice recalc ran", r.returncode == 0, r.stderr.strip()[:200])
-    wb2 = load_workbook(recalc_dir / XLSX.name, data_only=True)
-    ms2, cm2, ch2, d2 = (wb2["Monthly Story"], wb2["Category & Margin"],
-                         wb2["Channels & Regions"], wb2["Dashboard"])
-    for i, month in enumerate([f"2026-{m:02d}" for m in range(1, 13)]):
-        row = i + 2
-        check(f"recalc: {month} revenue",
-              close(ms2.cell(row=row, column=2).value,
-                    db_kpi[month]["net_revenue_pkr"]),
-              str(ms2.cell(row=row, column=2).value))
-        check(f"recalc: {month} margin %",
-              close(ms2.cell(row=row, column=6).value,
-                    db_kpi[month]["gross_margin_pct"] / 100, 0.001))
-        check(f"recalc: {month} AOV",
-              close(ms2.cell(row=row, column=4).value,
-                    db_kpi[month]["avg_order_value_pkr"], 0.05))
-    check("recalc: annual total revenue",
-          close(ms2["B14"].value, annual_net), str(ms2["B14"].value))
-    check("recalc: Dec AOV", close(ms2["D13"].value, 30006.22, 0.05),
-          str(ms2["D13"].value))
-    check("recalc: Dec margin %", close(ms2["F13"].value, 0.2055, 0.001),
-          str(ms2["F13"].value))
-    check("recalc: Dec returns %", close(ms2["I13"].value, 0.0, 0.001),
-          str(ms2["I13"].value))
-    check("recalc: Dec repeat %", close(ms2["L13"].value, 0.6552, 0.001),
-          str(ms2["L13"].value))
-    check("recalc: Dec YoY %", close(ms2["N13"].value, 0.2157, 0.001),
-          str(ms2["N13"].value))
-    check("recalc: Dec MoM %", close(ms2["O13"].value, 0.071, 0.001),
-          str(ms2["O13"].value))
-    check("recalc: Jan MoM is blank (no previous month)",
-          ms2["O2"].value in (None, ""))
-    check("recalc: August MoM %", close(ms2["O9"].value, -0.3907, 0.001),
-          str(ms2["O9"].value))
-    check("recalc: Dashboard annual revenue",
-          close(d2["C6"].value, annual_net), str(d2["C6"].value))
-    check("recalc: Dashboard annual profit",
-          close(d2["C7"].value, annual_profit), str(d2["C7"].value))
-    check("recalc: Dashboard margin %",
-          close(d2["C8"].value, annual_profit / annual_net, 0.001),
-          str(d2["C8"].value))
-    check("recalc: Dashboard AOV",
-          close(d2["C9"].value, round(annual_net / 399, 2), 0.05),
-          str(d2["C9"].value))
-    check("recalc: Dashboard best month (MAXIFS) = 960,199",
-          close(d2["C10"].value, 960_199.0), str(d2["C10"].value))
-    check("recalc: Dashboard best month name = Dec 2026",
-          d2["E10"].value == "Dec 2026", str(d2["E10"].value))
-    check("recalc: Dashboard weakest month (MINIFS) = 440,896",
-          close(d2["C11"].value, 440_896.0), str(d2["C11"].value))
-    check("recalc: Dashboard weakest month name = Aug 2026",
-          d2["E11"].value == "Aug 2026", str(d2["E11"].value))
-    check("recalc: Dashboard average month (AGGREGATE) = 716,639.58",
-          close(d2["C12"].value, 716_639.58, 0.05), str(d2["C12"].value))
-    check("recalc: Dashboard August dip = -39.07%",
-          close(d2["C13"].value, -0.3907, 0.001), str(d2["C13"].value))
-    for i, month in enumerate([f"2026-{m:02d}" for m in range(1, 13)]):
-        row = i + 2
-        check(f"recalc: Category & Margin {month} total",
-              close(cm2.cell(row=row, column=7).value,
-                    db_kpi[month]["net_revenue_pkr"]),
-              str(cm2.cell(row=row, column=7).value))
-    check("recalc: Category & Margin annual total",
-          close(cm2["G14"].value, annual_net), str(cm2["G14"].value))
-    check("recalc: Category Electronics annual revenue",
-          close(cm2["B14"].value, 5_731_992.0), str(cm2["B14"].value))
-    check("recalc: Category Clothing annual margin 37.94%",
-          close(cm2["Q14"].value, 0.3794, 0.001), str(cm2["Q14"].value))
-    check("recalc: Category blended margin 22.27%",
-          close(cm2["S14"].value, 0.2227, 0.001), str(cm2["S14"].value))
-    for i, month in enumerate([f"2026-{m:02d}" for m in range(1, 13)]):
-        row = i + 2
-        check(f"recalc: Channels {month} total",
-              close(ch2.cell(row=row, column=5).value,
-                    db_kpi[month]["net_revenue_pkr"]),
-              str(ch2.cell(row=row, column=5).value))
-    check("recalc: Channels annual total",
-          close(ch2["E14"].value, annual_net), str(ch2["E14"].value))
-    check("recalc: Channels August Online conversion 1.6%",
-          close(ch2.cell(row=9, column=16).value, 0.016, 0.001),
-          str(ch2.cell(row=9, column=16).value))
-    check("recalc: Channels December Online conversion 5.0%",
-          close(ch2.cell(row=13, column=16).value, 0.05, 0.001),
-          str(ch2.cell(row=13, column=16).value))
-    check("recalc: Channels December Online share 36.92%",
-          close(ch2.cell(row=13, column=7).value, 0.3692, 0.001),
-          str(ch2.cell(row=13, column=7).value))
-    for i, month in enumerate([f"2026-{m:02d}" for m in range(1, 13)]):
-        row = i + 17
-        check(f"recalc: Region {month} total",
-              close(ch2.cell(row=row, column=7).value,
-                    db_kpi[month]["net_revenue_pkr"]),
-              str(ch2.cell(row=row, column=7).value))
-    check("recalc: Region annual total",
-          close(ch2["G29"].value, annual_net), str(ch2["G29"].value))
-    check("recalc: Region Lahore annual revenue",
-          close(ch2["B29"].value, 4_131_793.0), str(ch2["B29"].value))
-    check("recalc: Region Islamabad annual margin 24.8%",
-          close(ch2["O29"].value, 0.248, 0.001), str(ch2["O29"].value))
-    check("recalc: Region blended margin 22.27%",
-          close(ch2["S29"].value, 0.2227, 0.001), str(ch2["S29"].value))
-    check("recalc: Region August Multan is 0",
-          ch2["F24"].value == 0, str(ch2["F24"].value))
-    errors = []
-    for ws in wb2.worksheets:
-        for row in ws.iter_rows():
-            for c in row:
-                if isinstance(c.value, str) and c.value.startswith("#"):
-                    errors.append(f"{ws.title}!{c.coordinate}={c.value}")
-    check("recalc: zero error values in the workbook", not errors,
-          "; ".join(errors[:5]))
-    shutil.rmtree(recalc_dir)
 
     # ================= 11. PDF =================
     check("pdf: exists and is over 20 KB",
           PDF.exists() and PDF.stat().st_size > 20_000,
           f"{PDF.stat().st_size} bytes" if PDF.exists() else "missing")
-    r = subprocess.run(["pdfinfo", str(PDF)], capture_output=True, text=True)
-    pages = [ln for ln in r.stdout.splitlines() if ln.startswith("Pages:")]
-    n_pages = int(pages[0].split(":")[1]) if pages else 0
-    check("pdf: 2-3 pages (the brief)", 2 <= n_pages <= 3, str(pages))
-    r = subprocess.run(["pdftotext", str(PDF), "-"], capture_output=True, text=True)
-    text = r.stdout
+    try:
+        r = subprocess.run(["pdfinfo", str(PDF)], capture_output=True, text=True)
+        pages = [ln for ln in r.stdout.splitlines() if ln.startswith("Pages:")]
+        n_pages = int(pages[0].split(":")[1]) if pages else 0
+        pdfinfo_detail = str(pages)
+    except FileNotFoundError:
+        n_pages, pdfinfo_detail = 0, "pdfinfo not installed"
+    check("pdf: 3 pages (the brief)", n_pages == 3, pdfinfo_detail)
+    try:
+        r = subprocess.run(["pdftotext", str(PDF), "-"],
+                           capture_output=True, text=True)
+        text = r.stdout
+    except FileNotFoundError:
+        text = ""
     for needle in ("8,599,675", "960,199", "440,896", "1,511,171",
                    "48.0%", "21.6%", "24.8%", "Situation", "Complication",
                    "Turning point", "Resolution", "Three decisions",
@@ -807,9 +889,13 @@ def main():
     # ---- chart totals = workbook total = PDF total ----
     check("cross-check: chart trend total = workbook total",
           close(sum(m["net_revenue_pkr"] for m in s["monthly"]), annual_net))
-    check("cross-check: PDF annual figure = workbook total",
-          "8,599,675" in text
-          and close(ms2["B14"].value, annual_net))
+    if ms2 is None:
+        check("cross-check: PDF annual figure = workbook total", False,
+              "LibreOffice (soffice) not installed — recalc did not run")
+    else:
+        check("cross-check: PDF annual figure = workbook total",
+              "8,599,675" in text
+              and close(ms2["B14"].value, annual_net))
 
     # ================= 14. Tableau workbook (.twb) =================
     try:
@@ -903,6 +989,16 @@ def main():
           "generated template" in note)
     gitignore = (ROOT / ".gitignore").read_text()
     check(".gitignore: excludes *.db", "*.db" in gitignore)
+    reqs = (ROOT / "requirements.txt").read_text()
+    check("requirements: matplotlib is pinned to 3.8.4 (has a Python 3.12 wheel)",
+          "matplotlib==3.8.4" in reqs)
+    check("README: states the exact check count (853 automated checks)",
+          "853 automated checks" in readme)
+    check("README: notes LibreOffice (soffice) is needed for the recalc checks",
+          "soffice" in readme)
+    dreadme = (ROOT / "data" / "README.md").read_text()
+    check("data README: names the September Online dip (2.8% in September)",
+          "2.8% in September" in dreadme)
 
     conn.close()
     print(f"\n{CHECKS - len(FAILURES)}/{CHECKS} checks passed")

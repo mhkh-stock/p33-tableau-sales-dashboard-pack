@@ -600,7 +600,7 @@ def main():
          "New = first order in that month; repeat = ordered before that month."),
         ("KPI — repeat rate %", "monthly_kpi",
          "Repeat customers ÷ active customers (new + repeat)."),
-        ("Story — dip month", "sql/02 (growth)",
+        ("Story — dip month", "src/analyze.py (growth)",
          f"The largest month-on-month revenue fall: "
          f"{summary['dip']['name']}, "
          f"{summary['dip']['revenue_mom_pct']:.1f}%."),

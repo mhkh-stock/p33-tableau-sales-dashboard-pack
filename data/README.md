@@ -84,5 +84,5 @@ of a spreadsheet typed afterwards.
   (May) — the dip shows up against last year too, which is the point.
 - `monthly_channels.csv`: `sessions` = orders ÷ conversion, with
   conversion set per channel per month (Store 42%, WhatsApp 18%,
-  Online 3.8–5.2%, dipping to 1.6% in August) — the pack recomputes
+  Online 3.8–5.2%, dipping to 1.6% in August and 2.8% in September) — the pack recomputes
   conversion from these sessions and the loaded orders.

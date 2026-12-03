@@ -133,8 +133,8 @@ story rules are the set this sample was built to show.
 | `src/build_workbook.py` | Builds the workbook: 5 sheets, live formulas incl. _xlfn. MAXIFS/MINIFS/AGGREGATE |
 | `src/build_report.py` | Builds the 3-page report PDF |
 | `src/build_tableau.py` | Builds tableau/sales_dashboard.twb from the CSV + summary.json |
-| `src/checks.py` | Verification suite — 400+ automated checks, all passing (incl. LibreOffice recalc + .twb XML validation) |
-| `requirements.txt` | Pinned: `openpyxl==3.1.2`, `reportlab==5.0.1`, `matplotlib==3.6.3` (Python 3.12) |
+| `src/checks.py` | Verification suite — 853 automated checks, all passing (incl. LibreOffice recalc + .twb XML validation) |
+| `requirements.txt` | Pinned: `openpyxl==3.1.2`, `reportlab==5.0.1`, `matplotlib==3.8.4` (Python 3.12) |
 
 ## How it fits together
 
@@ -302,6 +302,10 @@ python3 src/build_report.py    # outputs/sales_dashboard_SAMPLE.pdf (3 pages)
 python3 src/build_tableau.py   # tableau/sales_dashboard.twb
 python3 src/checks.py          # verification suite — expect all passing
 ```
+
+The check suite shells out to LibreOffice (`soffice`) for the workbook
+recalc and to `pdfinfo`/`pdftotext` for the PDF checks — install those
+first, or those checks fail instead of passing.
 
 To reuse it for a real client: put their daily sales export in
 place of the demo file (same column names, or update
