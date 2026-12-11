@@ -112,13 +112,13 @@
         <zone h="100000" id="1" type="layout-basic" w="100000" x="0" y="0">
           <zone h="14000" id="2" type="text" w="100000" x="0" y="0">
             <formatted-text>
-              <run fontcolor="#1F3864" fontname="Tableau" fontsize="14" fontbold="true">Ravi Traders — Sales Dashboard (SAMPLE, Jan–Dec 2026)
+              <run fontcolor="#1F3864" fontname="Tableau" fontsize="14" fontbold="true">Ravi Traders — Sales Dashboard (SAMPLE, January 2026–December 2026)
 </run>
               <run fontcolor="#404040" fontname="Tableau" fontsize="11">Annual net revenue PKR 8,599,675 across 399 orders at 22.3% gross margin.
 </run>
               <run fontcolor="#404040" fontname="Tableau" fontsize="11">Best month: December 2026 PKR 960,199  ·  Weakest: August 2026 PKR 440,896  ·  The dip: August 2026 -39.1% MoM, Online conversion 1.6% with only 2 Online orders.
 </run>
-              <run fontcolor="#404040" fontname="Tableau" fontsize="11">Recovery driver: Online +57.4% H1→H2 (PKR 960,056 → PKR 1,511,171)  ·  Finding: Lahore is 48.0% of revenue at 21.6% margin — the lowest of any region, while Islamabad keeps 24.8%.
+              <run fontcolor="#404040" fontname="Tableau" fontsize="11">Recovery driver: Online +57.4% H1→H2 (PKR 960,056 → PKR 1,511,171)  ·  Finding: Lahore is 48.0% of revenue at 21.6% margin, while Islamabad keeps 24.8%.
 </run>
               <run fontcolor="#404040" fontname="Tableau" fontsize="11">SAMPLE — Ravi Traders is fictional; every figure above is recomputed from the loaded sale lines. Open the workbook in Tableau Desktop and point the connection at data/raw/daily_sales.csv when asked.
 </run>
