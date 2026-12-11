@@ -112,6 +112,15 @@ def main():
     ]
     for f in expected:
         check(f"file exists: {f}", (ROOT / f).exists())
+    missing = [f for f in expected if not (ROOT / f).exists()]
+    if missing:
+        print(f"\n{CHECKS - len(FAILURES)}/{CHECKS} checks passed")
+        print(f"{len(FAILURES)} FAILURES:")
+        for f in FAILURES:
+            print(f"  - {f}")
+        print("Cannot continue: missing file(s) above — rebuild first "
+              "(see README Reproduce).")
+        return 1
 
     # ================= 2. Raw CSVs =================
     sales = read_csv("daily_sales.csv")
@@ -992,13 +1001,34 @@ def main():
     reqs = (ROOT / "requirements.txt").read_text()
     check("requirements: matplotlib is pinned to 3.8.4 (has a Python 3.12 wheel)",
           "matplotlib==3.8.4" in reqs)
-    check("README: states the exact check count (853 automated checks)",
-          "853 automated checks" in readme)
+    check("README: states the exact check count (859 automated checks)",
+          "859 automated checks" in readme)
     check("README: notes LibreOffice (soffice) is needed for the recalc checks",
           "soffice" in readme)
     dreadme = (ROOT / "data" / "README.md").read_text()
     check("data README: names the September Online dip (2.8% in September)",
           "2.8% in September" in dreadme)
+
+    # Round-2 regression: generated outputs follow the data.
+    builders = ""
+    for name in ("analyze.py", "build_report.py", "build_tableau.py"):
+        builders += (ROOT / "src" / name).read_text()
+    check("regression: no sample names/causes hardcoded in builders",
+          all(x not in builders for x in
+              ("Electronics", "Clothing", "courier", "flood", "monsoon",
+               "2026-08", "2026-12", "681")))
+    s33 = json.loads((ROOT / "outputs" / "summary.json").read_text())
+    check("regression: dip channel is computed (Online in the sample)",
+          s33["dip"]["channel"] == "Online")
+    check("regression: after-dip month is computed (September)",
+          s33["after_dip"]["month"] == "2026-09")
+    check("regression: load_data guards inputs before deleting the DB",
+          "missing input file" in (ROOT / "src" / "load_data.py").read_text())
+    check("regression: channel SQL keeps channels without sessions rows",
+          "LEFT JOIN monthly_channels" in
+          (ROOT / "sql" / "03_channel.sql").read_text())
+    check("regression: dim_date years come from the data, not fixed 2026",
+          "monthrange(year, m)" in (ROOT / "src" / "load_data.py").read_text())
 
     conn.close()
     print(f"\n{CHECKS - len(FAILURES)}/{CHECKS} checks passed")

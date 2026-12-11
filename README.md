@@ -133,7 +133,7 @@ story rules are the set this sample was built to show.
 | `src/build_workbook.py` | Builds the workbook: 5 sheets, live formulas incl. _xlfn. MAXIFS/MINIFS/AGGREGATE |
 | `src/build_report.py` | Builds the 3-page report PDF |
 | `src/build_tableau.py` | Builds tableau/sales_dashboard.twb from the CSV + summary.json |
-| `src/checks.py` | Verification suite — 853 automated checks, all passing (incl. LibreOffice recalc + .twb XML validation) |
+| `src/checks.py` | Verification suite — 859 automated checks, all passing (incl. LibreOffice recalc + .twb XML validation) |
 | `requirements.txt` | Pinned: `openpyxl==3.1.2`, `reportlab==5.0.1`, `matplotlib==3.8.4` (Python 3.12) |
 
 ## How it fits together

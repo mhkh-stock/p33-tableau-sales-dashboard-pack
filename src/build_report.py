@@ -88,14 +88,14 @@ def main():
          f"{s['worst_month']['gross_margin_pct']:.1f}% margin"),
         (f"The dip — {dip['name']}", money(dip["net_revenue_pkr"]),
          f"{dip['revenue_mom_pct']:+.1f}% MoM",
-         f"Online conversion {dip['online_conversion_pct']:.1f}%"),
+         f"{dip['channel']} conversion {dip['channel_conversion_pct']:.1f}%"),
         (f"Recovery driver — {drv['channel']}", money(drv["h2_revenue_pkr"]),
          f"H1 {money(drv['h1_revenue_pkr'])} → H2",
          f"{drv['growth_pct']:+.1f}% H1→H2"),
         (f"Biggest region — {ci['top_revenue_region']}",
          money(ci["top_revenue_region_pkr"]),
          f"{ci['top_revenue_region_share_pct']:.1f}% of revenue",
-         f"{ci['top_revenue_region_margin_pct']:.1f}% margin — lowest"),
+         f"{ci['top_revenue_region_margin_pct']:.1f}% margin"),
     ]
     header = [Paragraph("<b>Headline</b>", styles["cellc"]),
               Paragraph("<b>Figure</b>", styles["cellc"]),
@@ -126,8 +126,8 @@ def main():
 
     story_flow = [
         Paragraph("Ravi Traders — the year in numbers", styles["title"]),
-        Paragraph("Tableau Sales Dashboard Pack  ·  January–December "
-                  "2026  ·  SAMPLE data — fictional retail shop, Lahore",
+        Paragraph(f"Tableau Sales Dashboard Pack  ·  {s['period']}  ·  "
+                  "SAMPLE data — fictional retail shop, Lahore",
                   styles["sub"]),
         Paragraph(f"The year in one line: Ravi Traders took "
                   f"{money(ann['net_revenue_pkr'])} across "
@@ -135,7 +135,8 @@ def main():
                   f"{ann['gross_margin_pct']:.1f}% gross margin — but the "
                   f"year was not a straight line. It started climbing, fell "
                   f"{dip['revenue_mom_pct']:.1f}% in {dip['name'].split()[0]}, "
-                  f"and came back through Online to finish with December, "
+                  f"and came back through {drv['channel']} to finish with "
+                  f"{s['best_month']['name'].split()[0]}, "
                   f"the biggest month, at "
                   f"{money(s['best_month']['net_revenue_pkr'])}.",
                   styles["body"]),
@@ -145,13 +146,13 @@ def main():
     ]
     story_flow += section("1 · Situation — a climbing start",
                           story["situation"])
-    story_flow += section("2 · Complication — the August dip and the soft September",
+    story_flow += section(f"2 · Complication — the {dip['name'].split()[0]} dip",
                           story["complication"])
     story_flow += [
         Image(str(ROOT / "outputs" / "channel_region_comparison.png"),
               width=490, height=353),
     ]
-    story_flow += section("3 · Turning point — October",
+    story_flow += section(f"3 · Turning point — {s['turning_point']['name'].split()[0]}",
                           story["turning_point"])
     story_flow += section("4 · Resolution — the second half",
                           story["resolution"])
@@ -173,7 +174,7 @@ def main():
         story_flow.append(Paragraph("•  " + item, styles["body"]))
     story_flow.append(Spacer(1, 4 * mm))
     story_flow.append(Paragraph(
-        "SAMPLE — Ravi Traders is fictional; the 681 sale lines, the "
+        f"SAMPLE — Ravi Traders is fictional; the {ann['sale_lines']} sale lines, the "
         "targets, the 2025 history and the channel sessions are generated "
         "with seed 33. What is real is the method: every number above is "
         "recomputed from the loaded lines (monthly_kpi in the SQLite "

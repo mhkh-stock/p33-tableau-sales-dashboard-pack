@@ -4,12 +4,12 @@ The same three charts the Tableau build guide tells the client to
 build — rendered here from the database so the repo shows the
 pack's shape before anyone opens Tableau:
   monthly_revenue_trend.png — monthly net revenue vs target, with
-      the August dip and the October recovery annotated
+      the dip and the recovery annotated
   category_revenue_vs_margin.png — revenue bars + margin markers:
       the counter-intuitive finding (biggest revenue, lowest margin)
   channel_region_comparison.png — channel revenue share (stacked)
       + annual revenue by region with margin markers (the region
-      finding: Lahore is the biggest region, Islamabad the
+      finding: the biggest region vs the top-margin region
       highest-margin one)
 
 Usage:  python3 src/build_charts.py
@@ -68,29 +68,33 @@ def main():
     labels = [m["month"][5:] + "/" + m["month"][2:4] for m in months]
     dip_i = next(i for i, m in enumerate(months)
                  if m["month"] == s["dip"]["month"])
-    turn_i = next(i for i, m in enumerate(months) if m["month"] == "2026-10")
+    turn_i = next(i for i, m in enumerate(months)
+                  if m["month"] == s["turning_point"]["month"])
+    driver = s["recovery_driver"]["channel"]
+    short = [m["month"][5:] for m in months]
 
     # ---- 1. monthly revenue trend, dip + recovery annotated ----
     fig, ax = plt.subplots(figsize=(10, 4.4))
     rev = [m["net_revenue_pkr"] for m in months]
     bar_colors = [RED if i == dip_i else
-                  (TEAL if i >= turn_i else "#9DB8D2") for i in range(12)]
+                  (TEAL if i >= turn_i else "#9DB8D2") for i in range(len(months))]
     ax.bar(labels, rev, color=bar_colors, width=0.65, label="Net revenue")
     ax.plot(labels, [m["revenue_target_pkr"] for m in months],
             color=NAVY, marker="o", ms=4, lw=2, label="Target")
-    ax.set_title("Ravi Traders — monthly net revenue vs target (SAMPLE, 2026)")
+    ax.set_title(f"Ravi Traders — monthly net revenue vs target (SAMPLE, {months[0]['month'][:4]})")
     ax.yaxis.set_major_formatter(FuncFormatter(pkr_m))
     ax.set_ylabel("Net revenue")
     ax.grid(axis="y", color=LIGHT, lw=0.8)
     ax.set_axisbelow(True)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
-    ax.annotate(f"The dip: Aug {s['dip']['revenue_mom_pct']:.1f}%\n"
-                f"courier disruption",
+    ax.annotate(f"The dip: {s['dip']['name'].split()[0][:3]} "
+                f"{s['dip']['revenue_mom_pct']:.1f}%\n"
+                f"{s['dip']['channel']} conversion fell",
                 xy=(dip_i, rev[dip_i]), xytext=(dip_i - 3.4, rev[dip_i] + 280_000),
                 fontsize=9, color=RED, fontweight="bold",
                 arrowprops=dict(arrowstyle="->", color=RED, lw=1.2))
-    ax.annotate("Recovery: Online +\nsecond courier (Oct)",
+    ax.annotate(f"Recovery: {driver} +\n{s['recovery_driver']['region']} ({s['turning_point']['name'].split()[0][:3]})",
                 xy=(turn_i, rev[turn_i]), xytext=(turn_i + 1.4, rev[turn_i] + 230_000),
                 fontsize=9, color=TEAL, fontweight="bold",
                 arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.2))
@@ -119,7 +123,7 @@ def main():
     ax2 = ax1.twiny()
     ax2.plot(cat_margin, list(y), color=RED, marker="D", ms=7, lw=0,
              label="Gross margin %")
-    ax2.set_xlim(0, 45)
+    ax2.set_xlim(0, max(45, max(cat_margin) * 1.15))
     ax2.set_xlabel("Gross margin %", color=RED)
     ax2.tick_params(axis="x", colors=RED)
     for sp in ("top", "right"):
@@ -141,39 +145,48 @@ def main():
     plt.close(fig)
 
     # ---- 3. channel share (stacked) + region revenue with margin ----
-    channels = ["Store", "Online", "WhatsApp"]
-    ch_colors = {"Store": "#9DB8D2", "Online": TEAL, "WhatsApp": AMBER}
-    shares = {ch: [next(c["share_pct"] for c in chan
-                        if c["month"] == m["month"] and c["channel"] == ch)
+    preferred = ["Store", "Online", "WhatsApp"]
+    present = sorted({c["channel"] for c in chan})
+    channels = ([c for c in preferred if c in present]
+                + [c for c in present if c not in preferred])
+    palette = ["#9DB8D2", TEAL, AMBER, RED, NAVY, GREY]
+    ch_colors = {ch: palette[i % len(palette)]
+                 for i, ch in enumerate(channels)}
+    shares = {ch: [next((c["share_pct"] for c in chan
+                         if c["month"] == m["month"] and c["channel"] == ch), 0)
                    for m in months] for ch in channels}
-    online_conv = [next(c["conversion_pct"] for c in chan
-                        if c["month"] == m["month"] and c["channel"] == "Online")
+    online_conv = [next((c["conversion_pct"] for c in chan
+                         if c["month"] == m["month"]
+                         and c["channel"] == driver), None)
                    for m in months]
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 7.2))
-    bottom = [0] * 12
+    bottom = [0] * len(months)
     for ch in channels:
         ax1.bar(labels, shares[ch], bottom=bottom, color=ch_colors[ch],
                 width=0.65, label=ch)
         bottom = [b + v for b, v in zip(bottom, shares[ch])]
     ax1.set_ylim(0, 100)
     ax1.set_ylabel("Share of net revenue %")
-    ax1.set_title("Channel share and region revenue (SAMPLE, 2026)")
+    ax1.set_title(f"Channel share and region revenue (SAMPLE, {months[0]['month'][:4]})")
     ax1.grid(axis="y", color=LIGHT, lw=0.8)
     ax1.set_axisbelow(True)
     for sp in ("top", "right"):
         ax1.spines[sp].set_visible(False)
     ax1b = ax1.twinx()
     ax1b.plot(labels, online_conv, color=RED, marker="o", ms=4, lw=2,
-              label="Online conversion %")
-    ax1b.set_ylabel("Online conversion %", color=RED)
+              label=f"{driver} conversion %")
+    ax1b.set_ylabel(f"{driver} conversion %", color=RED)
     ax1b.tick_params(axis="y", colors=RED)
-    ax1b.set_ylim(0, 6.5)
+    conv_vals = [v for v in online_conv if v is not None]
+    ax1b.set_ylim(0, max(6.5, max(conv_vals) * 1.3) if conv_vals else 6.5)
     for sp in ("top", "right"):
         ax1b.spines[sp].set_visible(False)
-    ax1b.annotate(f"Aug: {s['dip']['online_conversion_pct']:.1f}% — "
-                  f"only {s['dip']['online_orders']} Online orders",
-                  xy=(dip_i, online_conv[dip_i]),
-                  xytext=(dip_i - 4.6, 5.6),
+    ax1b.annotate(f"{s['dip']['name'].split()[0][:3]}: "
+                  f"{s['dip']['channel_conversion_pct']:.1f}% — "
+                  f"only {s['dip']['channel_orders']} "
+                  f"{s['dip']['channel']} orders",
+                  xy=(dip_i, online_conv[dip_i] or 0),
+                  xytext=(max(dip_i - 4.6, 0), ax1b.get_ylim()[1] * 0.86),
                   fontsize=9, color=RED, fontweight="bold",
                   arrowprops=dict(arrowstyle="->", color=RED, lw=1.2))
     h1, l1 = ax1.get_legend_handles_labels()
@@ -193,14 +206,14 @@ def main():
     ax2.invert_yaxis()
     ax2.xaxis.set_major_formatter(FuncFormatter(pkr_m))
     ax2.set_xlabel("Net revenue")
-    ax2.set_title("Annual revenue by region — Lahore is biggest, lowest margin")
+    ax2.set_title(f"Annual revenue by region — {ci['top_revenue_region']} is biggest at {ci['top_revenue_region_margin_pct']:.1f}% margin")
     ax2.grid(axis="x", color=LIGHT, lw=0.8)
     ax2.set_axisbelow(True)
     for sp in ("top", "right"):
         ax2.spines[sp].set_visible(False)
     ax2b = ax2.twiny()
     ax2b.plot(reg_margin, list(y), color=RED, marker="D", ms=7, lw=0)
-    ax2b.set_xlim(15, 30)
+    ax2b.set_xlim(max(0, min(reg_margin) - 5), max(30, max(reg_margin) + 5))
     ax2b.set_xlabel("Gross margin %", color=RED)
     ax2b.tick_params(axis="x", colors=RED)
     for sp in ("top", "right"):

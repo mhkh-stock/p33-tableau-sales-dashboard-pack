@@ -63,10 +63,17 @@ PCT2_FMT = '0.00%'
 MONTH_NAMES = {"01": "Jan", "02": "Feb", "03": "Mar", "04": "Apr",
                "05": "May", "06": "Jun", "07": "Jul", "08": "Aug",
                "09": "Sep", "10": "Oct", "11": "Nov", "12": "Dec"}
-CATEGORIES = ["Electronics", "Home & Kitchen", "Groceries",
-              "Clothing", "Beauty & Care"]
-CHANNELS = ["Store", "Online", "WhatsApp"]
-REGIONS = ["Lahore", "Islamabad", "Rawalpindi", "Faisalabad", "Multan"]
+PREFERRED_CATEGORIES = ["Electronics", "Home & Kitchen", "Groceries",
+                        "Clothing", "Beauty & Care"]
+PREFERRED_CHANNELS = ["Store", "Online", "WhatsApp"]
+PREFERRED_REGIONS = ["Lahore", "Islamabad", "Rawalpindi", "Faisalabad",
+                     "Multan"]
+
+
+def ordered(present, preferred):
+    present = sorted(set(present))
+    return ([g for g in preferred if g in present]
+            + [g for g in present if g not in preferred])
 
 
 def money(n):
@@ -112,8 +119,14 @@ def main():
         "SELECT * FROM region_monthly ORDER BY month, net_revenue_pkr DESC")]
     conn.close()
     summary = json.loads((ROOT / "outputs" / "summary.json").read_text())
-    dip_row = 2 + int(summary["dip"]["month"][5:]) - 1  # August -> 9
-    dip_name = summary["dip"]["name"].split()[0]  # "August"
+    CATEGORIES = ordered([c["category"] for c in cat], PREFERRED_CATEGORIES)
+    CHANNELS = ordered([c["channel"] for c in chan], PREFERRED_CHANNELS)
+    REGIONS = ordered([c["region"] for c in regm], PREFERRED_REGIONS)
+    n_months = len(kpi)
+    last_row = 1 + n_months
+    total_row = last_row + 1
+    dip_row = 2 + [k["month"] for k in kpi].index(summary["dip"]["month"])
+    dip_name = summary["dip"]["name"].split()[0]
 
     wb = Workbook()
 
@@ -142,7 +155,7 @@ def main():
         ws.cell(row=r, column=10, value=k["new_customers"])
         ws.cell(row=r, column=11, value=k["repeat_customers"])
         ws.cell(row=r, column=12, value=f"=IF((J{r}+K{r})=0,\"\",K{r}/(J{r}+K{r}))")
-        ws.cell(row=r, column=13, value=prior["2025-" + k["month"][5:]]["revenue_pkr"])
+        ws.cell(row=r, column=13, value=prior.get(f"{int(k['month'][:4]) - 1}-{k['month'][5:]}", {}).get("revenue_pkr", 0))
         ws.cell(row=r, column=14, value=f"=IF(M{r}=0,\"\",(B{r}-M{r})/M{r})")
         ws.cell(row=r, column=15,
                value=None if i == 0 else f"=IF(B{r-1}=0,\"\",(B{r}-B{r-1})/B{r-1})")
@@ -154,18 +167,18 @@ def main():
         for c in range(1, len(headers) + 1):
             ws.cell(row=r, column=c).border = BOX
             ws.cell(row=r, column=c).font = BODY_FONT
-    r = 14
-    ws.cell(row=r, column=1, value="2026 TOTAL").font = Font(bold=True, size=11)
-    for c, f in ((2, "=SUM(B2:B13)"), (3, "=SUM(C2:C13)"),
-                 (5, "=SUM(E2:E13)"), (7, "=SUM(G2:G13)"),
-                 (8, "=SUM(H2:H13)"), (10, "=SUM(J2:J13)"),
-                 (13, "=SUM(M2:M13)")):
-        ws.cell(row=r, column=c, value=f).font = Font(bold=True, size=11)
+    r = total_row
+    ws.cell(row=r, column=1,
+            value=f"{kpi[-1]['month'][:4]} TOTAL").font = Font(bold=True, size=11)
+    for c in (2, 3, 5, 7, 8, 10, 13):
+        col = get_column_letter(c)
+        ws.cell(row=r, column=c,
+                value=f"=SUM({col}2:{col}{last_row})").font = Font(bold=True, size=11)
         ws.cell(row=r, column=c).number_format = PKR_FMT
-    ws.cell(row=r, column=4, value="=IF(C14=0,\"\",B14/C14)").number_format = PKR_FMT
-    ws.cell(row=r, column=6, value="=IF(B14=0,\"\",E14/B14)").number_format = PCT_FMT
-    ws.cell(row=r, column=9, value="=IF(G14=0,\"\",H14/G14)").number_format = PCT_FMT
-    ws.cell(row=r, column=14, value="=IF(M14=0,\"\",(B14-M14)/M14)").number_format = PCT_FMT
+    ws.cell(row=r, column=4, value=f"=IF(C{r}=0,\"\",B{r}/C{r})").number_format = PKR_FMT
+    ws.cell(row=r, column=6, value=f"=IF(B{r}=0,\"\",E{r}/B{r})").number_format = PCT_FMT
+    ws.cell(row=r, column=9, value=f"=IF(G{r}=0,\"\",H{r}/G{r})").number_format = PCT_FMT
+    ws.cell(row=r, column=14, value=f"=IF(M{r}=0,\"\",(B{r}-M{r})/M{r})").number_format = PCT_FMT
     for c in range(1, len(headers) + 1):
         ws.cell(row=r, column=c).border = BOX
         ws.cell(row=r, column=c).fill = LIGHT_FILL
@@ -180,6 +193,10 @@ def main():
 
     # ================= Category & Margin =================
     wc = wb.create_sheet("Category & Margin")
+    ncat = len(CATEGORIES)
+    rev0, tot_rev = 2, 2 + ncat
+    prof0, tot_prof = 3 + ncat, 3 + 2 * ncat
+    marg0, blended = 4 + 2 * ncat, 4 + 3 * ncat
     cheaders = (["Month"] + [f"{c} revenue (PKR)" for c in CATEGORIES]
                 + ["Total (PKR)"]
                 + [f"{c} profit (PKR)" for c in CATEGORIES]
@@ -195,46 +212,66 @@ def main():
                value=f"{MONTH_NAMES[k['month'][5:]]} {k['month'][:4]}")
         for j, cname in enumerate(CATEGORIES):
             row = cat_map.get((k["month"], cname))
-            wc.cell(row=r, column=2 + j, value=row["net_revenue_pkr"] if row else 0)
-            wc.cell(row=r, column=8 + j, value=row["gross_profit_pkr"] if row else 0)
-        wc.cell(row=r, column=7, value=f"=SUM(B{r}:F{r})")
-        wc.cell(row=r, column=13, value=f"=SUM(H{r}:L{r})")
-        for j in range(5):
-            rev_col = get_column_letter(2 + j)
-            prof_col = get_column_letter(8 + j)
-            wc.cell(row=r, column=14 + j,
+            wc.cell(row=r, column=rev0 + j,
+                    value=row["net_revenue_pkr"] if row else 0)
+            wc.cell(row=r, column=prof0 + j,
+                    value=row["gross_profit_pkr"] if row else 0)
+        wc.cell(row=r, column=tot_rev,
+                value=f"=SUM({get_column_letter(rev0)}{r}:"
+                      f"{get_column_letter(rev0 + ncat - 1)}{r})")
+        wc.cell(row=r, column=tot_prof,
+                value=f"=SUM({get_column_letter(prof0)}{r}:"
+                      f"{get_column_letter(prof0 + ncat - 1)}{r})")
+        for j in range(ncat):
+            rev_col = get_column_letter(rev0 + j)
+            prof_col = get_column_letter(prof0 + j)
+            wc.cell(row=r, column=marg0 + j,
                    value=f"=IF({rev_col}{r}=0,\"\",{prof_col}{r}/{rev_col}{r})")
-        wc.cell(row=r, column=19, value=f"=IF(G{r}=0,\"\",M{r}/G{r})")
+        wc.cell(row=r, column=blended,
+                value=f"=IF({get_column_letter(tot_rev)}{r}=0,\"\","
+                      f"{get_column_letter(tot_prof)}{r}/"
+                      f"{get_column_letter(tot_rev)}{r})")
         for c in range(1, len(cheaders) + 1):
             cell = wc.cell(row=r, column=c)
             cell.border = BOX
             cell.font = BODY_FONT
-            if 2 <= c <= 13:
+            if rev0 <= c <= tot_prof:
                 cell.number_format = PKR_FMT
-            if c >= 14:
+            if c >= marg0:
                 cell.number_format = PCT_FMT
-    r = 14
-    wc.cell(row=r, column=1, value="2026 TOTAL").font = Font(bold=True, size=11)
-    for j in range(5):
-        rev_col = get_column_letter(2 + j)
-        prof_col = get_column_letter(8 + j)
-        wc.cell(row=r, column=2 + j, value=f"=SUM({rev_col}2:{rev_col}13)")
-        wc.cell(row=r, column=8 + j, value=f"=SUM({prof_col}2:{prof_col}13)")
-        wc.cell(row=r, column=14 + j,
-               value=f"=IF({rev_col}14=0,\"\",{prof_col}14/{rev_col}14)")
-    wc.cell(row=r, column=7, value="=SUM(G2:G13)")
-    wc.cell(row=r, column=13, value="=SUM(M2:M13)")
-    wc.cell(row=r, column=19, value="=IF(G14=0,\"\",M14/G14)")
+    r = total_row
+    wc.cell(row=r, column=1,
+            value=f"{kpi[-1]['month'][:4]} TOTAL").font = Font(bold=True, size=11)
+    for j in range(ncat):
+        rev_col = get_column_letter(rev0 + j)
+        prof_col = get_column_letter(prof0 + j)
+        wc.cell(row=r, column=rev0 + j,
+                value=f"=SUM({rev_col}2:{rev_col}{last_row})")
+        wc.cell(row=r, column=prof0 + j,
+                value=f"=SUM({prof_col}2:{prof_col}{last_row})")
+        wc.cell(row=r, column=marg0 + j,
+               value=f"=IF({rev_col}{r}=0,\"\",{prof_col}{r}/{rev_col}{r})")
+    wc.cell(row=r, column=tot_rev,
+            value=f"=SUM({get_column_letter(tot_rev)}2:"
+                  f"{get_column_letter(tot_rev)}{last_row})")
+    wc.cell(row=r, column=tot_prof,
+            value=f"=SUM({get_column_letter(tot_prof)}2:"
+                  f"{get_column_letter(tot_prof)}{last_row})")
+    wc.cell(row=r, column=blended,
+            value=f"=IF({get_column_letter(tot_rev)}{r}=0,\"\","
+                  f"{get_column_letter(tot_prof)}{r}/"
+                  f"{get_column_letter(tot_rev)}{r})")
     for c in range(1, len(cheaders) + 1):
         cell = wc.cell(row=r, column=c)
         cell.border = BOX
         cell.fill = LIGHT_FILL
         cell.font = Font(bold=True, size=11)
-        if 2 <= c <= 13:
+        if rev0 <= c <= tot_prof:
             cell.number_format = PKR_FMT
-        if c >= 14:
+        if c >= marg0:
             cell.number_format = PCT_FMT
-    for i, w in enumerate([14] + [17] * 12 + [13] * 6, start=1):
+    for i, w in enumerate([14] + [17] * (2 * ncat + 2) + [13] * (ncat + 1),
+                          start=1):
         wc.column_dimensions[get_column_letter(i)].width = w
     wc.freeze_panes = "A2"
     wc.sheet_properties.pageSetUpPr.fitToPage = True
@@ -244,6 +281,10 @@ def main():
 
     # ================= Channels & Regions =================
     wh = wb.create_sheet("Channels & Regions")
+    nchan = len(CHANNELS)
+    crev0, ctot = 2, 2 + nchan
+    share0, ord0 = 3 + nchan, 3 + 2 * nchan
+    ses0, conv0 = 3 + 3 * nchan, 3 + 4 * nchan
     hheaders = (["Month"]
                 + [f"{c} revenue (PKR)" for c in CHANNELS] + ["Total (PKR)"]
                 + [f"{c} share" for c in CHANNELS]
@@ -259,50 +300,63 @@ def main():
                value=f"{MONTH_NAMES[k['month'][5:]]} {k['month'][:4]}")
         for j, chname in enumerate(CHANNELS):
             row = chan_map.get((k["month"], chname))
-            wh.cell(row=r, column=2 + j,
-                   value=row["net_revenue_pkr"] if row else 0)
-            wh.cell(row=r, column=9 + j, value=row["orders"] if row else 0)
-            wh.cell(row=r, column=12 + j, value=row["sessions"] if row else 0)
-        wh.cell(row=r, column=5, value=f"=SUM(B{r}:D{r})")
-        for j in range(3):
-            rev_col = get_column_letter(2 + j)
-            wh.cell(row=r, column=6 + j,
-                   value=f"=IF($E{r}=0,\"\",{rev_col}{r}/$E{r})")
-            ord_col = get_column_letter(9 + j)
-            ses_col = get_column_letter(12 + j)
-            wh.cell(row=r, column=15 + j,
+            wh.cell(row=r, column=crev0 + j,
+                    value=row["net_revenue_pkr"] if row else 0)
+            wh.cell(row=r, column=ord0 + j, value=row["orders"] if row else 0)
+            wh.cell(row=r, column=ses0 + j,
+                    value=(row["sessions"] or 0) if row else 0)
+        wh.cell(row=r, column=ctot,
+                value=f"=SUM({get_column_letter(crev0)}{r}:"
+                      f"{get_column_letter(crev0 + nchan - 1)}{r})")
+        for j in range(nchan):
+            rev_col = get_column_letter(crev0 + j)
+            wh.cell(row=r, column=share0 + j,
+                   value=f"=IF(${get_column_letter(ctot)}{r}=0,\"\","
+                         f"{rev_col}{r}/${get_column_letter(ctot)}{r})")
+            ord_col = get_column_letter(ord0 + j)
+            ses_col = get_column_letter(ses0 + j)
+            wh.cell(row=r, column=conv0 + j,
                    value=f"=IF({ses_col}{r}=0,\"\",{ord_col}{r}/{ses_col}{r})")
         for c in range(1, len(hheaders) + 1):
             cell = wh.cell(row=r, column=c)
             cell.border = BOX
             cell.font = BODY_FONT
-            if 2 <= c <= 5:
+            if crev0 <= c <= ctot:
                 cell.number_format = PKR_FMT
-            if 6 <= c <= 8 or c >= 15:
+            if share0 <= c < ord0 or c >= conv0:
                 cell.number_format = PCT_FMT
-    r = 14
-    wh.cell(row=r, column=1, value="2026 TOTAL").font = Font(bold=True, size=11)
-    for j in range(3):
-        rev_col = get_column_letter(2 + j)
-        ord_col = get_column_letter(9 + j)
-        ses_col = get_column_letter(12 + j)
-        wh.cell(row=r, column=2 + j, value=f"=SUM({rev_col}2:{rev_col}13)")
-        wh.cell(row=r, column=6 + j, value=f"=IF($E14=0,\"\",{rev_col}14/$E14)")
-        wh.cell(row=r, column=9 + j, value=f"=SUM({ord_col}2:{ord_col}13)")
-        wh.cell(row=r, column=12 + j, value=f"=SUM({ses_col}2:{ses_col}13)")
-        wh.cell(row=r, column=15 + j,
-               value=f"=IF({ses_col}14=0,\"\",{ord_col}14/{ses_col}14)")
-    wh.cell(row=r, column=5, value="=SUM(E2:E13)")
+    r = total_row
+    wh.cell(row=r, column=1,
+            value=f"{kpi[-1]['month'][:4]} TOTAL").font = Font(bold=True, size=11)
+    for j in range(nchan):
+        rev_col = get_column_letter(crev0 + j)
+        ord_col = get_column_letter(ord0 + j)
+        ses_col = get_column_letter(ses0 + j)
+        wh.cell(row=r, column=crev0 + j,
+                value=f"=SUM({rev_col}2:{rev_col}{last_row})")
+        wh.cell(row=r, column=share0 + j,
+                value=f"=IF(${get_column_letter(ctot)}{r}=0,\"\","
+                      f"{rev_col}{r}/${get_column_letter(ctot)}{r})")
+        wh.cell(row=r, column=ord0 + j,
+                value=f"=SUM({ord_col}2:{ord_col}{last_row})")
+        wh.cell(row=r, column=ses0 + j,
+                value=f"=SUM({ses_col}2:{ses_col}{last_row})")
+        wh.cell(row=r, column=conv0 + j,
+               value=f"=IF({ses_col}{r}=0,\"\",{ord_col}{r}/{ses_col}{r})")
+    wh.cell(row=r, column=ctot,
+            value=f"=SUM({get_column_letter(ctot)}2:"
+                  f"{get_column_letter(ctot)}{last_row})")
     for c in range(1, len(hheaders) + 1):
         cell = wh.cell(row=r, column=c)
         cell.border = BOX
         cell.fill = LIGHT_FILL
         cell.font = Font(bold=True, size=11)
-        if 2 <= c <= 5:
+        if crev0 <= c <= ctot:
             cell.number_format = PKR_FMT
-        if 6 <= c <= 8 or c >= 15:
+        if share0 <= c < ord0 or c >= conv0:
             cell.number_format = PCT_FMT
-    for i, w in enumerate([14] + [17] * 4 + [12] * 3 + [12] * 3 + [13] * 3 + [13] * 3,
+    for i, w in enumerate([14] + [17] * (nchan + 1) + [12] * nchan
+                          + [12] * nchan + [13] * nchan + [13] * nchan,
                           start=1):
         wh.column_dimensions[get_column_letter(i)].width = w
     wh.freeze_panes = "A2"
@@ -311,68 +365,94 @@ def main():
     wh.page_setup.fitToWidth = 1
     wh.page_setup.fitToHeight = 1
 
-    # ---- region block, same sheet, rows 16-29 ----
+    # ---- region block, same sheet, below the channel block ----
+    nreg = len(REGIONS)
+    rrev0, rtot = 2, 2 + nreg
+    rprof0, rtot_prof = 3 + nreg, 3 + 2 * nreg
+    rmarg0, rblended = 4 + 2 * nreg, 4 + 3 * nreg
     rheaders = (["Month"] + [f"{c} revenue (PKR)" for c in REGIONS]
                 + ["Total (PKR)"]
                 + [f"{c} profit (PKR)" for c in REGIONS]
                 + ["Total profit (PKR)"]
                 + [f"{c} margin" for c in REGIONS]
                 + ["Blended margin"])
-    wh.append([])  # row 15 blank
-    wh.append(rheaders)  # row 16
-    style_header(wh, 16, len(rheaders))
+    reg_header_row = total_row + 2
+    reg_first = reg_header_row + 1
+    reg_last = reg_first + n_months - 1
+    reg_total = reg_last + 1
+    wh.append([])  # blank row after channel total
+    wh.append(rheaders)
+    style_header(wh, reg_header_row, len(rheaders))
     reg_map = {(c["month"], c["region"]): c for c in regm}
     for i, k in enumerate(kpi):
-        r = i + 17
+        r = reg_first + i
         wh.cell(row=r, column=1,
                value=f"{MONTH_NAMES[k['month'][5:]]} {k['month'][:4]}")
         for j, rname in enumerate(REGIONS):
             row = reg_map.get((k["month"], rname))
-            # A region with no sale lines that month (August 2026,
-            # Multan) is shown as 0 — a missing month is never filled
-            # with an invented sale.
-            wh.cell(row=r, column=2 + j, value=row["net_revenue_pkr"] if row else 0)
-            wh.cell(row=r, column=8 + j, value=row["gross_profit_pkr"] if row else 0)
-        wh.cell(row=r, column=7, value=f"=SUM(B{r}:F{r})")
-        wh.cell(row=r, column=13, value=f"=SUM(H{r}:L{r})")
-        for j in range(5):
-            rev_col = get_column_letter(2 + j)
-            prof_col = get_column_letter(8 + j)
-            wh.cell(row=r, column=14 + j,
+            # A region with no sale lines that month is shown as 0 —
+            # a missing month is never filled with an invented sale.
+            wh.cell(row=r, column=rrev0 + j,
+                    value=row["net_revenue_pkr"] if row else 0)
+            wh.cell(row=r, column=rprof0 + j,
+                    value=row["gross_profit_pkr"] if row else 0)
+        wh.cell(row=r, column=rtot,
+                value=f"=SUM({get_column_letter(rrev0)}{r}:"
+                      f"{get_column_letter(rrev0 + nreg - 1)}{r})")
+        wh.cell(row=r, column=rtot_prof,
+                value=f"=SUM({get_column_letter(rprof0)}{r}:"
+                      f"{get_column_letter(rprof0 + nreg - 1)}{r})")
+        for j in range(nreg):
+            rev_col = get_column_letter(rrev0 + j)
+            prof_col = get_column_letter(rprof0 + j)
+            wh.cell(row=r, column=rmarg0 + j,
                    value=f"=IF({rev_col}{r}=0,\"\",{prof_col}{r}/{rev_col}{r})")
-        wh.cell(row=r, column=19, value=f"=IF(G{r}=0,\"\",M{r}/G{r})")
+        wh.cell(row=r, column=rblended,
+                value=f"=IF({get_column_letter(rtot)}{r}=0,\"\","
+                      f"{get_column_letter(rtot_prof)}{r}/"
+                      f"{get_column_letter(rtot)}{r})")
         for c in range(1, len(rheaders) + 1):
             cell = wh.cell(row=r, column=c)
             cell.border = BOX
             cell.font = BODY_FONT
-            if 2 <= c <= 13:
+            if rrev0 <= c <= rtot_prof:
                 cell.number_format = PKR_FMT
-            if c >= 14:
+            if c >= rmarg0:
                 cell.number_format = PCT_FMT
-    r = 29
-    wh.cell(row=r, column=1, value="2026 TOTAL").font = Font(bold=True, size=11)
-    for j in range(5):
-        rev_col = get_column_letter(2 + j)
-        prof_col = get_column_letter(8 + j)
-        wh.cell(row=r, column=2 + j, value=f"=SUM({rev_col}17:{rev_col}28)")
-        wh.cell(row=r, column=8 + j, value=f"=SUM({prof_col}17:{prof_col}28)")
-        wh.cell(row=r, column=14 + j,
-               value=f"=IF({rev_col}29=0,\"\",{prof_col}29/{rev_col}29)")
-    wh.cell(row=r, column=7, value="=SUM(G17:G28)")
-    wh.cell(row=r, column=13, value="=SUM(M17:M28)")
-    wh.cell(row=r, column=19, value="=IF(G29=0,\"\",M29/G29)")
+    r = reg_total
+    wh.cell(row=r, column=1,
+            value=f"{kpi[-1]['month'][:4]} TOTAL").font = Font(bold=True, size=11)
+    for j in range(nreg):
+        rev_col = get_column_letter(rrev0 + j)
+        prof_col = get_column_letter(rprof0 + j)
+        wh.cell(row=r, column=rrev0 + j,
+                value=f"=SUM({rev_col}{reg_first}:{rev_col}{reg_last})")
+        wh.cell(row=r, column=rprof0 + j,
+                value=f"=SUM({prof_col}{reg_first}:{prof_col}{reg_last})")
+        wh.cell(row=r, column=rmarg0 + j,
+               value=f"=IF({rev_col}{r}=0,\"\",{prof_col}{r}/{rev_col}{r})")
+    wh.cell(row=r, column=rtot,
+            value=f"=SUM({get_column_letter(rtot)}{reg_first}:"
+                  f"{get_column_letter(rtot)}{reg_last})")
+    wh.cell(row=r, column=rtot_prof,
+            value=f"=SUM({get_column_letter(rtot_prof)}{reg_first}:"
+                  f"{get_column_letter(rtot_prof)}{reg_last})")
+    wh.cell(row=r, column=rblended,
+            value=f"=IF({get_column_letter(rtot)}{r}=0,\"\","
+                  f"{get_column_letter(rtot_prof)}{r}/"
+                  f"{get_column_letter(rtot)}{r})")
     for c in range(1, len(rheaders) + 1):
         cell = wh.cell(row=r, column=c)
         cell.border = BOX
         cell.fill = LIGHT_FILL
         cell.font = Font(bold=True, size=11)
-        if 2 <= c <= 13:
+        if rrev0 <= c <= rtot_prof:
             cell.number_format = PKR_FMT
-        if c >= 14:
+        if c >= rmarg0:
             cell.number_format = PCT_FMT
     img3 = XLImage(str(ROOT / "outputs" / "channel_region_comparison.png"))
     img3.width, img3.height = 760, 547
-    wh.add_image(img3, "A31")
+    wh.add_image(img3, f"A{reg_total + 2}")
 
     # ================= Dashboard =================
     cov = wb.create_sheet("Dashboard", 0)
@@ -388,7 +468,7 @@ def main():
     cov["A1"] = "Ravi Traders — Tableau Sales Dashboard Pack"
     cov["A1"].font = TITLE_FONT
     cov.merge_cells("A2:F2")
-    cov["A2"] = ("2026 in one page  ·  The numbers, the story, and the three "
+    cov["A2"] = (f"{kpi[-1]['month'][:4]} in one page  ·  The numbers, the story, and the three "
                  "decisions  ·  SAMPLE data — fictional retail shop, Lahore")
     cov["A2"].font = SUB_FONT
     cov.merge_cells("A3:F3")
@@ -406,26 +486,33 @@ def main():
 
     # KPI cards, rows 5-13: label | value | note
     cards = [
-        ("Annual net revenue (PKR)", "='Monthly Story'!B14", "PKR",
+        ("Annual net revenue (PKR)", f"='Monthly Story'!B{total_row}", "PKR",
          f"across {summary['annual']['orders']:,} orders"),
-        ("Annual gross profit (PKR)", "='Monthly Story'!E14", "PKR",
+        ("Annual gross profit (PKR)", f"='Monthly Story'!E{total_row}", "PKR",
          "kept lines only"),
-        ("Gross margin %", "='Monthly Story'!F14", "pct",
+        ("Gross margin %", f"='Monthly Story'!F{total_row}", "pct",
          f"target {targets[0]['gross_margin_pct_target']:.1f}%"),
-        ("Avg order value (PKR)", "='Monthly Story'!D14", "PKR",
+        ("Avg order value (PKR)", f"='Monthly Story'!D{total_row}", "PKR",
          "net revenue ÷ orders"),
-        ("Best month (MAXIFS)", "=_xlfn.MAXIFS('Monthly Story'!B2:B13,"
-         "'Monthly Story'!B2:B13,\">0\")", "PKR",
-         "=INDEX('Monthly Story'!A2:A13,MATCH(_xlfn.MAXIFS('Monthly Story'!B2:B13,"
-         "'Monthly Story'!B2:B13,\">0\"),'Monthly Story'!B2:B13,0))"),
-        ("Weakest month (MINIFS)", "=_xlfn.MINIFS('Monthly Story'!B2:B13,"
-         "'Monthly Story'!B2:B13,\">0\")", "PKR",
-         "=INDEX('Monthly Story'!A2:A13,MATCH(_xlfn.MINIFS('Monthly Story'!B2:B13,"
-         "'Monthly Story'!B2:B13,\">0\"),'Monthly Story'!B2:B13,0))"),
-        ("Average month (AGGREGATE)", "=_xlfn.AGGREGATE(1,6,'Monthly Story'!B2:B13)",
+        ("Best month (MAXIFS)",
+         f"=_xlfn.MAXIFS('Monthly Story'!B2:B{last_row},"
+         f"'Monthly Story'!B2:B{last_row},\">0\")", "PKR",
+         f"=INDEX('Monthly Story'!A2:A{last_row},"
+         f"MATCH(_xlfn.MAXIFS('Monthly Story'!B2:B{last_row},"
+         f"'Monthly Story'!B2:B{last_row},\">0\"),"
+         f"'Monthly Story'!B2:B{last_row},0))"),
+        ("Weakest month (MINIFS)",
+         f"=_xlfn.MINIFS('Monthly Story'!B2:B{last_row},"
+         f"'Monthly Story'!B2:B{last_row},\">0\")", "PKR",
+         f"=INDEX('Monthly Story'!A2:A{last_row},"
+         f"MATCH(_xlfn.MINIFS('Monthly Story'!B2:B{last_row},"
+         f"'Monthly Story'!B2:B{last_row},\">0\"),"
+         f"'Monthly Story'!B2:B{last_row},0))"),
+        ("Average month (AGGREGATE)",
+         f"=_xlfn.AGGREGATE(1,6,'Monthly Story'!B2:B{last_row})",
          "PKR", "average monthly net revenue, errors ignored"),
         (f"{dip_name} dip (MoM %)", f"='Monthly Story'!O{dip_row}", "pct",
-         "the courier-disruption month"),
+         "the largest month-on-month fall"),
     ]
     cov.merge_cells("A5:B5")
     cov["A5"] = "KPI"
@@ -467,25 +554,26 @@ def main():
         Font(color="FFFFFF", bold=True, size=11)
     cov.cell(row=sr, column=1).fill = NAVY_FILL
     sr += 1
+    dip = summary["dip"]
+    drv2 = summary["recovery_driver"]
+    ci2 = summary["counter_intuitive"]
     story_one = (
-        f"Ravi Traders started 2026 climbing (January "
-        f"{money(summary['monthly'][0]['net_revenue_pkr'])}), fell "
-        f"{summary['dip']['revenue_mom_pct']:.1f}% in "
-        f"{summary['dip']['name'].split()[0]} when the courier "
-        f"disruption cut Online conversion to "
-        f"{summary['dip']['online_conversion_pct']:.1f}% with only "
-        f"{summary['dip']['online_orders']} Online orders, and came back "
-        f"through Online — {summary['recovery_driver']['h1_share_pct']:.1f}% "
-        f"of revenue in H1 to "
-        f"{summary['recovery_driver']['h2_share_pct']:.1f}% in H2 — to "
-        f"finish at {money(summary['annual']['net_revenue_pkr'])} with "
-        f"December the biggest month at "
-        f"{money(summary['best_month']['net_revenue_pkr'])}. The twist: "
-        f"{summary['counter_intuitive']['top_revenue_region']} is "
-        f"{summary['counter_intuitive']['top_revenue_region_share_pct']:.1f}% "
-        f"of revenue at "
-        f"{summary['counter_intuitive']['top_revenue_region_margin_pct']:.1f}% margin, "
-        f"the lowest of any region.")
+        f"Ravi Traders started {kpi[0]['month'][:4]} at "
+        f"{money(summary['monthly'][0]['net_revenue_pkr'])} in "
+        f"{summary['monthly'][0]['month']}, fell "
+        f"{abs(dip['revenue_mom_pct']):.1f}% in "
+        f"{dip['name'].split()[0]} when {dip['channel']} conversion "
+        f"fell to {dip['channel_conversion_pct']:.1f}% with only "
+        f"{dip['channel_orders']} {dip['channel']} orders, and came "
+        f"back through {drv2['channel']} — "
+        f"{drv2['h1_share_pct']:.1f}% of revenue in H1 to "
+        f"{drv2['h2_share_pct']:.1f}% in H2 — to finish at "
+        f"{money(summary['annual']['net_revenue_pkr'])} with "
+        f"{summary['best_month']['name'].split()[0]} the biggest month "
+        f"at {money(summary['best_month']['net_revenue_pkr'])}. The "
+        f"twist: {ci2['top_revenue_region']} is "
+        f"{ci2['top_revenue_region_share_pct']:.1f}% of revenue at "
+        f"{ci2['top_revenue_region_margin_pct']:.1f}% margin.")
     cov.merge_cells(f"A{sr}:F{sr}")
     cell = cov.cell(row=sr, column=1, value=story_one)
     cell.font = BODY_FONT
@@ -522,7 +610,7 @@ def main():
     foot_row = chart_row + 38
     cov.merge_cells(f"A{foot_row}:F{foot_row}")
     cov.cell(row=foot_row, column=1, value=(
-        "SAMPLE — Ravi Traders is fictional; the 681 sale lines, the "
+        f"SAMPLE — Ravi Traders is fictional; the {summary['annual']['sale_lines']} sale lines, the "
         "targets, the 2025 history and the channel sessions are generated "
         "with seed 33. What is real is the method: every number above is a "
         "live formula, recomputed from the loaded lines. Best/worst month "
@@ -552,18 +640,17 @@ def main():
         ("data/raw/daily_sales.csv", "order_id",
          "Order number, ORD-YYYYMMDD-nnnn. One order = 1–3 lines."),
         ("data/raw/daily_sales.csv", "sale_date",
-         "Date of the sale, ISO YYYY-MM-DD, Jan–Dec 2026."),
+         f"Date of the sale, ISO YYYY-MM-DD ({summary['period']})."),
         ("data/raw/daily_sales.csv", "customer_id",
-         "Customer code, CUST-nnn (600-customer pool)."),
+         "Customer code."),
         ("data/raw/daily_sales.csv", "customer_type",
          "new = the customer's first order; repeat = any later order."),
         ("data/raw/daily_sales.csv", "channel",
-         "Store, Online or WhatsApp."),
+         ", ".join(CHANNELS) + "."),
         ("data/raw/daily_sales.csv", "region",
-         "Lahore, Islamabad, Rawalpindi, Faisalabad or Multan — the "
-         "delivery region of the order."),
+         ", ".join(REGIONS) + " — the delivery region of the order."),
         ("data/raw/daily_sales.csv", "product / category",
-         "30 products in 5 categories (see Category & Margin)."),
+         f"Products in {len(CATEGORIES)} categories: " + ", ".join(CATEGORIES) + "."),
         ("data/raw/daily_sales.csv", "qty / unit_price_pkr",
          "Quantity and selling price per unit."),
         ("data/raw/daily_sales.csv", "unit_cost_pkr",
@@ -575,16 +662,15 @@ def main():
         ("data/raw/monthly_targets.csv", "revenue_target_pkr",
          "Management plan × 1.03 — set before the year's sales."),
         ("data/raw/monthly_targets.csv", "orders_target",
-         "Plan × 1.03 ÷ expected net basket (PKR 20,000 — this shop "
-         "sells big-ticket Electronics, so the basket is high)."),
+         "The monthly orders target."),
         ("data/raw/monthly_targets.csv", "gross_margin_pct_target",
-         "24.0% — the blended margin the category mix yields."),
+         f"{targets[0]['gross_margin_pct_target']:.1f}% gross margin target."),
         ("data/raw/monthly_targets.csv", "returns_rate_pct_target",
-         "4.5% of gross sales returned."),
+         f"{targets[0]['returns_rate_pct_target']:.1f}% of gross sales returned."),
         ("data/raw/monthly_targets.csv", "new_customers_target",
-         "28 new customers a month."),
+         f"{targets[0]['new_customers_target']} new customers a month."),
         ("data/raw/monthly_prior_year.csv", "revenue_pkr / orders",
-         "2025 monthly totals, so YoY is computed, not typed."),
+         "Prior-year monthly totals, so YoY is computed, not typed."),
         ("data/raw/monthly_channels.csv", "sessions",
          "Visits/sessions per channel per month — conversion is "
          "orders ÷ sessions, computed in sql/03_channel.sql."),
@@ -612,12 +698,15 @@ def main():
         ("Story — counter-intuitive finding", "sql/03_channel.sql",
          f"Top-revenue region ({ci['top_revenue_region']}, "
          f"{ci['top_revenue_region_share_pct']:.1f}% of revenue) has the "
-         f"lowest margin ({ci['top_revenue_region_margin_pct']:.1f}%); "
+         f"margin ({ci['top_revenue_region_margin_pct']:.1f}%); "
          f"top-margin region is {ci['top_margin_region']} "
          f"({ci['top_margin_region_margin_pct']:.1f}%)."),
         ("Region gap", "region_monthly",
-         "August 2026, Multan: no sale lines that month — shown as 0 "
-         "in Channels & Regions, never filled with an invented sale."),
+         ("; ".join(f"{m['month']}, {m['region']}"
+                    for m in summary["missing_region_months"])
+          or "none")
+         + ": no sale lines that month — shown as 0 in Channels & "
+           "Regions, never filled with an invented sale."),
         ("Dashboard — best / worst month", "Dashboard B10 / B11",
          "MAXIFS / MINIFS over the Monthly Story revenue column, "
          "written with the _xlfn. prefix so LibreOffice recalculates them."),

@@ -200,7 +200,7 @@ def build_dashboard(summary):
     })
     ftext = ET.SubElement(text_zone, "formatted-text")
     kpi_lines = [
-        (f"Ravi Traders — Sales Dashboard (SAMPLE, Jan–Dec 2026)", True),
+        (f"Ravi Traders — Sales Dashboard (SAMPLE, {summary['period']})", True),
         (f"Annual net revenue {money(ann['net_revenue_pkr'])} across "
          f"{ann['orders']:,} orders at {ann['gross_margin_pct']:.1f}% gross "
          f"margin.", False),
@@ -209,16 +209,17 @@ def build_dashboard(summary):
          f"{summary['worst_month']['name']} "
          f"{money(summary['worst_month']['net_revenue_pkr'])}  ·  "
          f"The dip: {dip['name']} {dip['revenue_mom_pct']:+.1f}% MoM, "
-         f"Online conversion {dip['online_conversion_pct']:.1f}% with only "
-         f"{dip['online_orders']} Online orders.", False),
+         f"{dip['channel']} conversion "
+         f"{dip['channel_conversion_pct']:.1f}% with only "
+         f"{dip['channel_orders']} {dip['channel']} orders.", False),
         (f"Recovery driver: {drv['channel']} "
          f"{drv['growth_pct']:+.1f}% H1→H2 "
          f"({money(drv['h1_revenue_pkr'])} → {money(drv['h2_revenue_pkr'])})"
          f"  ·  Finding: "
          f"{ci['top_revenue_region']} is "
          f"{ci['top_revenue_region_share_pct']:.1f}% of revenue at "
-         f"{ci['top_revenue_region_margin_pct']:.1f}% margin — the lowest "
-         f"of any region, while {ci['top_margin_region']} keeps "
+         f"{ci['top_revenue_region_margin_pct']:.1f}% margin, while "
+         f"{ci['top_margin_region']} keeps "
          f"{ci['top_margin_region_margin_pct']:.1f}%.", False),
         ("SAMPLE — Ravi Traders is fictional; every figure above is "
          "recomputed from the loaded sale lines. Open the workbook in "

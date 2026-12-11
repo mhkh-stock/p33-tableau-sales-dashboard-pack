@@ -1,7 +1,7 @@
 {
   "project": "P33 \u2014 Tableau Sales Dashboard Pack",
   "client_sample": "Ravi Traders \u2014 fictional retail shop, Lahore (SAMPLE data)",
-  "period": "January\u2013December 2026",
+  "period": "January 2026\u2013December 2026",
   "generated_from": "data/processed/ravi.db (seed 33, deterministic)",
   "annual": {
     "net_revenue_pkr": 8599675.0,
@@ -41,16 +41,23 @@
     "revenue_mom_pct": -39.07,
     "net_revenue_pkr": 440896.0,
     "prev_month_revenue_pkr": 723577.0,
-    "online_sessions": 125,
-    "online_conversion_pct": 1.6,
-    "online_orders": 2,
-    "online_conversion_jul_pct": 4.19,
-    "online_orders_jul": 13
+    "channel": "Online",
+    "channel_sessions": 125,
+    "channel_conversion_pct": 1.6,
+    "channel_orders": 2,
+    "channel_conversion_prev_pct": 4.19,
+    "channel_orders_prev": 13
   },
-  "september": {
+  "after_dip": {
     "month": "2026-09",
+    "name": "September 2026",
     "net_revenue_pkr": 689714.0,
     "revenue_variance_pct": -7.0
+  },
+  "turning_point": {
+    "month": "2026-10",
+    "name": "October 2026",
+    "net_revenue_pkr": 835511.0
   },
   "recovery_driver": {
     "channel": "Online",
@@ -1664,44 +1671,44 @@
     }
   ],
   "story": {
-    "situation": "Ravi Traders opened 2026 climbing: January took PKR 547,001 \u2014 a slow start \u2014 and by May the shop was doing PKR 778,820 a month, 37 orders, and the first half closed at PKR 4,053,196 across 210 orders. Lahore was already the engine: 48.0% of the year's revenue would come from the home city.",
-    "complication": "Then August fell -39.1% in one month \u2014 PKR 723,577 down to PKR 440,896 \u2014 and September stayed soft at PKR 689,714. The cause shows in the data, not in hindsight: August's Online traffic collapsed with the courier disruption \u2014 only 2 Online orders all month (from 13 in July) at 1.6% conversion on 125 sessions, and Online revenue fell to PKR 54,816 \u2014 12.4% of the month, down from 28.7% in July.",
-    "turning_point": "October is the turn: a second courier started, Online conversion recovered to 4.8%, and revenue jumped +21.1% in a month to PKR 835,511. From October on, Online never gave the lead back \u2014 it ended December at 5.0% conversion and 36.9% of the month's revenue.",
+    "situation": "Ravi Traders opened 2026 at PKR 547,001 in January, and by July the shop was doing PKR 723,577 a month, 32 orders, and the first half closed at PKR 4,053,196 across 210 orders. Lahore was already the engine: 48.0% of the year's revenue would come from that region.",
+    "complication": "Then August fell 39.1% in one month \u2014 PKR 723,577 down to PKR 440,896 \u2014 and September stayed soft at PKR 689,714. The fall shows in the data: Online conversion fell to 1.6% on 125 sessions, only 2 Online orders all month (from 13 in July), and Online revenue fell to PKR 54,816 \u2014 12.4% of the month, against 28.7% before.",
+    "turning_point": "October is the turn: Online conversion was 4.8%, and revenue moved +21.1% in a month to PKR 835,511. From October on, Online held its second-half share \u2014 33.2% of H2 revenue against 23.7% in H1 \u2014 ending December at 5.0% conversion and 36.9% of the month's revenue.",
     "resolution": "The second half closed at PKR 4,546,479 \u2014 PKR 493,283 more than the first half (+12.2%) \u2014 and December was the year's biggest month at PKR 960,199 with 32 orders. The recovery was driven by Online: PKR 960,056 in H1 to PKR 1,511,171 in H2 (+57.4%), its share of revenue rising from 23.7% to 33.2%, with Rawalpindi adding PKR 491,047 on top. The year ends at PKR 8,599,675 across 399 orders at 22.3% gross margin.",
-    "counter_intuitive": "The finding that changes the plan: Lahore is 48.0% of the year's revenue (PKR 4,131,793) but keeps only 21.6% of each rupee \u2014 the lowest margin of any region \u2014 while Islamabad, just 11.0% of revenue, keeps 24.8%. The home city is the volume market, not the profit market: Lahore buys the most Electronics (Electronics is 66.7% of the year's revenue at 18.0% margin, the lowest of any category). And the busiest month is not the most profitable per rupee: December ran at 20.6% margin, below January's 21.9% \u2014 the winter sale filled the shop with the lowest-margin stock."
+    "counter_intuitive": "The finding that changes the plan: Lahore is 48.0% of the year's revenue (PKR 4,131,793) but keeps 21.6% of each rupee \u2014 the lowest margin of any region \u2014 while Islamabad, just 11.0% of revenue, keeps 24.8%. Electronics is 66.7% of the year's revenue at 18.0% margin, the lowest of any category. And the busiest month is not the most profitable per rupee: December ran at 20.6% margin, against January's 21.9%."
   },
   "decisions": [
     {
-      "decision": "Put the next rupee of stock and ads behind Online and the Lahore Online push, not the shop floor.",
-      "why": "Online grew +57.4% from H1 to H2 (PKR 960,056 to PKR 1,511,171), and the region that travelled with it grew too \u2014 Rawalpindi added PKR 491,047 (+101.9%); Store's share fell from 60.7% to 48.1% over the same period.",
-      "action": "Keep the second courier, hold Online conversion above 4% (it reached 5.0% in December), and repeat the Lahore Online push every quarter."
+      "decision": "Put the next rupee of stock and ads behind Online and the Rawalpindi push, not the shop floor alone.",
+      "why": "Online grew +57.4% from H1 to H2 (PKR 960,056 to PKR 1,511,171), and the region that travelled with it grew too \u2014 Rawalpindi added PKR 491,047 (+101.9%); Store's share moved from 60.7% to 48.1% over the same period.",
+      "action": "Protect what Online depends on, hold Online conversion at its December level (5.0%), and repeat the Rawalpindi push every quarter."
     },
     {
-      "decision": "Never let one courier be a single point of failure again.",
-      "why": "August cost PKR 282,681 of revenue in a single month (-39.1%) while Online managed only 2 orders, and September stayed soft at PKR 689,714 because the flood-delayed stock had not arrived.",
-      "action": "A backup courier on standby before the monsoon, and a 4-week buffer of the fast-moving lines ordered in July \u2014 the two months together cost roughly PKR 316,544 against a normal July."
+      "decision": "Never let one channel be a single point of failure again.",
+      "why": "August cost PKR 282,681 of revenue in a single month (-39.1%) while Online managed only 2 orders, and September stayed soft at PKR 689,714.",
+      "action": "A backup route for Online on standby, and a buffer of Electronics stock ordered before August \u2014 the two months together cost roughly PKR 316,544 against a normal July."
     },
     {
       "decision": "Sell more of what keeps the rupee \u2014 grow the high-margin regions and categories, not just Lahore.",
       "why": "Lahore is 48.0% of revenue at 21.6% margin, while Islamabad keeps 24.8% on PKR 943,874 of revenue; and Electronics is 66.7% of revenue at 18.0% margin, while Clothing keeps 37.9%. Every PKR 100,000 shifted from Electronics to Clothing earns about PKR 19,980 more profit.",
-      "action": "Give Islamabad and Faisalabad the same Online push Lahore got, and give Clothing and Home & Kitchen the front of the shop in the next sale \u2014 and judge the next sale on margin, not just revenue."
+      "action": "Give Islamabad the same Online push Lahore got, and give Clothing the front of the shop in the next sale \u2014 and judge the next sale on margin, not just revenue."
     }
   ],
   "attention": [
-    "August 2026: revenue -39.1% MoM \u2014 Online conversion 1.6% on 125 sessions, only 2 Online orders (courier disruption).",
-    "September 2026: still soft at PKR 689,714 (-7.0% vs target) \u2014 flood-delayed stock.",
-    "December: biggest month (PKR 960,199) but margin 20.6%, the year's lowest and below January's 21.9% \u2014 the winter sale was Electronics-heavy.",
-    "December missed its revenue target by PKR 8,001 (PKR 960,199 vs PKR 968,200) \u2014 effectively exactly on plan.",
-    "December returned nothing \u2014 0 lines returned, the cleanest month of the year for returns.",
+    "August 2026: revenue -39.1% MoM \u2014 Online conversion 1.6% on 125 sessions, only 2 Online orders.",
+    "September 2026: still soft at PKR 689,714 (-7.0% vs target).",
+    "December: biggest month (PKR 960,199) at 20.6% margin, against January's 21.9%.",
+    "December vs its revenue target: PKR 960,199 against PKR 968,200 (PKR 8,001 below plan).",
+    "December returns: 0 lines returned (PKR 0).",
     "Lowest-margin month: December 2026 at 20.6% margin.",
     "Returns ran at 2.3% of gross sales for the year (PKR 204,189 of PKR 8,803,864).",
-    "Repeat rate reached 66% in December, up from 0% in January."
+    "Repeat rate reached 66% in December, from 0% in January."
   ],
   "narrative": [
-    "Ravi Traders opened 2026 climbing: January took PKR 547,001 \u2014 a slow start \u2014 and by May the shop was doing PKR 778,820 a month, 37 orders, and the first half closed at PKR 4,053,196 across 210 orders. Lahore was already the engine: 48.0% of the year's revenue would come from the home city.",
-    "Then August fell -39.1% in one month \u2014 PKR 723,577 down to PKR 440,896 \u2014 and September stayed soft at PKR 689,714. The cause shows in the data, not in hindsight: August's Online traffic collapsed with the courier disruption \u2014 only 2 Online orders all month (from 13 in July) at 1.6% conversion on 125 sessions, and Online revenue fell to PKR 54,816 \u2014 12.4% of the month, down from 28.7% in July.",
-    "October is the turn: a second courier started, Online conversion recovered to 4.8%, and revenue jumped +21.1% in a month to PKR 835,511. From October on, Online never gave the lead back \u2014 it ended December at 5.0% conversion and 36.9% of the month's revenue.",
+    "Ravi Traders opened 2026 at PKR 547,001 in January, and by July the shop was doing PKR 723,577 a month, 32 orders, and the first half closed at PKR 4,053,196 across 210 orders. Lahore was already the engine: 48.0% of the year's revenue would come from that region.",
+    "Then August fell 39.1% in one month \u2014 PKR 723,577 down to PKR 440,896 \u2014 and September stayed soft at PKR 689,714. The fall shows in the data: Online conversion fell to 1.6% on 125 sessions, only 2 Online orders all month (from 13 in July), and Online revenue fell to PKR 54,816 \u2014 12.4% of the month, against 28.7% before.",
+    "October is the turn: Online conversion was 4.8%, and revenue moved +21.1% in a month to PKR 835,511. From October on, Online held its second-half share \u2014 33.2% of H2 revenue against 23.7% in H1 \u2014 ending December at 5.0% conversion and 36.9% of the month's revenue.",
     "The second half closed at PKR 4,546,479 \u2014 PKR 493,283 more than the first half (+12.2%) \u2014 and December was the year's biggest month at PKR 960,199 with 32 orders. The recovery was driven by Online: PKR 960,056 in H1 to PKR 1,511,171 in H2 (+57.4%), its share of revenue rising from 23.7% to 33.2%, with Rawalpindi adding PKR 491,047 on top. The year ends at PKR 8,599,675 across 399 orders at 22.3% gross margin.",
-    "The finding that changes the plan: Lahore is 48.0% of the year's revenue (PKR 4,131,793) but keeps only 21.6% of each rupee \u2014 the lowest margin of any region \u2014 while Islamabad, just 11.0% of revenue, keeps 24.8%. The home city is the volume market, not the profit market: Lahore buys the most Electronics (Electronics is 66.7% of the year's revenue at 18.0% margin, the lowest of any category). And the busiest month is not the most profitable per rupee: December ran at 20.6% margin, below January's 21.9% \u2014 the winter sale filled the shop with the lowest-margin stock."
+    "The finding that changes the plan: Lahore is 48.0% of the year's revenue (PKR 4,131,793) but keeps 21.6% of each rupee \u2014 the lowest margin of any region \u2014 while Islamabad, just 11.0% of revenue, keeps 24.8%. Electronics is 66.7% of the year's revenue at 18.0% margin, the lowest of any category. And the busiest month is not the most profitable per rupee: December ran at 20.6% margin, against January's 21.9%."
   ]
 }

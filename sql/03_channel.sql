@@ -4,10 +4,8 @@
 -- "Channel & Region" worksheet shows the same numbers).
 -- Conversion % = orders / sessions, computed here from the loaded lines
 -- and the sessions table — never typed.
--- The story these queries must show: Online conversion collapses in
--- August (1.6%) while sessions peak, September stays soft, Online +
--- Lahore drive the Q4 recovery, and Lahore is the biggest region but
--- the lowest-margin one.
+-- A channel with sales but no sessions row is kept (LEFT JOIN) with
+-- NULL sessions/conversion rather than silently dropped.
 
 DROP TABLE IF EXISTS channel_monthly;
 DROP TABLE IF EXISTS region_monthly;
@@ -27,7 +25,7 @@ SELECT
     ROUND(100.0 * COUNT(DISTINCT f.order_id) / NULLIF(mc.sessions, 0), 2)
         AS conversion_pct
 FROM fact_sales f
-JOIN monthly_channels mc
+LEFT JOIN monthly_channels mc
     ON mc.month = f.month AND mc.channel = f.channel
 GROUP BY f.month, f.channel
 ORDER BY f.month, net_revenue_pkr DESC;
@@ -83,13 +81,13 @@ ORDER BY net_revenue_pkr DESC;
 -- first half vs second half, by channel: the recovery driver
 WITH half_totals AS (
     SELECT
-        CASE WHEN month < '2026-07' THEN 'H1' ELSE 'H2' END AS half,
+        CASE WHEN month < (SELECT month FROM monthly_kpi ORDER BY month LIMIT 1 OFFSET (SELECT COUNT(*) / 2 FROM monthly_kpi)) THEN 'H1' ELSE 'H2' END AS half,
         SUM(net_revenue_pkr) AS half_revenue
     FROM monthly_kpi
     GROUP BY half
 )
 SELECT
-    CASE WHEN c.month < '2026-07' THEN 'H1 (Jan–Jun)'
+    CASE WHEN c.month < (SELECT month FROM monthly_kpi ORDER BY month LIMIT 1 OFFSET (SELECT COUNT(*) / 2 FROM monthly_kpi)) THEN 'H1 (Jan–Jun)'
          ELSE 'H2 (Jul–Dec)' END AS half,
     c.channel,
     SUM(c.orders) AS orders,
@@ -100,13 +98,13 @@ SELECT
         AS conversion_pct
 FROM channel_monthly c
 JOIN half_totals h
-    ON h.half = CASE WHEN c.month < '2026-07' THEN 'H1' ELSE 'H2' END
+    ON h.half = CASE WHEN c.month < (SELECT month FROM monthly_kpi ORDER BY month LIMIT 1 OFFSET (SELECT COUNT(*) / 2 FROM monthly_kpi)) THEN 'H1' ELSE 'H2' END
 GROUP BY half, c.channel
 ORDER BY half, net_revenue_pkr DESC;
 
--- first half vs second half, by region: Lahore's recovery
+-- first half vs second half, by region
 SELECT
-    CASE WHEN r.month < '2026-07' THEN 'H1 (Jan–Jun)'
+    CASE WHEN r.month < (SELECT month FROM monthly_kpi ORDER BY month LIMIT 1 OFFSET (SELECT COUNT(*) / 2 FROM monthly_kpi)) THEN 'H1 (Jan–Jun)'
          ELSE 'H2 (Jul–Dec)' END AS half,
     r.region,
     SUM(r.orders) AS orders,
@@ -117,8 +115,7 @@ FROM region_monthly r
 GROUP BY half, r.region
 ORDER BY half, net_revenue_pkr DESC;
 
--- the dip, month by month: July vs August vs September, by channel
+-- every month by channel (the dip month is read from monthly_kpi)
 SELECT month, channel, orders, net_revenue_pkr, conversion_pct
 FROM channel_monthly
-WHERE month IN ('2026-07', '2026-08', '2026-09')
 ORDER BY month, net_revenue_pkr DESC;

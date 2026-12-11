@@ -42,6 +42,18 @@ def load_staging(conn, table, csv_path):
 
 
 def main():
+    required = [ROOT / "data" / "schema.sql",
+                ROOT / "data" / "raw" / "daily_sales.csv",
+                ROOT / "data" / "raw" / "monthly_targets.csv",
+                ROOT / "data" / "raw" / "monthly_prior_year.csv",
+                ROOT / "data" / "raw" / "monthly_channels.csv",
+                ROOT / "sql" / "01_monthly_kpi.sql",
+                ROOT / "sql" / "02_category_mix.sql",
+                ROOT / "sql" / "03_channel.sql"]
+    missing = [str(x.relative_to(ROOT)) for x in required if not x.exists()]
+    if missing:
+        print("FAIL: missing input file(s): " + ", ".join(missing))
+        return 1
     DB.parent.mkdir(parents=True, exist_ok=True)
     if DB.exists():
         DB.unlink()
@@ -69,27 +81,36 @@ def main():
                        WHEN 'Home & Kitchen' THEN 0.30
                        WHEN 'Clothing' THEN 0.38
                        WHEN 'Beauty & Care' THEN 0.32
+                       ELSE 1 - SUM(CAST(qty AS REAL)
+                                    * CAST(unit_cost_pkr AS REAL))
+                            / SUM(CAST(qty AS REAL)
+                                  * CAST(unit_price_pkr AS REAL))
                    END
             FROM stg_daily_sales GROUP BY product, category""")
         conn.execute("""
             INSERT INTO dim_customer (customer_id, first_order_id, first_order_date)
             SELECT customer_id, MIN(order_id), MIN(sale_date)
             FROM stg_daily_sales GROUP BY customer_id""")
-        # dim_date: every day of 2026, built here (not from a file —
-        # a date dimension is calendar, not client data).
+        # dim_date: every day of each year present in the sales data,
+        # built here (not from a file — a date dimension is calendar,
+        # not client data).
+        years = sorted({int(r[0]) for r in conn.execute(
+            "SELECT DISTINCT substr(sale_date, 1, 4) "
+            "FROM stg_daily_sales")})
         month_names = ["January", "February", "March", "April", "May",
                        "June", "July", "August", "September", "October",
                        "November", "December"]
         dates = []
-        for m in range(1, 13):
-            for d in range(1, monthrange(2026, m)[1] + 1):
-                dt = date(2026, m, d)
-                dates.append((dt.isoformat(), dt.isoformat(),
-                              f"2026-{m:02d}",
-                              f"{month_names[m - 1]} 2026",
-                              (m - 1) // 3 + 1,
-                              "H1" if m <= 6 else "H2",
-                              2026, dt.strftime("%A")))
+        for year in years:
+            for m in range(1, 13):
+                for d in range(1, monthrange(year, m)[1] + 1):
+                    dt = date(year, m, d)
+                    dates.append((dt.isoformat(), dt.isoformat(),
+                                  f"{year}-{m:02d}",
+                                  f"{month_names[m - 1]} {year}",
+                                  (m - 1) // 3 + 1,
+                                  "H1" if m <= 6 else "H2",
+                                  year, dt.strftime("%A")))
         conn.executemany(
             """INSERT INTO dim_date
                (date_key, date_value, month, month_name, quarter, half,
@@ -97,9 +118,15 @@ def main():
             dates)
         conn.execute("""
             INSERT INTO dim_region (region_name, is_home_region)
-            SELECT DISTINCT region,
-                   CASE WHEN region = 'Lahore' THEN 1 ELSE 0 END
-            FROM stg_daily_sales""")
+            SELECT region,
+                   CASE WHEN region = (SELECT region FROM stg_daily_sales
+                                       WHERE returned = '0'
+                                       GROUP BY region
+                                       ORDER BY SUM(CAST(line_amount_pkr
+                                                         AS REAL)) DESC
+                                       LIMIT 1)
+                        THEN 1 ELSE 0 END
+            FROM (SELECT DISTINCT region FROM stg_daily_sales)""")
         conn.execute("""
             INSERT INTO fact_sales
                 (order_id, sale_date, month, customer_key, product_key,
@@ -117,6 +144,7 @@ def main():
             FROM stg_daily_sales s
             JOIN dim_customer c ON c.customer_id = s.customer_id
             JOIN dim_product p ON p.product_name = s.product
+                   AND p.category = s.category
             JOIN dim_region r ON r.region_name = s.region""")
         conn.execute("""
             INSERT INTO monthly_targets

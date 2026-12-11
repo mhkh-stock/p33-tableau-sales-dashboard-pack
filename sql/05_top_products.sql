@@ -27,17 +27,17 @@ LIMIT 10;
 SELECT
     p.product_name,
     p.category,
-    ROUND(SUM(CASE WHEN f.returned = 0 AND f.month < '2026-07'
+    ROUND(SUM(CASE WHEN f.returned = 0 AND f.month < (SELECT month FROM monthly_kpi ORDER BY month LIMIT 1 OFFSET (SELECT COUNT(*) / 2 FROM monthly_kpi))
                    THEN f.line_amount_pkr ELSE 0 END), 2) AS h1_revenue_pkr,
-    ROUND(SUM(CASE WHEN f.returned = 0 AND f.month >= '2026-07'
+    ROUND(SUM(CASE WHEN f.returned = 0 AND f.month >= (SELECT month FROM monthly_kpi ORDER BY month LIMIT 1 OFFSET (SELECT COUNT(*) / 2 FROM monthly_kpi))
                    THEN f.line_amount_pkr ELSE 0 END), 2) AS h2_revenue_pkr,
     ROUND(SUM(CASE WHEN f.returned = 0 THEN f.line_amount_pkr ELSE 0 END), 2)
         AS annual_revenue_pkr,
-    ROUND(100.0 * (SUM(CASE WHEN f.returned = 0 AND f.month >= '2026-07'
+    ROUND(100.0 * (SUM(CASE WHEN f.returned = 0 AND f.month >= (SELECT month FROM monthly_kpi ORDER BY month LIMIT 1 OFFSET (SELECT COUNT(*) / 2 FROM monthly_kpi))
                             THEN f.line_amount_pkr ELSE 0 END)
-                   - SUM(CASE WHEN f.returned = 0 AND f.month < '2026-07'
+                   - SUM(CASE WHEN f.returned = 0 AND f.month < (SELECT month FROM monthly_kpi ORDER BY month LIMIT 1 OFFSET (SELECT COUNT(*) / 2 FROM monthly_kpi))
                               THEN f.line_amount_pkr ELSE 0 END))
-          / NULLIF(SUM(CASE WHEN f.returned = 0 AND f.month < '2026-07'
+          / NULLIF(SUM(CASE WHEN f.returned = 0 AND f.month < (SELECT month FROM monthly_kpi ORDER BY month LIMIT 1 OFFSET (SELECT COUNT(*) / 2 FROM monthly_kpi))
                              THEN f.line_amount_pkr ELSE 0 END), 0), 1)
         AS h2_vs_h1_pct
 FROM fact_sales f
